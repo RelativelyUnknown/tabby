@@ -16,6 +16,7 @@ Never mix formats in one package. Type hints carry types; repeat a type in the d
 ## PEP 257 basics
 
 - Triple double quotes. One line: `"""Return the user's display name."""`. Multi-line: summary line, blank line, details, closing quotes on their own line.
+- Skip the docstring when the name and signature already say it. Otherwise one imperative line; add sections only for what the signature cannot say (raises, side effects, a surprise). Never repeat the type hints in prose.
 - Summary: one sentence on one line, ends with a period, does not restate the signature.
 - PEP 257 and numpydoc use the imperative ("Return", "Compute"); Google style permits "Returns ...". Keep the project's.
 - Class docstring: what an instance represents; constructor parameters there or in `__init__`, not both. Module docstring: one line of purpose. Private helpers get one only when not obvious.

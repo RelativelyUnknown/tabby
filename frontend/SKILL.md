@@ -7,7 +7,7 @@ license: MIT
 
 # Interfaces
 
-Read `interfaces/index.md` and follow it, plus the one page for the surface you touch (two pages at most; say which). It covers the method (context, a five-line brief, the mode, build with the project's own tools, tokens, refuse list, check and look) and links one page per surface: `interfaces/server-rendered.md`, `interfaces/data-apps.md`, `interfaces/docs-and-readme.md`, plus `interfaces/layout-and-states.md`, `interfaces/tokens-and-type.md` and `interfaces/refuse.md` for the details.
+Read `interfaces/index.md` and follow it (it links `interfaces/design-plan.md`: write the plan before CSS, critique once after), plus the one page for the surface you touch (two pages at most; say which). It covers the method (context, a five-line brief, the mode, build with the project's own tools, tokens, refuse list, check and look) and links one page per surface: `interfaces/server-rendered.md`, `interfaces/data-apps.md`, `interfaces/docs-and-readme.md`, plus `interfaces/layout-and-states.md`, `interfaces/tokens-and-type.md` and `interfaces/refuse.md` for the details.
 
 Never miss:
 

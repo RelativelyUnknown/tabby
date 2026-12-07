@@ -76,6 +76,7 @@ The reader is mid-task and reads in order, looking for the next thing to do. Ask
 3. For each sentence: find the actor and the action; make the actor the subject and the action the verb.
 4. For each word: replace long words with short ones, and delete the ones that carry nothing.
 5. Read it aloud and fix what trips you.
+6. Run `python3 scripts/prose_check.py <file>` from the `docs` skill's folder. It lists filler, hedges, "not X but Y" turns, bold-lead bullets, title-case headings and long sentences with line numbers. One signal alone is weak evidence; two close together are a claim to rewrite (say the specific thing), not a word to swap. Technical text stays plain: a plain sentence beats a clever one. It reports and never edits. `--budget N` flags a page over N words; the right budget is the project's own (a README that fits one screen, a how-to that fits one task), not a rule here.
 
 ## AI writing patterns
 

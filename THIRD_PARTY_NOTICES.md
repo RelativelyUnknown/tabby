@@ -98,6 +98,14 @@ Each entry says what idea was taken and where it went. Licences are as the repos
 - **Leonxlnx/taste-skill** (MIT): diagrams as small specs with a few layouts (hub, lanes, fan-in, sync, timeline); every motion gets a written purpose or is cut; a finish gate that runs the checker in a real browser, with documented waivers; a copy-slop vocabulary. In `diagrams/animation/` and `frontend/interfaces/`.
 - **lemomo-ai/lemo-opuscar** (docs CC BY-NC 4.0, code MIT; ideas only): each frame is a pure function of time and recorded frame by frame; one timeline drives every move; anticipation, action and follow-through; a hook early in the loop. In `tools/readme_film/`.
 
+### Interfaces and documentation quality (ideas only, no text copied)
+
+- **Anthropic `frontend-design`** (Apache-2.0) and **Impeccable** (Apache-2.0): a subject-first brief, a written plan reviewed before code, a list of default looks that the brief can override, a critique pass. Restated in `frontend/interfaces/design-plan.md` and `refuse.md`. Google's **DESIGN.md** (Apache-2.0): tokens with a contrast check, in `frontend/scripts/tells_check.py` (own code).
+- **Vercel Web Interface Guidelines** (licence not stated): the idea of a checkable interaction floor, in `frontend/interfaces/layout-and-states.md`, in our own words.
+- **Diátaxis** (CC BY-SA 4.0): the page-type test in `docs/page-types.md`, restated. **Google developer documentation style guide** (CC BY 4.0) and **Microsoft Writing Style Guide**: positive voice rules, paraphrased; no Microsoft text copied.
+- **blader/humanizer** and **hardikpandya/stop-slop** (MIT), and Wikipedia's "Signs of AI writing" (CC BY-SA): the idea of a short pattern list used as an audit, with facts checked after the rewrite, in `docs/voice-and-style.md` and `docs/scripts/prose_check.py` (own code and list). **Vale** (MIT): the model for a prose linter; not a dependency. **PEP 257**: the docstring rule.
+- **Ponytail** (MIT, DietrichGebert/ponytail): the closing "skipped or unchecked" line in core rule 15, and the reuse ladder and never-cut list in rules 6 and 13.
+
 ### Process ideas used for this package's own pages
 
 - **Proof-based testing** (`tabby/development/testing/proof-based-testing.md`): laws written as if-and-only-if before the code, from Bend 2's `LAWS.bend` and Microsoft/GitHub Next's PDD Kit.

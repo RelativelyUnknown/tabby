@@ -32,6 +32,6 @@ Match the steps to the size. A docstring, a commit message or a one-line fix nee
 
 1. Outline with headings only; check each heading against the page type.
 2. Draft. Write the example first, run it, then write the prose around it.
-3. Read it as the reader would. Cut every word that carries no information, using the AI-pattern and editing-pass sections of `voice-and-style.md`; judge each one in context, because a quoted word or a technical term can stay.
+3. Read it as the reader would. Cut every word that carries no information, using the AI-pattern and editing-pass sections of `voice-and-style.md`; judge each one in context, because a quoted word or a technical term can stay. Then run `python3 scripts/prose_check.py <file>` (from this skill's folder) and rewrite each cluster it reports.
 4. Edit pass. Delete sentences that restate the heading, summarize the page, announce what comes next, or praise the software. Check that every step is an action, every claim is specific, every link works.
 5. Report what you changed and which examples you ran, and how.

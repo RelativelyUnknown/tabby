@@ -2,6 +2,10 @@
 
 These are what an interface drifts into when nobody decides. Each is a default, not a ban: the brief's own words can earn one, and reaching for one without a reason means a decision was skipped. Items the checker detects are marked (c). Fix the element, do not soften it.
 
+## Whole-page directions that became defaults
+
+Models converge on a few looks. Each is fine when the subject earns it and a skipped decision when it does not: a cream page with a terracotta accent and a serif headline; near-black with one acid-green or violet accent; newspaper hairlines and small caps on everything; the identical rounded card repeated across the page; template chrome (caps eyebrows, middle-dot strings, arrow suffixes on links, a gradient number in a hero). Name the direction you chose and why in the plan ([design-plan.md](design-plan.md)). Banning one default tends to produce its neighbour, so choose from the subject, not from the list.
+
 ## Scaffolds
 
 - Same-size cards of icon, heading and text as the whole page structure. Cards inside cards. (Use a table for tabular data, a list for a list.)

@@ -26,6 +26,7 @@ default, hover, focus (keyboard), active (pressed), disabled, loading, empty, er
 - **Error:** names the problem and the way out (`The file is over 5 MB. Choose a smaller one.`), next to the thing that failed, never only in colour.
 - **Loading:** show the shape of what is coming; keep the control's size; a spinner that runs forever is an error state in disguise.
 - **Forms:** a visible label above every field (a placeholder is not a label), help text before the mistake, validation after the field is left, keep what the user typed when something fails.
+- **Interaction floor** (each is checkable): `:focus-visible` styling on every interactive element; `prefers-reduced-motion` honoured; `tabular-nums` on figures that align; `color-scheme` set so form controls follow the theme; filters and tabs live in the URL; a destructive action asks for confirmation or offers undo.
 - **Controls name their action** (`Place order`, not `Submit`). A modal only for what needs interruption or protected focus.
 
 ## Motion

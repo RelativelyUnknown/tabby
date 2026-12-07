@@ -2,6 +2,8 @@
 
 Pick by what the reader is doing. One page serves one need; a page that needs two is two pages.
 
+Before writing, name the type in one line. Then read each paragraph of the draft and ask which type it belongs to. A paragraph of another type is cut, or moved to its own page and linked: explanation inside a how-to, options inside a tutorial, instructions inside reference. Each type below lists what it must not contain.
+
 ## Tutorial: learn by doing, as a beginner
 
 A lesson. The author is responsible for the reader's success.
