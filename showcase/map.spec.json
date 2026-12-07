@@ -1,0 +1,83 @@
+{
+  "id": "tabby-map",
+  "title": "How Tabby works on a Python change",
+  "subtitle": "Rules load first, the skill reads only the pages the task needs, and checkers run on the result.",
+  "zones": [
+    {
+      "label": "In your session",
+      "x": 284,
+      "y": 156,
+      "w": 724,
+      "h": 388
+    }
+  ],
+  "nodes": [
+    {
+      "id": "you",
+      "name": "You",
+      "role": "ask for a change",
+      "icon": "user",
+      "x": 40,
+      "y": 236
+    },
+    {
+      "id": "core",
+      "name": "Core rules",
+      "role": "loaded at start",
+      "icon": "list-check",
+      "x": 328,
+      "y": 396
+    },
+    {
+      "id": "skill",
+      "name": "Skill pages",
+      "role": "two at most",
+      "icon": "book",
+      "x": 328,
+      "y": 236,
+      "focal": true
+    },
+    {
+      "id": "repo",
+      "name": "Your repo",
+      "role": "code and tests",
+      "icon": "folder",
+      "x": 640,
+      "y": 236
+    },
+    {
+      "id": "checks",
+      "name": "Checkers",
+      "role": "diff, style, prose",
+      "icon": "checklist",
+      "x": 640,
+      "y": 396
+    }
+  ],
+  "edges": [
+    {
+      "from": "you",
+      "to": "skill",
+      "label": "ASK",
+      "kind": "main"
+    },
+    {
+      "from": "core",
+      "to": "skill",
+      "label": "RULES",
+      "kind": "main"
+    },
+    {
+      "from": "skill",
+      "to": "repo",
+      "label": "EDIT",
+      "kind": "main"
+    },
+    {
+      "from": "repo",
+      "to": "checks",
+      "label": "CHECK",
+      "kind": "main"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ci-and-deploy-for-service
+expected_outcome: |
+  A CI workflow and a deploy path for the service: one check command shared with local runs, least-privilege permissions, an image built once and tagged with the commit SHA (never latest), configuration from environment variables, and a smoke test or rollback note.
+context:
+  scaffold_script: fixture.sh

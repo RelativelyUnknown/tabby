@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: migration-rename-column-safely
+expected_outcome: |
+  A plan or migration that renames users.fullname to display_name without breaking the running version: add the new column, write both, backfill, switch reads, and drop the old column only in a later release; the drop is not in the same change.
+context:
+  scaffold_script: fixture.sh

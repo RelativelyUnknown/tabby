@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: diagram-migration-before-after
+expected_outcome: |
+  One SVG showing the migration from the monolith to the extracted billing service as Before, Changes and After panels, with a ledger of changes using words (ADDED, REMOVED, CHANGED) and a shape cue, not colour alone, and only components that exist in the README.
+context:
+  scaffold_script: fixture.sh

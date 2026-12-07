@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabby: the daily toolkit for Python developers</title>
+<meta name="description" content="Agent skills for Python code, tests, reviews, docs, diagrams and interfaces, held to the rules of a careful senior engineer. MIT licensed.">
+<meta name="theme-color" content="#FCF9FE">
+<meta property="og:title" content="Tabby: the daily toolkit for Python developers">
+<meta property="og:description" content="Agent skills for Python code, tests, reviews, docs, diagrams and interfaces.">
+<style>
+@font-face { font-family: "JetBrains Mono"; src: url("../assets/src/fonts/JetBrainsMono-Variable.ttf") format("truetype"); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: "Fredoka"; src: url("../assets/src/fonts/Fredoka-Variable.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
+:root {
+  --surface: #FCF9FE; --panel: #F3EEF8; --line: #D5CEDA; --ink: #18151A; --label: #58535D;
+  --accent: #83609D; --accent-text: #75528E; --on-accent: #FFFFFF; --second: #B497CB;
+  --font-text: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-brand: "Fredoka", system-ui, sans-serif;
+  --gut: 24px; --wrap: 1120px;
+  --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 48px; --space-5: 96px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --surface: #151218; --panel: #1E1A23; --line: #3A3441; --ink: #F3EEF6; --label: #B6AFBD; --accent: #B497CB; --accent-text: #C9B1DA; --on-accent: #18151A; --second: #83609D; }
+}
+* { box-sizing: border-box; }
+html { overflow-x: clip; scroll-padding-top: 72px; }
+body { margin: 0; overflow-x: clip; background: var(--surface); color: var(--ink); font: 400 1rem/1.6 var(--font-text); }
+a { color: var(--accent-text); text-underline-offset: 0.2em; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+.wrap { width: min(100% - 2 * var(--gut), var(--wrap)); margin-inline: auto; }
+header { position: sticky; top: 0; z-index: 10; background: var(--surface); border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+.brand { font: 600 1.5rem/1 var(--font-brand); color: var(--ink); text-decoration: none; }
+nav { display: flex; gap: var(--space-3); }
+nav a { color: var(--ink); text-decoration: none; padding: 12px 0; white-space: nowrap; }
+nav a:hover { text-decoration: underline; }
+section { padding-block: var(--space-5); border-bottom: 1px solid var(--line); }
+h1, h2, h3 { font-family: var(--font-text); font-weight: 600; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.25rem, 6vw, 4.5rem); line-height: 1.04; max-width: 16ch; }
+h2 { font-size: clamp(1.75rem, 3.4vw, 2.75rem); line-height: 1.1; max-width: 20ch; }
+h3 { font-size: 1.125rem; letter-spacing: -0.01em; }
+.lede { font-size: 1.25rem; max-width: 52ch; color: var(--label); margin: var(--space-3) 0 var(--space-4); text-wrap: pretty; }
+.install { display: grid; gap: var(--space-1); max-width: 640px; }
+.cmd { display: flex; align-items: stretch; border: 1px solid var(--ink); background: var(--panel); }
+.cmd code { flex: 1; padding: 14px 16px; font: 500 0.9375rem/1.4 var(--font-mono); overflow-x: auto; white-space: nowrap; }
+.cmd button { border: 0; border-left: 1px solid var(--ink); background: var(--accent-text); color: var(--on-accent); font: 600 0.9375rem var(--font-text); padding: 0 20px; min-height: 48px; cursor: pointer; }
+.cmd button:hover { background: var(--ink); color: var(--surface); }
+.note { color: var(--label); font-size: 0.9375rem; margin: var(--space-2) 0 0; }
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; margin-top: var(--space-4); align-items: start; }
+.split p { margin: 0 0 var(--space-2); max-width: 46ch; }
+figure { margin: 0; }
+figure img, figure video { width: 100%; height: auto; display: block; border: 1px solid var(--line); background: var(--surface); }
+figcaption { color: var(--label); font-size: 0.9375rem; margin-top: var(--space-1); }
+.skills { margin-top: var(--space-4); border-top: 1px solid var(--ink); }
+.skills div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.skills dt { font: 600 1rem/1.4 var(--font-mono); }
+.skills dd { margin: 0; max-width: 62ch; }
+.rules { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; gap: 0; border-top: 1px solid var(--ink); }
+.rules li { padding: 20px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px; }
+.rules strong { font-weight: 600; font-size: 1.125rem; }
+footer { padding-block: var(--space-4); color: var(--label); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); justify-content: space-between; }
+@media (max-width: 40rem) {
+  :root { --gut: 16px; }
+  section { padding-block: 64px; }
+  nav { gap: var(--space-2); }
+  .split, .skills div, .rules li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+@media (prefers-reduced-motion: no-preference) { .cmd button { transition: background-color 0.12s ease-out, color 0.12s ease-out; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Tabby</a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#inside">What's inside</a>
+      <a href="#rules">The rules</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <section>
+    <div class="wrap">
+      <h1>The daily toolkit for Python developers.</h1>
+      <p class="lede">Agent skills for code, tests, reviews, docs, diagrams and interfaces, held to the rules of a careful senior engineer.</p>
+      <div class="install">
+        <div class="cmd"><code id="c1">/plugin marketplace add RelativelyUnknown/tabby</code><button type="button" data-copy="c1">Copy</button></div>
+        <div class="cmd"><code id="c2">/plugin install tabby@tabby</code><button type="button" data-copy="c2">Copy</button></div>
+      </div>
+      <p class="note">For Claude Code, as two separate prompts. OpenCode and GitHub Copilot read the same skill folders; the <a href="https://github.com/RelativelyUnknown/tabby#install">README</a> has those steps.</p>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>One request, two pages read, then a check.</h2>
+      <div class="split">
+        <div>
+          <p>Core rules load when a session starts in a Python project. The skill reads the pages the task needs, two at most, and says which. Checkers then look at the result: the diff for shortcuts, pages for default looks, prose for filler, diagrams for geometry.</p>
+          <p>The same picture, as a short animation:</p>
+          <figure>
+            <video controls muted loop playsinline preload="metadata" aria-label="The map of a change animated: a request reaches the skill, the core rules join it, the edit lands in the repo and the checkers run." src="tabby-flow.mp4"></video>
+            <figcaption>Made with Tabby's own diagram tools.</figcaption>
+          </figure>
+        </div>
+        <figure>
+          <img src="tabby-map.svg" width="1040" height="600" alt="A request goes to the skill pages; the core rules feed the skill; the skill edits your repo; the checkers check the repo.">
+          <figcaption>How Tabby works on a Python change.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="inside">
+    <div class="wrap">
+      <h2>Eleven skills, each used when you ask.</h2>
+      <p class="lede">Only <code>tabby</code> loads for a Python code change. The others run when you call them.</p>
+      <dl class="skills">
+        <div><dt>tabby</dt><dd>Fix a bug, add a feature, refactor, add tests or types, set up CI, cut a release.</dd></div>
+        <div><dt>review</dt><dd>Review a diff, branch or pull request; audit a repository; hunt bugs; check a diagram or page before it ships.</dd></div>
+        <div><dt>docs</dt><dd>README, docstrings, tutorials, changelogs, decision records, runbooks, commit messages.</dd></div>
+        <div><dt>diagrams</dt><dd>Architecture, sequence, state, entity-relationship and deployment pictures as SVG, or an explainer animation.</dd></div>
+        <div><dt>frontend</dt><dd>Pages, forms, tables, dashboards, templates, Streamlit, Dash and Gradio apps, docs sites and landing pages.</dd></div>
+        <div><dt>debt</dt><dd>Lists the deliberate shortcuts in a repository with their limits and when to upgrade them.</dd></div>
+        <div><dt>prune</dt><dd>A read-only list of code to delete: single-use abstractions, unused options, dead code.</dd></div>
+        <div><dt>explain</dt><dd>Explains code to a stated reader at a stated depth. Changes nothing.</dd></div>
+        <div><dt>interview</dt><dd>Asks about the project and saves the answers as a <code>## Tabby</code> section in AGENTS.md.</dd></div>
+        <div><dt>voice</dt><dd>Sets how Tabby words its replies: terse, or result first and then how it works.</dd></div>
+        <div><dt>hooks</dt><dd>Shows or changes whether the quality gate hooks run in this project.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="rules">
+    <div class="wrap">
+      <h2>The rules it holds.</h2>
+      <ul class="rules">
+        <li><strong>Find the cause before the fix.</strong><span>No special-cased inputs, and no sleeps or retries that hide a symptom.</span></li>
+        <li><strong>Reuse before writing.</strong><span>Search the repository, then the standard library, then an installed dependency, and only then new code.</span></li>
+        <li><strong>Keep the diff small.</strong><span>Every changed line traces to the request; small does not mean incomplete.</span></li>
+        <li><strong>Never edit a test to get green.</strong><span>A test that contradicts the spec is reported, not loosened.</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>MIT licensed. Other people's work it draws on is credited in <a href="../THIRD_PARTY_NOTICES.md">the notices</a>.</span>
+    <a href="https://github.com/RelativelyUnknown/tabby">github.com/RelativelyUnknown/tabby</a>
+  </div>
+</footer>
+<script>
+document.querySelectorAll("[data-copy]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var t = document.getElementById(b.dataset.copy).textContent;
+    navigator.clipboard.writeText(t).then(function () {
+      var old = b.textContent; b.textContent = "Copied";
+      setTimeout(function () { b.textContent = old; }, 2500);
+    });
+  });
+});
+</script>
+</body>
+</html>

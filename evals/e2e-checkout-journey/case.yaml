@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: e2e-checkout-journey
+expected_outcome: |
+  One end-to-end test of the checkout journey through the real HTTP entry point: items added through the API, checkout called, the order and the total asserted, and the cart emptied; no sleeps, no hand-set internal state beyond what the API offers.
+context:
+  scaffold_script: fixture.sh
