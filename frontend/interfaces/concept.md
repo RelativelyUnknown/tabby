@@ -43,7 +43,7 @@ Direction: dense ops tool, because ops read tables all day.
 Do not: gradients, icon cards, a second accent.
 ```
 
-`scripts/tells_check.py design.md` reads the `colors` line and checks text pairs against 4.5:1. Then continue into [design-plan.md](design-plan.md).
+`scripts/tells_check.py design.md` reads the `colors` line and checks text pairs against 4.5:1. Diagrams for the same project read this file too (`diagrams/style.md`), so a chart or architecture picture added later matches. Then continue into [design-plan.md](design-plan.md).
 
 ## 4. Cheap personality per stack
 

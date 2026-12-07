@@ -67,6 +67,11 @@ def main():
             print(("PASS" if hit and code == 2 else "FAIL"), "control trips", rule, ("(also: " + ", ".join(others) + ")") if others else "")
             if not (hit and code == 2):
                 ok = False
+    # a seeded defect kept as a file: the picture that once passed the checker with two labels on top of each other
+    code, out = run(os.path.join(HERE, "controls", "label-collision.svg"))
+    hit = "FAIL pill-overlap " in out and code == 2
+    print(("PASS" if hit else "FAIL"), "control trips pill-overlap (controls/label-collision.svg)")
+    ok = ok and hit
     print("selftest:", "ok" if ok else "FAILED")
     return 0 if ok else 1
 

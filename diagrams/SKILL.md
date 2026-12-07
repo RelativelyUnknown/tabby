@@ -16,7 +16,7 @@ Say one thing per picture. Delete a node or a line when the picture still works 
 Never miss:
 
 - Taste and tone: `../tabby/references/taste-and-tone.md`.
-- If `design.md` or `DESIGN.md` exists at the repository root, read it first and map it (`diagrams/style.md`). Say in the reply what was applied and what was not.
+- Look: use the first of these that exists, and say in the reply which and what was applied or not (`diagrams/style.md`, "Where the look comes from"): (1) what the user said in this chat about colours, fonts or style, including a frontend style agreed earlier; (2) `design.md` / `DESIGN.md`; (3) the repo's own tokens (CSS variables, Tailwind or Streamlit theme config, docs-site theme); (4) a frontend direction already picked; (5) the default tokens. Never ask for a look the chat or repo already gives.
 - Build from a JSON spec with `assets/diagram/make.mjs` (or `assets/animation/animate.mjs`); do not hand-place coordinates. Then run `assets/diagram/check.py` (or `assets/animation/check-motion.mjs`) and fix every finding before you report. Show what the checker said, not "looks fine".
 - Content comes from the code or the user's material. A part or arrow you cannot point to is left out or marked `(assumed)`.
 - A picture with more than 9 nodes, 12 connections or 2 focal points is two pictures.

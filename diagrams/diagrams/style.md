@@ -6,6 +6,18 @@ One quiet look for every picture, so a set of them reads as one. White ground, s
 
 Write a small JSON spec (nodes, edges, optional zones) and run `node assets/diagram/make.mjs spec.json out.svg`. The builder applies the tokens, the 4 px grid, icons, connector routing and label pills, and writes light and dark into one SVG. Hand-drawn SVG is for a type the builder does not cover (a sequence diagram); it follows the same tokens and the contract at the end of this page.
 
+## Where the look comes from
+
+Take the first that exists; a higher one wins over a lower one where they disagree.
+
+1. **The chat.** Colours, fonts or a style the user named in this conversation, including one agreed for a page earlier ("dark, terracotta accent, serif headings"). Map it to `theme` (`accent`, `surface`, `ink`, `font`) and keep it for every later picture in the chat without being asked again. A name with no values ("Swiss", "GOV.UK-like") takes its row below.
+2. **`design.md`** (next section).
+3. **The repo's own tokens.** CSS custom properties (`--accent`, `--bg`), Tailwind `theme.extend.colors`, `.streamlit/config.toml`, a docs-site theme. Read the colours and font, nothing else.
+4. **A frontend direction** already picked (the table further down).
+5. **The default tokens.**
+
+Say which source applied. When a source gives only some keys (an accent but no surface), the builder keeps defaults for the rest. When a colour fails a contrast pair in `check.py`, say so and offer the nearest passing shade; do not change the brand colour silently.
+
 ## design.md
 
 If `design.md` (or `DESIGN.md`) exists at the repository root, read it first and map it. Say in the report what was applied and what was not.
@@ -19,6 +31,19 @@ If `design.md` (or `DESIGN.md`) exists at the repository root, read it first and
 | Corner radius, spacing, stage size, motion curves | not applied | Say so; do not promise them. |
 
 Ask once only if the file does not say which colour is the accent. Always run `check.py` after mapping: a brand colour that fails a contrast pair is reported there, and the answer is to say so, not to hide it.
+
+## A look from the frontend directions
+
+A picture that sits in a page, README or deck takes that project's look. Order: `design.md` (above); else the direction the frontend skill already picked (`frontend/interfaces/concept.md`, "Offer three directions"); else, when the user cares how it looks and no look exists, name up to three of the rows below in one message with a recommendation and a reason from the subject. A user who gives no look gets the default tokens, not a question.
+
+| Direction | `theme` | Basis |
+| --- | --- | --- |
+| Public-service plain | `{"accent":"#1d70b8","surface":"#FFFFFF","ink":"#0b0c0c"}` | GOV.UK values (colours only, not the identity) |
+| Editorial | `{"accent":"#8C2F1B","surface":"#fffff8","ink":"#111111","font":"Source Serif 4"}` | Tufte CSS ground and ink; the accent is a suggestion |
+| Swiss | `{"accent":"#D4001A","surface":"#FFFFFF","ink":"#000000","font":"Space Grotesk"}` | white, black and one red; the red is a suggestion |
+| Retro terminal | `{"accent":"#39D353","surface":"#0D1410","ink":"#D7E8DC","font":"JetBrains Mono"}` | unsourced suggestion |
+
+Each row built and passed `check.py` on one three-node state picture. Run `check.py` on yours: a look that fails a contrast pair is reported, not hidden. Radius, borders and shadows do not carry over (the builder draws one shape), so say that. A font must be installed or the fallback shows.
 
 ## Tokens
 

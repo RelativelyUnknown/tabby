@@ -16,6 +16,7 @@ Rules (FAIL unless marked WARN):
   node-overlap      two node boxes overlap
   edge-through-node a line crosses a node box that is not one of its two ends
   pill-clearance    a label overlaps a node, or sits closer than 16 px to its arrowhead
+  pill-overlap      a label overlaps another label, or sits on a connector it does not name
   tiny-text         text below 10 px as shown in a README or docs column (at most 1040 px wide): a wider viewBox
                     shrinks every label, so a 10.5 px label in a 1220-wide picture shows at 9 px
   budget            more than 9 nodes, 12 connections or 2 focal nodes
@@ -231,6 +232,17 @@ def check(path):
             ex, ey = parsed[key][1]
             if dist_point_rect(ex, ey, r) < CLEAR:
                 add("FAIL", "pill-clearance", f"label {key} is within {CLEAR} px of its arrowhead; widen the gap or shorten the label")
+
+    # a label must not cover another label or another connector (it masks the line it sits on)
+    keys = list(pills)
+    for i in range(len(keys)):
+        for j in range(i + 1, len(keys)):
+            if overlap(pills[keys[i]], pills[keys[j]]):
+                add("FAIL", "pill-overlap", f"labels {keys[i]} and {keys[j]} overlap")
+    for key, r in pills.items():
+        for other, (segs, _, _) in parsed.items():
+            if other != key and any(s[4] in "HVL" and seg_hits_rect(s, r, shrink=0.0) for s in segs):
+                add("FAIL", "pill-overlap", f"label {key} sits on connector {other}")
 
     # text, at the size it is shown
     scale = min(1.0, SHOWN_WIDTH / vbox[2]) if vbox[2] > 0 else 1.0
