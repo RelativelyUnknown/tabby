@@ -22,6 +22,12 @@ ITEM = r"[A-Za-z][\w'-]*(?: [A-Za-z][\w'-]*){0,2}"
 TRIPLET = re.compile(rf"\b{ITEM}, {ITEM},? (?:and|or) {ITEM}\b")
 BENEFIT = re.compile(r"\bso (?:you|your|that you|users|teams) (?:can |never |always |stop |don'?t |won'?t |no longer )?\w+", re.I)
 UNIVERSAL = re.compile(r"\b(?:everything|always|never (?:miss|forget|lose|worry)|all (?:your|of your)|effortless(?:ly)?|at your fingertips|take control|peace of mind|whatever you need)\b", re.I)
+VIRTUE = re.compile(r"\b(?:honest(?:ly)?|genuine(?:ly)?|truly|thoughtful(?:ly)?|intentional(?:ly)?|dependable)\b", re.I)
+NEG_RUN = re.compile(r"\bno [a-z][\w' -]{1,25}, no [a-z][\w' -]{1,25}", re.I)
+ING_RIDER = re.compile(r", (?:ensuring|allowing|enabling|providing|giving|making) (?:a|an|the|you|your|it|that)\b", re.I)
+STOCK = re.compile(r"\b(?:in today'?s (?:fast-paced|digital)|look no further|say goodbye to|whether you'?re (?:a|an) |one-stop shop|join thousands of|unlock the power|imagine a world)\b", re.I)
+TWO_FRAGMENT = re.compile(r"^[A-Z][^.!?]{2,40}\.\s+[A-Z][^.!?]{2,40}\.?$")
+RUN_UP = re.compile(r"\b(?:let'?s (?:dive in|dive into|break (?:this|it) down|explore)|here'?s what you need to know|without further ado|here'?s the thing|let that sink in)\b", re.I)
 TABLE_SEP = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?\s*$")
 MARKUP = re.compile(r"<(script|style)\b.*?</\1>|<[^>]+>|\{\{.*?\}\}|\{%.*?%\}", re.S | re.I)
 SMALL = {"a", "an", "and", "as", "at", "but", "by", "for", "in", "of", "on", "or", "the", "to", "with", "vs"}
@@ -47,6 +53,7 @@ def check(path, budget, copy=False, reference=False):
     text = open(path, errors="ignore").read()
     if path.lower().endswith((".html", ".htm", ".jinja", ".j2", ".jsx", ".tsx", ".vue")):
         copy = True  # a page or template is marketing copy
+        text = re.sub(r"<h([1-6])\b[^>]*>(.*?)</h\1>", lambda m: "\n" + "#" * int(m.group(1)) + " " + re.sub(r"<[^>]+>", "", m.group(2)) + "\n", text, flags=re.S | re.I)
         text = MARKUP.sub(lambda m: "\n" if "\n" in m.group(0) else " ", text)  # visible words only
         text = re.sub(r"[ \t]+", " ", text)
     hits = []
@@ -57,11 +64,13 @@ def check(path, budget, copy=False, reference=False):
         if line.startswith("#"):
             if title_case(line.lstrip("# ")):
                 hits.append((n, "title-case heading", line.strip()))
+            if copy and TWO_FRAGMENT.match(line.lstrip("# ").strip()):
+                hits.append((n, "two-fragment heading", line.strip()))
             continue
-        for rule, rx in (("filler", FILLER), ("hedge", HEDGE), ("not-x-but-y", TURN), ("there is/are", THERE_IS), ("copula avoidance", COPULA), ("directional link text", DIRECTIONAL), ):
+        for rule, rx in (("filler", FILLER), ("hedge", HEDGE), ("not-x-but-y", TURN), ("there is/are", THERE_IS), ("copula avoidance", COPULA), ("directional link text", DIRECTIONAL), ("staged run-up", RUN_UP)):
             for m in rx.finditer(line):
                 hits.append((n, rule, m.group(0)))
-        for rule, rx in ((("benefit stack", BENEFIT), ("universal claim", UNIVERSAL)) if copy else ()):
+        for rule, rx in ((("benefit stack", BENEFIT), ("universal claim", UNIVERSAL), ("virtue word", VIRTUE), ("negation run", NEG_RUN), ("-ing rider", ING_RIDER), ("stock line", STOCK)) if copy else ()):
             for m in rx.finditer(line):
                 hits.append((n, rule, m.group(0)))
         trips = [m.group(0) for m in TRIPLET.finditer(line)]

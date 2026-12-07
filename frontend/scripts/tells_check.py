@@ -4,7 +4,7 @@
     python3 tells_check.py <file or folder> [...]      a design.md in the list has its `colors:` front matter checked too
 
 FAIL (exit 2): text pairs under 4.5:1 in a `:root` token block, gradient text, `outline: none` with no `:focus-visible` rule.
-WARN: an <img> without alt, width or height, three or more tables, repeated equal three-column grids, a whole page with no image, SVG or icon, or with no transition or animation, `transition: all`, Inter as the only family, caps tracked eyebrows, one radius on everything, 01/02/03 numbering.
+WARN: 100vh heights or 100vw widths, drawn window dots, middle-dot or arrow template punctuation, a form with no action stopped in JavaScript, pure #000 or #fff outside the tokens, an <svg> with no aria-hidden or label, animation with no reduced-motion rule, autoplay video without muted, an emoji as an icon, an <img> without alt, width or height, three or more tables, repeated equal three-column grids, a whole page with no image, SVG or icon, or with no transition or animation, `transition: all`, Inter as the only family, caps tracked eyebrows, one radius on everything, 01/02/03 numbering.
 A warning is a decision to defend in the brief, not a ban. Judgment (hierarchy, fit, voice) is not here; look at the page.
 """
 import pathlib
@@ -94,6 +94,33 @@ def check(path):
     radii = re.findall(r"border-radius\s*:\s*([\d.]+(?:px|rem))", text)
     if len(radii) >= 6 and len(set(radii)) == 1:
         f.append(("WARN", str(path), f"one radius ({radii[0]}) on {len(radii)} elements: vary it by role"))
+    if re.search(r"(?<![\w-])(?:min-)?height\s*:\s*100vh\b", text) and not re.search(r"100[ds]vh", text):
+        f.append(("WARN", str(path), "height 100vh: a phone's toolbar covers the bottom; use 100dvh or 100svh"))
+    if re.search(r"width\s*:\s*100vw\b", text):
+        f.append(("WARN", str(path), "width 100vw adds a horizontal scrollbar; use 100% and overflow-x: clip on html and body"))
+    if re.search(r"#ff5f56|#ffbd2e|#27c93f|#ff5f57|#28c840", text, re.I):
+        f.append(("WARN", str(path), "traffic-light dots: a drawn window frame; use a real screenshot or no frame"))
+    if re.search(r">[^<>]*\S\s·\s\S[^<>]*\s·\s\S[^<>]*<", text) or re.search(r"<a\b[^>]*>[^<]*\s?[→›»]\s*</a>", text):
+        f.append(("WARN", str(path), "template punctuation: meta strings joined with middle dots or an arrow glued to link text"))
+    for form in re.findall(r"<form\b[^>]*>", text, re.I):
+        if re.search(r"\b(?:action|hx-post|hx-get|hx-put|hx-delete|hx-patch|data-action|method)\s*=", form, re.I):
+            continue
+        fid = re.search(r"\bid\s*=\s*[\"']?([\w-]+)", form, re.I)
+        if fid and re.search(rf"{re.escape(fid.group(1))}[^;]{{0,160}}(?:preventDefault|return false)|(?:preventDefault|return false)[^;]{{0,160}}{re.escape(fid.group(1))}", text):
+            f.append(("WARN", str(path), "a form with no action that is stopped in JavaScript: if it prints success with no request behind it, it lies; wire it or label it a sample"))
+            break
+    outside = re.sub(r":root\s*\{[^}]*\}|\[data-theme[^\]]*\]\s*\{[^}]*\}", "", text)
+    if re.search(r"(?:color|background(?:-color)?|border(?:-color)?)\s*:\s*(?:#000(?:000)?|#fff(?:fff)?)\s*[;}\"']", outside, re.I):
+        f.append(("WARN", str(path), "pure #000 or #fff outside the tokens: tint toward the page's hue"))
+    svgs = re.findall(r"<svg\b[^>]*>(?!\s*<title)", text, re.I)
+    if [t for t in svgs if not re.search(r"aria-hidden|aria-label|role\s*=", t, re.I)]:
+        f.append(("WARN", str(path), "an <svg> with no aria-hidden, aria-label or role: hide decoration, name meaning"))
+    if re.search(r"@keyframes|animation\s*:", text) and "prefers-reduced-motion" not in text and "<link" not in text:
+        f.append(("WARN", str(path), "animation with no prefers-reduced-motion fallback"))
+    if [v for v in re.findall(r"<video\b[^>]*>", text, re.I) if re.search(r"\bautoplay\b", v, re.I) and not re.search(r"\bmuted\b", v, re.I)]:
+        f.append(("WARN", str(path), "autoplay video without muted: browsers block it and it surprises users"))
+    if re.search(r"<(?:button|a|li|h[1-4])\b[^>]*>\s*[\U0001F300-\U0001FAFF\u2600-\u27BF]", text):
+        f.append(("WARN", str(path), "an emoji standing in for an icon: use one icon set or none"))
     if len(re.findall(r">\s*0[1-9]\s*<", text)) >= 3:
         f.append(("WARN", str(path), "01/02/03 numbering where order carries no meaning"))
     return f

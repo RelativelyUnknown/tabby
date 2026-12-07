@@ -12,6 +12,10 @@ A Python project's screens: a server-rendered web app, a data app, a docs site, 
 6. **Design canon.** Before the plan, pick the three or four lines from [design-canon.md](design-canon.md) that bear on this page (type, space, grid, hierarchy, restraint) and name them; in the critique, name the line a flaw breaks.
 7. **Visuals and motion.** A landing or public page gets a mark, one visual that belongs to the subject and subtle motion (hover, focus, a small entrance), none of it invented: [visuals-and-motion.md](visuals-and-motion.md); photos come from `scripts/fetch_image.py`, which needs no key for Wikimedia Commons. A text-only, motionless landing page is a skipped decision; an admin form or data table may need less.
 8. **Tokens and type** from [tokens-and-type.md](tokens-and-type.md): the same one-accent palette as the diagrams, so a project's pictures and screens match.
+8a. **Both light and dark, or an unusual layout?** [dark-and-responsive.md](dark-and-responsive.md): derive the dark tokens, two `rem` breakpoints, form-field rules.
+8b. **Another script or language?** Arabic, Persian, Hebrew, Korean, Japanese or Chinese, or `dir="rtl"`: read [scripts-and-languages.md](scripts-and-languages.md) before the type and layout rules.
+8c. **Choosing a font?** [fonts.md](fonts.md): classes with verified-licence faces, the pairing lookup, the wordmark, loading.
+8d. **Choosing a voice for the copy?** [copy-registers.md](copy-registers.md): ten registers and the headline forms.
 9. **Refuse the known defaults** in [refuse.md](refuse.md) unless the brief earns one.
 10. **Check, then look.** `node assets/interfaces/ui-check.mjs <url or file>` measures what a machine can (it needs Playwright Chromium; ask before installing). A finding is fixed, or waived with a reason of at least 12 characters in `.tabby-ui-waivers.json`. Then look at the page at 390 px and at 1280 px, in light and dark, with the keyboard: the checker does not see hierarchy, fit or voice.
 

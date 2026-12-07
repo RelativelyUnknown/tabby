@@ -8,6 +8,7 @@
 //   purpose         a step has no "why" (a motion with no purpose is cut)
 //   step-budget     more than 8 steps
 //   concurrency     more than 2 steps running at once
+//   dead-stretch    more than 3 s inside the story with no step running (the picture sits still and the viewer loses the thread)
 //   loop-seam       anything the story moves is still visible at the start or at the end of the loop (a jump when it restarts)
 //   reduced-motion  with prefers-reduced-motion the page does not stand on its finished picture
 //   offline         the page requested anything that is not a local file
@@ -56,6 +57,11 @@ try {
   let worst = 0, at = 0;
   for (let t = 0; t < end; t += 0.05) { const n = story.filter(s => s.t <= t && t < s.t + s.dur).length; if (n > worst) { worst = n; at = t; } }
   if (worst > 2) fail('concurrency', `${worst} steps run at once around t=${at.toFixed(2)} s (max 2)`);
+
+  let idle = 0, idleAt = 0, run = 0;
+  const first = Math.min(...story.map(s => s.t));
+  for (let t = first; t < end; t += 0.05) { if (story.some(s => s.t <= t && t < s.t + s.dur)) { run = 0; } else { run += 0.05; if (run > idle) { idle = run; idleAt = t - run + 0.05; } } }
+  if (idle > 3) fail('dead-stretch', `nothing moves for ${idle.toFixed(1)} s from t=${idleAt.toFixed(1)} s; add a step, or shorten the gap (a held last frame is fine)`);
 
   const m0 = await page.evaluate(() => window.__anim.maxOpacity(0));
   const m1 = await page.evaluate(t => window.__anim.maxOpacity(t), total - 0.001);

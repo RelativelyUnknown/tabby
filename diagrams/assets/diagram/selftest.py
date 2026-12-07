@@ -38,6 +38,13 @@ MUTATIONS = {
 }
 
 
+WARN_MUTATIONS = {  # seeded defects that only warn: the checker must still say so, and still exit 0
+    "port-corner": lambda s: sub1(s, r'(data-edge="client&gt;api"[^>]*? d=")[^"]*"', r'\1M180,240 H284"'),
+    "port-crowd": lambda s: sub1(s, r'<g data-pill="api&gt;queue">.*?</g>\n', "").replace(
+        "</svg>", '<path data-edge="api&gt;db" d="M448,276 H520 V420 H808" fill="none"/>\n</svg>'),
+}
+
+
 def run(path):
     p = subprocess.run([sys.executable, CHECK, path], capture_output=True, text=True)
     return p.returncode, p.stdout
@@ -67,6 +74,13 @@ def main():
             print(("PASS" if hit and code == 2 else "FAIL"), "control trips", rule, ("(also: " + ", ".join(others) + ")") if others else "")
             if not (hit and code == 2):
                 ok = False
+        for rule, mutate in WARN_MUTATIONS.items():
+            path = os.path.join(tmp, f"warn-{rule}.svg")
+            open(path, "w", encoding="utf-8").write(mutate(BASE))
+            code, out = run(path)
+            hit = f"WARN {rule} " in out and code == 0
+            print(("PASS" if hit else "FAIL"), "control warns", rule)
+            ok = ok and hit
     # a seeded defect kept as a file: the picture that once passed the checker with two labels on top of each other
     code, out = run(os.path.join(HERE, "controls", "label-collision.svg"))
     hit = "FAIL pill-overlap " in out and code == 2

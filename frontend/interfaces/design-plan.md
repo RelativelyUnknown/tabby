@@ -26,6 +26,8 @@ For a landing page: six to nine sections, about 450 visible words at most, a her
 
 ## Redesigning a screen that exists
 
+Copy tests, per headline: can the reader picture it, could it be proven false, could only this business say it. Section heads say what the visitor will see or get (`Three loaves a morning`), not a category (`Features`, `Why us`); the subhead says what it is, for whom and the one difference in twelve words or fewer. Sample data inside a built product uses `example.com` and values that read as samples, never a figure a visitor could take as a claim.
+
 Audit before editing: list each generic sign with where it is, and call the screen heavy, light or no slop. Write a five-line direction (product, character, world, moments, signature) and wait for a yes. Then make the fixes in passes across the whole screen, finishing each before the next: spacing, colour, icons, copy, type, layout, details, visuals, motion. Keep the sections and their order unless the user asks otherwise.
 
 ## 4. Build, then critique once
@@ -35,3 +37,7 @@ After `ui-check` and `scripts/tells_check.py <templates and css>`, look at the p
 ## Copy is design
 
 Controls name their action ("Save changes", not "Submit"); one verb per action through a flow. Empty states say what belongs and what to do. No "Welcome to", no lorem ipsum, no invented figures. Headlines and blurbs pass the swap test in `../../tabby/references/copy-that-sounds-human.md`; run `docs/scripts/prose_check.py` on the page.
+
+## Polish pass
+
+Polish refines; it never hides a redesign. Keep the existing look, content and behaviour; if the concept is wrong, say so and recommend a redesign. Classify each drift before fixing it: a missing token (the system needs a reusable value), a one-off (an existing component or pattern should replace it), a conceptual mismatch (the flow or hierarchy differs from comparable parts of the product) or a local defect. Fix the cause at the narrowest correct level. Work in this order: broken or blocked tasks, data loss and misleading state; missing loading, empty, error, success, disabled and permission states; flow, hierarchy, responsive and design-system drift; visual and motion inconsistency; code and asset cleanup. Do not perfect one corner while the rest sits below the same bar. A checker result is evidence of a defect, not proof of quality: look at the rendered page on its real path.

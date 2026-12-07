@@ -35,6 +35,7 @@ const controls = {
   'reduced-motion': () => base.replace("if (reduce && reduce.matches) { stop(); render(END); }", "if (false) {}"),
   'offline': () => base.replace('</head>', '<link rel="stylesheet" href="https://example.com/x.css"></head>'),
   'page-error': () => base.replace('</body>', '<script>throw new Error("boom")</script></body>'),
+  'dead-stretch': () => withStory([{ t: 0, reveal: 'client', why: 'x' }, { t: 5, reveal: 'api', why: 'x' }]),
   'controls': () => base.replace(/<div class="ctl"[\s\S]*?<\/div>/, ''),
 };
 for (const [rule, make] of Object.entries(controls)) {

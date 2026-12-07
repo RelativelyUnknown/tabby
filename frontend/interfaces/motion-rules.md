@@ -57,6 +57,23 @@ Source for the rows: mblode's `ui-animation` skill; its licence was not checked,
 - A menu that closes when the pointer crosses a gap feels broken; add a short close delay (about 300 ms in Comeau's example).
 - The first tooltip opens after a delay; its neighbours then open instantly with no animation (Kowalski).
 
+## Recipes for stateful controls
+
+From the Hallmark microinteractions guide (MIT), fitted to server-rendered pages. Durations: 120 ms for a press or colour change, 220 ms for hover, tooltip and menu, 300 ms for a modal, drawer or accordion; arrivals ease out, exits ease in and take 60 to 75% of the entrance.
+
+- **Silent success.** When the user can see the result, no toast. Toasts are for failures and for effects the page cannot show: one corner, 4 to 6 s on screen, paused on hover and focus, an error toast carries one retry.
+- **Optimistic with rollback.** Update the screen at once, send the request, and on failure put it back and offer a retry. On a server-rendered page without JavaScript this is a redirect to the same page with the error, keeping the input.
+- **Press and focus.** Hover is one signal (a colour step); press is a 1 px drop; the focus ring appears at once and never animates. The label sits above a field and never moves: a floating label is a placeholder pretending to be a label.
+- **Validation.** First on blur once the field was touched, then on every input, never on the first keystroke. The helper line swaps for the error in the same reserved line so nothing jumps.
+- **Modal.** Use `<dialog>` with `showModal()` (the page behind becomes inert and Escape works). The backdrop fades and the panel scales from 0.96 over 300 ms; first focus goes to the first interactive element, and focus returns to the opener on close.
+- **Menu.** The Popover API gives light-dismiss, Escape and stacking for free; items may stagger 30 ms when there are eight or fewer.
+- **Tooltip.** Opens after 800 to 1000 ms on hover and at once on focus; it stays while the pointer moves onto it and closes on Escape (WCAG 1.4.13).
+- **Tabs.** Move the indicator with `transform`, never `width`; a panel that changes height animates `grid-template-rows` from `0fr` to `1fr`.
+- **Number tick.** Only for real figures: count from the previous value over 400 to 800 ms, format with the locale tools, and announce the final value once (`aria-live="polite"`).
+- **Copy to clipboard.** The button's label swaps to `Copied` for about 2.5 s; no toast, the label is the feedback.
+- **Drag to reorder.** The handle shows on hover and focus, a ghost at half opacity follows, a thin accent line marks the drop target, release snaps in 220 ms with no spring, and arrow keys reorder too.
+- **At most three motion primitives per page** (for example one reveal, one hover signal, one functional loop). Under reduced motion, spatial movement collapses to a 150 ms fade and state still changes.
+
 ## Accessibility
 
 - `@media (prefers-reduced-motion: reduce)` makes non-essential motion instant. WCAG 2.2 criterion 2.3.3 (AAA) asks that motion triggered by interaction can be turned off; the OS setting counts as that signal (W3C WAI).

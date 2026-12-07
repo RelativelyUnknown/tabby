@@ -39,6 +39,34 @@ class Tells(unittest.TestCase):
         code, out = run(TELLS, self.page("a{outline:none}a:focus-visible{outline:2px solid}"))
         self.assertEqual(code, 0, out)
 
+    def test_hallmark_derived_checks_fire_and_a_clean_page_is_silent(self):
+        d = pathlib.Path(tempfile.mkdtemp())
+        (d / "bad.html").write_text(
+            "<style>.hero{min-height:100vh;width:100vw;color:#000}@keyframes a{}</style>"
+            "<div style='background:#ff5f56'></div><p>A &middot; B</p><p>Read · Write · Ship</p>"
+            "<form id=f><button>Join</button></form><script>f.onsubmit=e=>e.preventDefault()</script>"
+            "<svg width=2></svg><video autoplay src=a.mp4></video><button>\U0001F680 Go</button>")
+        (d / "good.html").write_text(
+            "<style>:root{--ink:#000}.hero{min-height:100dvh;width:100%}@media (prefers-reduced-motion:reduce){*{animation:none}}</style>"
+            "<form action='/join' method=post><button>Join</button></form><svg aria-hidden=true></svg>"
+            "<video autoplay muted src=a.mp4></video>")
+        code, out = run(TELLS, str(d / "bad.html"))
+        for text in ("100vh", "100vw", "traffic-light", "template punctuation", "no action", "pure #000", "<svg>", "reduced-motion", "autoplay video", "emoji"):
+            self.assertIn(text, out)
+        code, out = run(TELLS, str(d / "good.html"))
+        self.assertNotIn("WARN", out)
+
+    def test_reviewer_cases_no_false_positives(self):
+        d = pathlib.Path(tempfile.mkdtemp())
+        (d / "ok.html").write_text(
+            "<style>.a{min-height:100vh;min-height:100dvh}.b{line-height:100vh}</style>"
+            "<form hx-delete='/x'><button>Go</button></form><script>document.onkeydown=e=>e.preventDefault()</script>")
+        code, out = run(TELLS, str(d / "ok.html"))
+        self.assertNotIn("100vh", out)
+        self.assertNotIn("no action", out)
+        (d / "line.css").write_text(".b{line-height:100vh}")
+        self.assertNotIn("100vh", run(TELLS, str(d / "line.css"))[1])
+
     def test_inter_only_and_transition_all_warn_without_failing(self):
         code, out = run(TELLS, self.page("body{font-family:Inter,sans-serif}a{transition:all .2s}"))
         self.assertEqual(code, 0)
@@ -94,6 +122,29 @@ class Prose(unittest.TestCase):
         self.assertNotIn(": there is/are", out)
         self.assertNotIn("directional", out)
         self.assertNotIn("skipped", out)
+
+    def test_copy_mode_flags_second_generation_tells_and_clean_copy_is_silent(self):
+        bad = "# Twelve rooms. Three ways to stay.\n\nWe are honest about prices. No forms, no back-and-forth. We book it, ensuring a smooth start. Look no further.\n"
+        code, out = run(PROSE, self.doc(bad), "--copy")
+        for rule in ("two-fragment heading", "virtue word", "negation run", "-ing rider", "stock line"):
+            self.assertIn(rule, out)
+        code, out = run(PROSE, self.doc(bad))
+        self.assertNotIn("virtue word", out)
+        code, out = run(PROSE, self.doc("# Rooms and prices\n\nA double room costs 90 euros a night. Breakfast is 12 euros.\n"), "--copy")
+        for rule in ("two-fragment", "virtue", "negation", "rider", "stock"):
+            self.assertNotIn(rule, out)
+
+    def test_two_fragment_heading_fires_in_html_copy(self):
+        f = tempfile.NamedTemporaryFile("w", suffix=".html", delete=False)
+        f.write("<h1>Twelve rooms. Three ways to stay.</h1><p>A room costs 90 euros.</p>")
+        f.close()
+        self.assertIn("two-fragment heading", run(PROSE, f.name)[1])
+
+    def test_staged_run_up_is_flagged_everywhere(self):
+        code, out = run(PROSE, self.doc("# Caching\n\nLet's dive in. Here's what you need to know.\n"))
+        self.assertIn("staged run-up", out)
+        code, out = run(PROSE, self.doc("# Caching\n\nResponses are cached for 60 seconds.\n"))
+        self.assertNotIn("run-up", out)
 
     def test_bold_lead_run_survives_blank_lines_and_reports_first_line(self):
         code, out = run(PROSE, self.doc("# Notes\n\nIntro.\n\n- **A:** one\n\n- **B:** two\n\n- **C:** three\n"))
@@ -260,6 +311,52 @@ class Prose(unittest.TestCase):
             d = run_deal("--kind", "service", "--seed", str(seed), "--no-history")
             self.assertNotEqual(d["hero"], "film")
             self.assertIn(d["moments"][0], ("a headline that draws in once, word by word", "one number that counts up when it arrives", "type whose weight changes on hover", "an image revealed by a sliding mask, once"))
+
+
+class UiLookup(unittest.TestCase):
+    U = ROOT / "frontend/scripts/ui_lookup.py"
+
+    def test_data_is_complete_licensed_and_contrast_safe(self):
+        import json
+        d = ROOT / "frontend/assets/ui-data"
+        pal = json.loads((d / "palettes.json").read_text())
+        fonts = json.loads((d / "fonts.json").read_text())
+        self.assertEqual((len(pal), len(fonts)), (194, 74))
+        def rel(h):
+            c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+            c = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in c]
+            return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]
+        ratio = lambda a, b: (max(rel(a), rel(b)) + .05) / (min(rel(a), rel(b)) + .05)
+        pairs = (("on_primary", "primary"), ("on_accent", "accent"), ("on_secondary", "secondary"), ("foreground", "background"),
+                 ("muted_foreground", "muted"), ("card_foreground", "card"), ("on_destructive", "destructive"))
+        count = 0
+        for p in pal:
+            for a, b in pairs:
+                count += 1
+                self.assertGreaterEqual(ratio(p[a], p[b]), 4.5, f'{p["product"]} {a} on {b}')
+        self.assertEqual(count, 1358)
+        for f in fonts:
+            self.assertTrue(set(f["licence"]) <= {"OFL", "APACHE2"}, f["name"])
+        self.assertTrue((d / "LICENSE-ui-ux-pro-max-MIT.txt").read_text().startswith("MIT License"))
+
+    def test_product_lookup_finds_the_matching_row_and_adds_palette_and_fonts(self):
+        code, out = run(self.U, "product", "legal services", "--limit", "1")
+        self.assertEqual(code, 0)
+        self.assertTrue(out.startswith("Legal Services:"), out)
+        self.assertIn("Palette: Legal Services", out)
+        self.assertIn("Fonts:", out)
+
+    def test_each_kind_answers_and_nonsense_matches_nothing(self):
+        for kind, q in (("fonts", "legal"), ("palette", "fintech"), ("chart", "trend"), ("ux", "form"), ("qss", "theme")):
+            code, out = run(self.U, kind, q, "--limit", "1")
+            self.assertEqual((code, bool(out.strip())), (0, True), kind)
+        code, out = run(self.U, "ux", "zzzzqq")
+        self.assertEqual((code, out.strip()), (0, ""))
+
+    def test_bad_limit_is_a_clean_argument_error(self):
+        code, out = run(self.U, "ux", "form", "--limit", "0")
+        self.assertEqual(code, 2)
+        self.assertNotIn("Traceback", out)
 
 
 class Periods(unittest.TestCase):

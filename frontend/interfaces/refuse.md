@@ -62,7 +62,12 @@ Tables, grids of equal cards and bullet stacks are what a model builds whenever 
 - Generic claims ("a seamless, powerful platform"), forced contrast ("Not a tool. A platform."), and puffery. Say what it does.
 - The same sentence repeated inside one block; filler in a button; an error with no way out.
 - Figures, quotes, logos or testimonials the project does not have. Mark a placeholder as one.
+- A greeting as the title (`Welcome back, Sam! 👋`): the title names the context (the page, the period). No exclamation marks in interface text; headings, labels and buttons end without a full stop; hype badges (`New ✨`, `Beta 🚀`, `PRO`) go unless the product needs them, and then they are quiet text; keyboard shortcuts are small keycaps.
 - Em dashes used as a tic. (See `voice-and-style.md` in the `docs` skill for the wider list.)
+
+## Opening a section without an eyebrow
+
+Ask what the reader does not yet know. If nothing, open with nothing: space above, the heading flush. Otherwise: let the heading announce its subject in its first two words; a bold lead-in inside the first paragraph; a rule that does more than rule; a real numbered list when the sequence is real; a caption below the content instead of a label above it; a change of paper at the band's edge; or a running head that persists. Two moves in a section at most. A label is legitimate when it names something present: a `figcaption`, a table head, a form label, a byline, a unit after its figure.
 
 ## Never the whole page
 

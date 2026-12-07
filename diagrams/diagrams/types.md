@@ -113,3 +113,27 @@ Events in one row, in time order, each with its date in the role line. Equal spa
 - Budget: 9 events. Two timelines compared are two rows with the same scale.
 - A date list with nothing to say about the gaps is a table.
 
+## Class structure
+
+**The reader asks:** What are the classes, what do they own and inherit, and what do they only use?
+
+A table node per class: the name, then one row per attribute or method that matters (`name: type`, `method(arg) -> Return`), attributes before methods; mark an abstract class or a `Protocol` in the role line. The builder has one arrowhead, so say the relationship in the connector's label instead of the UML ending: `extends`, `implements`, `owns` (the owner's lifecycle covers the part), `has` (independent), `uses`. Solid for ownership and inheritance, dashed for `implements` and `uses`. The focal node is the class being added or changed.
+
+- Budget: 8 classes, 5 rows each. Hide private helpers and plumbing; say what you left out in the subtitle.
+- Draw a module's classes only when the reader needs the shape of the model. A dependency graph answers "what imports what"; a class picture answers "what is this made of".
+- Not here: call order (sequence), lifecycle (state machine), tables (entity-relationship).
+
+## Data pipeline and storage tiers
+
+**The reader asks:** How does data move and change, and what quality does each stage hold?
+
+For a pipeline across roles, use a swimlane whose nodes name the payload in and out (`raw files`, `table`, `report`) and the tool at each step; one focal stage (the one the reader must understand). For a tiered store (raw, cleaned, aggregated, archive), use a layer stack or one column per tier, each stating its format, who writes it, what an example row looks like and the promotion step to the next tier (`remove PII`, `deduplicate`). Label units and retention (`kept 5 years`).
+
+- Budget: 4 lanes and 6 steps, or 3 to 6 tiers.
+- Do not merge storage and processing in one box: a store has a format, a step has a tool.
+
+## Branches and releases
+
+**The reader asks:** What happened on which branch, and where did the merge come from?
+
+One horizontal lane per branch (2 to 5), trunk on top, commits left to right, a merge drawn as a commit with two parents on different lanes. Use it to explain a release cut, a hotfix or a backport. Prefer a timeline when dates matter and there is no branching.
