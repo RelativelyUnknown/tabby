@@ -34,6 +34,8 @@ Every image has `alt` (or `alt=""` when decorative), a set width and height so t
 
 ## Motion that is felt, not watched
 
+Timing, curves, cost and accessibility numbers are in `motion-rules.md`; read it when you tune a transition.
+
 Subtle motion is part of the design, and a page with none feels dead. Use these, and only these, unless the brief asks for more:
 
 - **Hover and press** on every control: 150 to 200 ms, `transform` and `opacity` or colour, ease-out. A button lifts 1 to 2 px or darkens; a linked card lifts 2 px; a photo zooms 1.02 to 1.03; a link underline slides in; a card's border or shadow eases.

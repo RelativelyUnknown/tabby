@@ -4,7 +4,7 @@ A diagram answers one question a reader has about structure, order or state. Wri
 
 ## Cut before you draw
 
-State the type, the size and what you left out in one line before drawing. Then apply the remove test: drop any node, arrow or label the reader can do without, and keep the picture only if it tells the reader more than a paragraph would. After rendering, name at least one defect you see (a crowded label, a weak focal node) and fix it; look twice at most.
+State the type, the size and what you left out in one line before drawing. Then apply the remove test: drop any node, arrow or label the reader can do without, and keep the picture only if it tells the reader more than a paragraph would. After rendering, name at least one defect you see (a crowded label, a weak focal node) and fix it; look twice at most. The books' rules for labels, colour and grouping are in [canon.md](canon.md). A second check: cover every label, and the structure and the direction of flow should still show what matters. Edit the existing spec instead of redrawing it, and build a large diagram in sections. Pick the shape by the input: layers for architecture, a left-to-right pipeline for data flow, a branching tree for a decision (a blog analysis of the Excalidraw diagram skill, second-hand; cathrynlavery/diagram-design, MIT: one accent kept for the first thing to look at, every node earns its place).
 
 ## Pick the type from the question
 

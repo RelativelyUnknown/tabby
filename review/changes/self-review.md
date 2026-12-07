@@ -42,6 +42,14 @@ Slop is accidental complexity that came in with the change. Report it as a findi
 
 If you wrote the change yourself, none of this is cleaned up afterwards: it is prevented while writing ([minimalism-reuse-names.md](../../tabby/development/code/minimalism-reuse-names.md)). A review of your own work finds what you could not see while writing.
 
+## Standards from the review literature
+
+- Approve once the change clearly improves the overall code health, even if it is not how you would have written it; do not approve one that makes it worse. Prefix optional polish with "Nit:" so the author knows it is not required (Google, *Software Engineering at Google* chapter 9 and eng-practices: read).
+- Facts and data beat opinion; the project's style guide is final on style; a design choice is judged on engineering principles, not preference (eng-practices).
+- A change does one thing, includes its own tests (refactorings too), keeps the build working, and ships an API together with a use of it. About 100 lines is usually reasonable and 1000 is too large; separate a refactoring from a feature or a fix (eng-practices, small changes).
+- The description's first line says what changed and the body says why; "Bug fix" is not a description (SWE at Google chapter 9).
+- Design disagreements are settled before the code review, which then checks the code matches the design (SWE at Google chapter 9).
+
 ## Closing the review
 
 Follow the report shape in [process-and-reporting.md](../security-audit/process-and-reporting.md): verdict first, one tight entry per finding, no preamble or recap.

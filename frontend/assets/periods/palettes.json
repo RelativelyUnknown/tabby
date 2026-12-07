@@ -1,0 +1,2905 @@
+{
+"source": "MetBrewer 0.2.0 (CC0, Blake R. Mills) and lisa 0.1.2 (MIT, Tyler Littlefield), read from the CRAN packages; artwork, year and culture for MetBrewer from its README. 'era' is Tabby's own bucket from the year; lisa carries artist names only.",
+"palettes": [
+{
+"id": "met:Archambault",
+"set": "MetBrewer",
+"name": "Archambault",
+"work": "Woman\u2019s Dress and Accessories, 2005, Jodi Archambault, Hunkpapa Lakota (Teton Sioux)",
+"year": 2005,
+"era": "modern",
+"colours": [
+"#88a0dc",
+"#381a61",
+"#7c4b73",
+"#ed968c",
+"#ab3329",
+"#e78429",
+"#f9d14a"
+]
+},
+{
+"id": "met:Austria",
+"set": "MetBrewer",
+"name": "Austria",
+"work": "Adoration of the Magi from Seven Scenes from the Life of Christ, 1390, Artists Unknown, Austrian",
+"year": 1390,
+"era": "medieval",
+"colours": [
+"#a40000",
+"#16317d",
+"#007e2f",
+"#ffcd12",
+"#b86092",
+"#721b3e",
+"#00b7a7"
+]
+},
+{
+"id": "met:Benedictus",
+"set": "MetBrewer",
+"name": "Benedictus",
+"work": "Relais, 1930 : quinze planches donnant quarante-deux motifs d\u00e9coratifs : enluminure d'art de J. Saud\u00e9 : pr\u00e9liminaires de Y. Rambosson, 1930, Edouard B\u00e9nedictus, French",
+"year": 1930,
+"era": "modern",
+"colours": [
+"#9a133d",
+"#b93961",
+"#d8527c",
+"#f28aaa",
+"#f9b4c9",
+"#f9e0e8",
+"#ffffff",
+"#eaf3ff",
+"#c5daf6",
+"#a1c2ed",
+"#6996e3",
+"#4060c8",
+"#1a318b"
+]
+},
+{
+"id": "met:Cassatt1",
+"set": "MetBrewer",
+"name": "Cassatt1",
+"work": "The Cup of Tea, 1880-1881, Mary Cassatt, American",
+"year": 1880,
+"era": "impressionist",
+"colours": [
+"#b1615c",
+"#d88782",
+"#e3aba7",
+"#edd7d9",
+"#c9c9dd",
+"#9d9dc7",
+"#8282aa",
+"#5a5a83"
+]
+},
+{
+"id": "met:Cassatt2",
+"set": "MetBrewer",
+"name": "Cassatt2",
+"work": "Lilacs in a Window (Vase de Lilas a la Fenetre), 1880\u201383, Mary Cassatt, American",
+"year": 1880,
+"era": "impressionist",
+"colours": [
+"#2d223c",
+"#574571",
+"#90719f",
+"#b695bc",
+"#dec5da",
+"#c1d1aa",
+"#7fa074",
+"#466c4b",
+"#2c4b27",
+"#0e2810"
+]
+},
+{
+"id": "met:Cross",
+"set": "MetBrewer",
+"name": "Cross",
+"work": "Cap N\u00e8gre, 1909, Henri-Edmond Cross, French",
+"year": 1909,
+"era": "impressionist",
+"colours": [
+"#c969a1",
+"#ce4441",
+"#ee8577",
+"#eb7926",
+"#ffbb44",
+"#859b6c",
+"#62929a",
+"#004f63",
+"#122451"
+]
+},
+{
+"id": "met:Degas",
+"set": "MetBrewer",
+"name": "Degas",
+"work": "The Rehearsal of the Ballet Onstage, 1874, Edgar Degas, French",
+"year": 1874,
+"era": "impressionist",
+"colours": [
+"#591d06",
+"#96410e",
+"#e5a335",
+"#556219",
+"#418979",
+"#2b614e",
+"#053c29"
+]
+},
+{
+"id": "met:Demuth",
+"set": "MetBrewer",
+"name": "Demuth",
+"work": "I Saw the Figure 5 in Gold, 1928, Charles Demuth, American",
+"year": 1928,
+"era": "modern",
+"colours": [
+"#591c19",
+"#9b332b",
+"#b64f32",
+"#d39a2d",
+"#f7c267",
+"#b9b9b8",
+"#8b8b99",
+"#5d6174",
+"#41485f",
+"#262d42"
+]
+},
+{
+"id": "met:Derain",
+"set": "MetBrewer",
+"name": "Derain",
+"work": "The Palace of Westminster, 1906\u20131907, Andr\u00e9 Derain, French",
+"year": 1906,
+"era": "impressionist",
+"colours": [
+"#efc86e",
+"#97c684",
+"#6f9969",
+"#aab5d5",
+"#808fe1",
+"#5c66a8",
+"#454a74"
+]
+},
+{
+"id": "met:Egypt",
+"set": "MetBrewer",
+"name": "Egypt",
+"work": "The King with Isis, Tomb of Haremhab, A.D. 1910\u20131911; original ca. 1323\u20131295 B.C., Twentieth Century; original New Kingdom",
+"year": 1910,
+"era": "impressionist",
+"colours": [
+"#dd5129",
+"#0f7ba2",
+"#43b284",
+"#fab255"
+]
+},
+{
+"id": "met:Gauguin",
+"set": "MetBrewer",
+"name": "Gauguin",
+"work": "A Farm in Brittany, 1874, Paul Gauguin, French",
+"year": 1874,
+"era": "impressionist",
+"colours": [
+"#b04948",
+"#811e18",
+"#9e4013",
+"#c88a2c",
+"#4c6216",
+"#1a472a"
+]
+},
+{
+"id": "met:Greek",
+"set": "MetBrewer",
+"name": "Greek",
+"work": "Terracotta neck-amphora (jar), ca. 550\u2013540 B.C., Greek",
+"year": -550,
+"era": "ancient",
+"colours": [
+"#3c0d03",
+"#8d1c06",
+"#e67424",
+"#ed9b49",
+"#f5c34d"
+]
+},
+{
+"id": "met:Hiroshige",
+"set": "MetBrewer",
+"name": "Hiroshige",
+"work": "Sailing Boats Returning to Yabase, Lake Biwa, 1835, Utagawa Hiroshige, Japanese",
+"year": 1835,
+"era": "long-19th",
+"colours": [
+"#e76254",
+"#ef8a47",
+"#f7aa58",
+"#ffd06f",
+"#ffe6b7",
+"#aadce0",
+"#72bcd5",
+"#528fad",
+"#376795",
+"#1e466e"
+]
+},
+{
+"id": "met:Hokusai1",
+"set": "MetBrewer",
+"name": "Hokusai1",
+"work": "Poem by Gon-Ch\u016bnagon Sadaie, from the series One Hundred Poems Explained by the Nurse (Hyakunin isshu uba ga etoki), 1760\u20131849, Katsushika Hokusai, Japanese",
+"year": 1760,
+"era": "long-19th",
+"colours": [
+"#6d2f20",
+"#b75347",
+"#df7e66",
+"#e09351",
+"#edc775",
+"#94b594",
+"#224b5e"
+]
+},
+{
+"id": "met:Hokusai2",
+"set": "MetBrewer",
+"name": "Hokusai2",
+"work": "Lake Suwa in Shinano Province (Shinsh\u016b Suwako), from the series Thirty-six Views of Mount Fuji (Fugaku sanj\u016brokkei), 1830-32, Katsushika Hokusai, Japanese",
+"year": 1830,
+"era": "long-19th",
+"colours": [
+"#abc9c8",
+"#72aeb6",
+"#4692b0",
+"#2f70a1",
+"#134b73",
+"#0a3351"
+]
+},
+{
+"id": "met:Hokusai3",
+"set": "MetBrewer",
+"name": "Hokusai3",
+"work": "Y\u014dr\u014d Waterfall in Mino Province (Mino no Y\u014dr\u014d no taki), from the series A Tour of Waterfalls in Various Provinces (Shokoku taki meguri), 1832, Katsushika Hokusai, Japanese",
+"year": 1832,
+"era": "long-19th",
+"colours": [
+"#d8d97a",
+"#95c36e",
+"#74c8c3",
+"#5a97c1",
+"#295384",
+"#0a2e57"
+]
+},
+{
+"id": "met:Homer1",
+"set": "MetBrewer",
+"name": "Homer1",
+"work": "The Veteran in a New Field, 1865, Winslow Homer, American",
+"year": 1865,
+"era": "impressionist",
+"colours": [
+"#551f00",
+"#a62f00",
+"#df7700",
+"#f5b642",
+"#fff179",
+"#c3f4f6",
+"#6ad5e8",
+"#32b2da"
+]
+},
+{
+"id": "met:Homer2",
+"set": "MetBrewer",
+"name": "Homer2",
+"work": "Flower Garden and Bungalow, Bermuda, 1899, Winslow Homer, American",
+"year": 1899,
+"era": "impressionist",
+"colours": [
+"#bf3626",
+"#e9851d",
+"#f9c53b",
+"#aeac4c",
+"#788f33",
+"#165d43"
+]
+},
+{
+"id": "met:Ingres",
+"set": "MetBrewer",
+"name": "Ingres",
+"work": "Jos\u00e9phine-\u00c9l\u00e9onore-Marie-Pauline de Galard de Brassac de B\u00e9arn (1825\u20131860), Princesse de Broglie, 1851\u201353, Jean Auguste Dominique Ingres, French",
+"year": 1825,
+"era": "long-19th",
+"colours": [
+"#041d2c",
+"#06314e",
+"#18527e",
+"#2e77ab",
+"#d1b252",
+"#a97f2f",
+"#7e5522",
+"#472c0b"
+]
+},
+{
+"id": "met:Isfahan1",
+"set": "MetBrewer",
+"name": "Isfahan1",
+"work": "Mihrab (Prayer Niche), dated A.H. 755/ A.D. 1354\u201355,  From Iran, Isfahan",
+"year": 1354,
+"era": "medieval",
+"colours": [
+"#4e3910",
+"#845d29",
+"#ae8548",
+"#e3c28b",
+"#4fb6ca",
+"#178f92",
+"#175f5d",
+"#054544"
+]
+},
+{
+"id": "met:Isfahan2",
+"set": "MetBrewer",
+"name": "Isfahan2",
+"work": "Garden Gathering, 1640\u201350, From Iran, Isfahan",
+"year": 1640,
+"era": "early-modern",
+"colours": [
+"#d7aca1",
+"#ddc000",
+"#79ad41",
+"#34b6c6",
+"#4063a3"
+]
+},
+{
+"id": "met:Java",
+"set": "MetBrewer",
+"name": "Java",
+"work": "Skirt, 20th Century, Javanese People, Javanese",
+"year": null,
+"era": "modern",
+"colours": [
+"#663171",
+"#cf3a36",
+"#ea7428",
+"#e2998a",
+"#0c7156"
+]
+},
+{
+"id": "met:Johnson",
+"set": "MetBrewer",
+"name": "Johnson",
+"work": "Jitterbugs V, 1941\u201342, William Henry Johnson, American",
+"year": 1941,
+"era": "modern",
+"colours": [
+"#a00e00",
+"#d04e00",
+"#f6c200",
+"#0086a8",
+"#132b69"
+]
+},
+{
+"id": "met:Juarez",
+"set": "MetBrewer",
+"name": "Juarez",
+"work": "The Entombment of Christ, 1702, Juan Rodr\u00edguez Ju\u00e1rez, Mexican",
+"year": 1702,
+"era": "early-modern",
+"colours": [
+"#a82203",
+"#208cc0",
+"#f1af3a",
+"#cf5e4e",
+"#637b31",
+"#003967"
+]
+},
+{
+"id": "met:Kandinsky",
+"set": "MetBrewer",
+"name": "Kandinsky",
+"work": "Kleine Welten IV (Small Worlds IV), 1922, Vasily Kandinsky, French, born Russia",
+"year": 1922,
+"era": "modern",
+"colours": [
+"#3b7c70",
+"#ce9642",
+"#898e9f",
+"#3b3a3e"
+]
+},
+{
+"id": "met:Klimt",
+"set": "MetBrewer",
+"name": "Klimt",
+"work": "M\u00e4da Primavesi (1903\u20132000), 1912-13, Gustav Klimt, Austrian",
+"year": 1903,
+"era": "impressionist",
+"colours": [
+"#df9ed4",
+"#c93f55",
+"#eacc62",
+"#469d76",
+"#3c4b99",
+"#924099"
+]
+},
+{
+"id": "met:Lakota",
+"set": "MetBrewer",
+"name": "Lakota",
+"work": "Dress, 1870, Lakota/Teton Sioux, Native American",
+"year": 1870,
+"era": "impressionist",
+"colours": [
+"#04a3bd",
+"#f0be3d",
+"#931e18",
+"#da7901",
+"#247d3f",
+"#20235b"
+]
+},
+{
+"id": "met:Manet",
+"set": "MetBrewer",
+"name": "Manet",
+"work": "Boating, 1874, Edouard Manet, French",
+"year": 1874,
+"era": "impressionist",
+"colours": [
+"#3b2319",
+"#80521c",
+"#d29c44",
+"#ebc174",
+"#ede2cc",
+"#7ec5f4",
+"#4585b7",
+"#225e92",
+"#183571",
+"#43429b",
+"#5e65be"
+]
+},
+{
+"id": "met:Monet",
+"set": "MetBrewer",
+"name": "Monet",
+"work": "Bridge over a Pond of Water Lilies, 1899, Claude Monet, French",
+"year": 1899,
+"era": "impressionist",
+"colours": [
+"#4e6d58",
+"#749e89",
+"#abccbe",
+"#e3cacf",
+"#c399a2",
+"#9f6e71",
+"#41507b",
+"#7d87b2",
+"#c2cae3"
+]
+},
+{
+"id": "met:Moreau",
+"set": "MetBrewer",
+"name": "Moreau",
+"work": "Oedipus and the Sphinx, 1864, Gustave Moreau, French",
+"year": 1864,
+"era": "impressionist",
+"colours": [
+"#421600",
+"#792504",
+"#bc7524",
+"#8dadca",
+"#527baa",
+"#104839",
+"#082844"
+]
+},
+{
+"id": "met:Morgenstern",
+"set": "MetBrewer",
+"name": "Morgenstern",
+"work": "Jungfrau, M\u00f6nch, and Eiger, 1851, Carl Morgenstern, German",
+"year": 1851,
+"era": "long-19th",
+"colours": [
+"#98768e",
+"#b08ba5",
+"#c7a2b6",
+"#dfbbc8",
+"#ffc680",
+"#ffb178",
+"#db8872",
+"#a56457"
+]
+},
+{
+"id": "met:Nattier",
+"set": "MetBrewer",
+"name": "Nattier",
+"work": "Madame Bergeret de Frouville as Diana, 1756, Jean Marc Nattier, French",
+"year": 1756,
+"era": "long-19th",
+"colours": [
+"#52271c",
+"#944839",
+"#c08e39",
+"#7f793c",
+"#565c33",
+"#184948",
+"#022a2a"
+]
+},
+{
+"id": "met:Navajo",
+"set": "MetBrewer",
+"name": "Navajo",
+"work": "Serape, 1865\u201370, Navajo",
+"year": 1865,
+"era": "impressionist",
+"colours": [
+"#660d20",
+"#e59a52",
+"#edce79",
+"#094568",
+"#e1c59a"
+]
+},
+{
+"id": "met:NewKingdom",
+"set": "MetBrewer",
+"name": "NewKingdom",
+"work": "Blue-Painted Ibex Amphora from Malqata, ca. 1390\u20131353 B.C., New Kingdom",
+"year": 1390,
+"era": "medieval",
+"colours": [
+"#e1846c",
+"#9eb4e0",
+"#e6bb9e",
+"#9c6849",
+"#735852"
+]
+},
+{
+"id": "met:Nizami",
+"set": "MetBrewer",
+"name": "Nizami",
+"work": "\"Laila and Majnun in School\", Folio 129 from a Khamsa (Quintet) of Nizami of Ganja, A.H. 931/A.D. 1524\u201325, Nizami, Made in present-day Afghanistan, Herat",
+"year": 1524,
+"era": "early-modern",
+"colours": [
+"#dd7867",
+"#b83326",
+"#c8570d",
+"#edb144",
+"#8cc8bc",
+"#7da7ea",
+"#5773c0",
+"#1d4497"
+]
+},
+{
+"id": "met:OKeeffe1",
+"set": "MetBrewer",
+"name": "OKeeffe1",
+"work": "From the Faraway, Nearby, 1937, Georgia O'Keeffe, American",
+"year": 1937,
+"era": "modern",
+"colours": [
+"#6b200c",
+"#973d21",
+"#da6c42",
+"#ee956a",
+"#fbc2a9",
+"#f6f2ee",
+"#bad6f9",
+"#7db0ea",
+"#447fdd",
+"#225bb2",
+"#133e7e"
+]
+},
+{
+"id": "met:OKeeffe2",
+"set": "MetBrewer",
+"name": "OKeeffe2",
+"work": "Red and Yellow Cliffs, 1940, Georgia O'Keeffe, American",
+"year": 1940,
+"era": "modern",
+"colours": [
+"#fbe3c2",
+"#f2c88f",
+"#ecb27d",
+"#e69c6b",
+"#d37750",
+"#b9563f",
+"#92351e"
+]
+},
+{
+"id": "met:Paquin",
+"set": "MetBrewer",
+"name": "Paquin",
+"work": "Evening Dress, 1937, House of Paquin by Ana de Pombo, French House, Spanish Designer",
+"year": 1937,
+"era": "modern",
+"colours": [
+"#831818",
+"#c62320",
+"#f05b43",
+"#f78462",
+"#feac81",
+"#f7dea3",
+"#ced1af",
+"#98ab76",
+"#748f46",
+"#47632a",
+"#275024"
+]
+},
+{
+"id": "met:Peru1",
+"set": "MetBrewer",
+"name": "Peru1",
+"work": "Ear Ornament, Winged Runner, A.D. 400\u2013700, Moche, Peruvian",
+"year": 400,
+"era": "ancient",
+"colours": [
+"#b5361c",
+"#e35e28",
+"#1c9d7c",
+"#31c7ba",
+"#369cc9",
+"#3a507f"
+]
+},
+{
+"id": "met:Peru2",
+"set": "MetBrewer",
+"name": "Peru2",
+"work": "Tunic with Confronting Catfish, A.D. 800\u2013850, Nasca-Wari, Peruvian",
+"year": 800,
+"era": "medieval",
+"colours": [
+"#65150b",
+"#961f1f",
+"#c0431f",
+"#f19425",
+"#c59349",
+"#533d14"
+]
+},
+{
+"id": "met:Pillement",
+"set": "MetBrewer",
+"name": "Pillement",
+"work": "A Shipwreck in a Storm, 1782, Jean Pillement, French",
+"year": 1782,
+"era": "long-19th",
+"colours": [
+"#a9845b",
+"#697852",
+"#738e8e",
+"#44636f",
+"#2b4655",
+"#0f252f"
+]
+},
+{
+"id": "met:Pissaro",
+"set": "MetBrewer",
+"name": "Pissaro",
+"work": "Washerwoman, Study, 1880, Camille Pissarro, French",
+"year": 1880,
+"era": "impressionist",
+"colours": [
+"#134130",
+"#4c825d",
+"#8cae9e",
+"#8dc7dc",
+"#508ca7",
+"#1a5270",
+"#0e2a4d"
+]
+},
+{
+"id": "met:Redon",
+"set": "MetBrewer",
+"name": "Redon",
+"work": "Pandora, 1914, Odilon Redon, French",
+"year": 1914,
+"era": "impressionist",
+"colours": [
+"#5b859e",
+"#1e395f",
+"#75884b",
+"#1e5a46",
+"#df8d71",
+"#af4f2f",
+"#d48f90",
+"#732f30",
+"#ab84a5",
+"#59385c",
+"#d8b847",
+"#b38711"
+]
+},
+{
+"id": "met:Renoir",
+"set": "MetBrewer",
+"name": "Renoir",
+"work": "Nini in the Garden (Nini Lopez), 1876, Auguste Renoir, French",
+"year": 1876,
+"era": "impressionist",
+"colours": [
+"#17154f",
+"#2f357c",
+"#6c5d9e",
+"#9d9cd5",
+"#b0799a",
+"#f6b3b0",
+"#e48171",
+"#bf3729",
+"#e69b00",
+"#f5bb50",
+"#ada43b",
+"#355828"
+]
+},
+{
+"id": "met:Signac",
+"set": "MetBrewer",
+"name": "Signac",
+"work": "Notre-Dame-de-la-Garde (La Bonne-M\u00e8re), Marseilles, 1905-06, Paul Signac, French",
+"year": 1905,
+"era": "impressionist",
+"colours": [
+"#fbe183",
+"#f4c40f",
+"#fe9b00",
+"#d8443c",
+"#9b3441",
+"#de597c",
+"#e87b89",
+"#e6a2a6",
+"#aa7aa1",
+"#9f5691",
+"#633372",
+"#1f6e9c",
+"#2b9b81",
+"#92c051"
+]
+},
+{
+"id": "met:Tam",
+"set": "MetBrewer",
+"name": "Tam",
+"work": "Dragon Robe, 1998, Vivienne Tam, American, born China",
+"year": 1998,
+"era": "modern",
+"colours": [
+"#ffd353",
+"#ffb242",
+"#ef8737",
+"#de4f33",
+"#bb292c",
+"#9f2d55",
+"#62205f",
+"#341648"
+]
+},
+{
+"id": "met:Tara",
+"set": "MetBrewer",
+"name": "Tara",
+"work": "Maharana Sarup Singh Inspects a Prize Stallion, 1845\u201346, Tara, Western India, Rajasthan, Mewar",
+"year": 1845,
+"era": "long-19th",
+"colours": [
+"#eab1c6",
+"#d35e17",
+"#e18a1f",
+"#e9b109",
+"#829d44"
+]
+},
+{
+"id": "met:Thomas",
+"set": "MetBrewer",
+"name": "Thomas",
+"work": "Formes et couleurs: vingt planches en couleurs contenant soixante-sept motifs decoratifs, 1921, Auguste H. Thomas, French",
+"year": 1921,
+"era": "modern",
+"colours": [
+"#b24422",
+"#c44d76",
+"#4457a5",
+"#13315f",
+"#b1a1cc",
+"#59386c",
+"#447861",
+"#7caf5c"
+]
+},
+{
+"id": "met:Tiepolo",
+"set": "MetBrewer",
+"name": "Tiepolo",
+"work": "The Glorification of the Barbaro Family, 1750, Giovanni Battista Tiepolo, Italian",
+"year": 1750,
+"era": "long-19th",
+"colours": [
+"#802417",
+"#c06636",
+"#ce9344",
+"#e8b960",
+"#646e3b",
+"#2b5851",
+"#508ea2",
+"#17486f"
+]
+},
+{
+"id": "met:Troy",
+"set": "MetBrewer",
+"name": "Troy",
+"work": "The Declaration of Love, 1724, Jean Fran\u00e7ois de Troy, French",
+"year": 1724,
+"era": "early-modern",
+"colours": [
+"#421401",
+"#6c1d0e",
+"#8b3a2b",
+"#c27668",
+"#7ba0b4",
+"#44728c",
+"#235070",
+"#0a2d46"
+]
+},
+{
+"id": "met:Tsimshian",
+"set": "MetBrewer",
+"name": "Tsimshian",
+"work": "Headdress frontlet, 1820\u201340, Tsimshian, Native American (Canadian)",
+"year": 1820,
+"era": "long-19th",
+"colours": [
+"#582310",
+"#aa361d",
+"#82c45f",
+"#318f49",
+"#0cb4bb",
+"#2673a3",
+"#473d7d"
+]
+},
+{
+"id": "met:VanGogh1",
+"set": "MetBrewer",
+"name": "VanGogh1",
+"work": "Cypresses, 1889, Vincent van Gogh, Dutch",
+"year": 1889,
+"era": "impressionist",
+"colours": [
+"#2c2d54",
+"#434475",
+"#6b6ca3",
+"#969bc7",
+"#87bcbd",
+"#89ab7c",
+"#6f9954"
+]
+},
+{
+"id": "met:VanGogh2",
+"set": "MetBrewer",
+"name": "VanGogh2",
+"work": "Self-Portrait with a Straw Hat (obverse: The Potato Peeler), 1887, Vincent van Gogh, Dutch",
+"year": 1887,
+"era": "impressionist",
+"colours": [
+"#bd3106",
+"#d9700e",
+"#e9a00e",
+"#eebe04",
+"#5b7314",
+"#c3d6ce",
+"#89a6bb",
+"#454b87"
+]
+},
+{
+"id": "met:VanGogh3",
+"set": "MetBrewer",
+"name": "VanGogh3",
+"work": "First Steps, after Millet, 1890, Vincent van Gogh, Dutch",
+"year": 1890,
+"era": "impressionist",
+"colours": [
+"#e7e5cc",
+"#c2d6a4",
+"#9cc184",
+"#669d62",
+"#3c7c3d",
+"#1f5b25",
+"#1e3d14",
+"#192813"
+]
+},
+{
+"id": "met:Veronese",
+"set": "MetBrewer",
+"name": "Veronese",
+"work": "Mars and Venus United by Love, 1570s, Paolo Veronese, Italian",
+"year": 1570,
+"era": "early-modern",
+"colours": [
+"#67322e",
+"#99610a",
+"#c38f16",
+"#6e948c",
+"#2c6b67",
+"#175449",
+"#122c43"
+]
+},
+{
+"id": "met:Wissing",
+"set": "MetBrewer",
+"name": "Wissing",
+"work": "Portrait of a Woman, 1687, Willem Wissing, Dutch",
+"year": 1687,
+"era": "early-modern",
+"colours": [
+"#4b1d0d",
+"#7c291e",
+"#ba7233",
+"#3a4421",
+"#2d5380"
+]
+},
+{
+"id": "lisa:JosefAlbers",
+"set": "lisa",
+"name": "JosefAlbers",
+"work": "palette from the work of Josef Albers",
+"year": null,
+"era": null,
+"colours": [
+"#d77186",
+"#61a2da",
+"#6cb7da",
+"#b5b5b3",
+"#d75725"
+]
+},
+{
+"id": "lisa:JosefAlbers_1",
+"set": "lisa",
+"name": "JosefAlbers_1",
+"work": "palette from the work of Josef Albers",
+"year": null,
+"era": null,
+"colours": [
+"#c00559",
+"#de1f6c",
+"#f3a20d",
+"#f07a13",
+"#de6716"
+]
+},
+{
+"id": "lisa:GretchenAlbrecht",
+"set": "lisa",
+"name": "GretchenAlbrecht",
+"work": "palette from the work of Gretchen Albrecht",
+"year": null,
+"era": null,
+"colours": [
+"#171635",
+"#00225d",
+"#763262",
+"#ca7508",
+"#e9a621"
+]
+},
+{
+"id": "lisa:BillyApple",
+"set": "lisa",
+"name": "BillyApple",
+"work": "palette from the work of Billy Apple",
+"year": null,
+"era": null,
+"colours": [
+"#f24d98",
+"#813b7c",
+"#59d044",
+"#f3a002",
+"#f2f44d"
+]
+},
+{
+"id": "lisa:PerArnoldi",
+"set": "lisa",
+"name": "PerArnoldi",
+"work": "palette from the work of Per Arnoldi",
+"year": null,
+"era": null,
+"colours": [
+"#c2151b",
+"#2021a0",
+"#3547b3",
+"#e2c43f",
+"#e0dcdd"
+]
+},
+{
+"id": "lisa:MiltonAvery",
+"set": "lisa",
+"name": "MiltonAvery",
+"work": "palette from the work of Milton Avery",
+"year": null,
+"era": null,
+"colours": [
+"#f3c937",
+"#7b533e",
+"#bfa588",
+"#604847",
+"#552723"
+]
+},
+{
+"id": "lisa:MiltonAvery_1",
+"set": "lisa",
+"name": "MiltonAvery_1",
+"work": "palette from the work of Milton Avery",
+"year": null,
+"era": null,
+"colours": [
+"#e2cacd",
+"#2e7ca8",
+"#f1c061",
+"#da7338",
+"#741d13"
+]
+},
+{
+"id": "lisa:HilmaafKlint",
+"set": "lisa",
+"name": "HilmaafKlint",
+"work": "palette from the work of Hilmaaf Klint",
+"year": null,
+"era": null,
+"colours": [
+"#d6cfc4",
+"#466ca6",
+"#d1ae45",
+"#87240e",
+"#040204"
+]
+},
+{
+"id": "lisa:Jean-MichelBasquiat",
+"set": "lisa",
+"name": "Jean-MichelBasquiat",
+"work": "palette from the work of Jean-Michel Basquiat",
+"year": null,
+"era": null,
+"colours": [
+"#8cabd9",
+"#f6a7b8",
+"#f1ec7a",
+"#1d4d9f",
+"#f08838"
+]
+},
+{
+"id": "lisa:Jean-MichelBasquiat_1",
+"set": "lisa",
+"name": "Jean-MichelBasquiat_1",
+"work": "palette from the work of Jean-Michel Basquiat",
+"year": null,
+"era": null,
+"colours": [
+"#c11432",
+"#009ada",
+"#66a64f",
+"#fdd10a",
+"#070707"
+]
+},
+{
+"id": "lisa:MaxBeckmann",
+"set": "lisa",
+"name": "MaxBeckmann",
+"work": "palette from the work of Max Beckmann",
+"year": null,
+"era": null,
+"colours": [
+"#4b3a51",
+"#a77a4b",
+"#ecc6a2",
+"#a43020",
+"#722d24"
+]
+},
+{
+"id": "lisa:FernandoBotero",
+"set": "lisa",
+"name": "FernandoBotero",
+"work": "palette from the work of Fernando Botero",
+"year": null,
+"era": null,
+"colours": [
+"#99b6bd",
+"#b3a86a",
+"#ecc9a0",
+"#d4613e",
+"#bb9568"
+]
+},
+{
+"id": "lisa:SandroBotticelli",
+"set": "lisa",
+"name": "SandroBotticelli",
+"work": "palette from the work of Sandro Botticelli",
+"year": null,
+"era": null,
+"colours": [
+"#7a989a",
+"#849271",
+"#c1ae8d",
+"#cf9546",
+"#c67052"
+]
+},
+{
+"id": "lisa:SandroBotticelli_1",
+"set": "lisa",
+"name": "SandroBotticelli_1",
+"work": "palette from the work of Sandro Botticelli",
+"year": null,
+"era": null,
+"colours": [
+"#272725",
+"#ddbd85",
+"#da694f",
+"#a54a48",
+"#fdffe5"
+]
+},
+{
+"id": "lisa:PieterBruegel",
+"set": "lisa",
+"name": "PieterBruegel",
+"work": "palette from the work of Pieter Bruegel",
+"year": null,
+"era": null,
+"colours": [
+"#bfbed5",
+"#7f9086",
+"#a29a68",
+"#676a4f",
+"#a63c24"
+]
+},
+{
+"id": "lisa:JackBush",
+"set": "lisa",
+"name": "JackBush",
+"work": "palette from the work of Jack Bush",
+"year": null,
+"era": null,
+"colours": [
+"#529dcb",
+"#eca063",
+"#71bf50",
+"#f3cc4f",
+"#d46934"
+]
+},
+{
+"id": "lisa:JackBush_1",
+"set": "lisa",
+"name": "JackBush_1",
+"work": "palette from the work of Jack Bush",
+"year": null,
+"era": null,
+"colours": [
+"#a1d8b6",
+"#d2c48e",
+"#f45f40",
+"#f9ae8d",
+"#80b9ce"
+]
+},
+{
+"id": "lisa:MaryCassatt",
+"set": "lisa",
+"name": "MaryCassatt",
+"work": "palette from the work of Mary Cassatt",
+"year": null,
+"era": null,
+"colours": [
+"#1c5679",
+"#bbb592",
+"#cac3b2",
+"#808c5c",
+"#5f4b3b"
+]
+},
+{
+"id": "lisa:PaulC\u00e9zanne",
+"set": "lisa",
+"name": "PaulC\u00e9zanne",
+"work": "palette from the work of Paul C\u00e9zanne",
+"year": null,
+"era": null,
+"colours": [
+"#8399b3",
+"#697a55",
+"#c4aa88",
+"#b68e52",
+"#8c5b28"
+]
+},
+{
+"id": "lisa:MarcChagall",
+"set": "lisa",
+"name": "MarcChagall",
+"work": "palette from the work of Marc Chagall",
+"year": null,
+"era": null,
+"colours": [
+"#3f6f76",
+"#69b7ce",
+"#c65840",
+"#f4ce4b",
+"#62496f"
+]
+},
+{
+"id": "lisa:C.M.Coolidge",
+"set": "lisa",
+"name": "C.M.Coolidge",
+"work": "palette from the work of C.M.Coolidge",
+"year": null,
+"era": null,
+"colours": [
+"#204035",
+"#4a7169",
+"#beb59c",
+"#735231",
+"#49271b"
+]
+},
+{
+"id": "lisa:SalvadorDali",
+"set": "lisa",
+"name": "SalvadorDali",
+"work": "palette from the work of Salvador Dali",
+"year": null,
+"era": null,
+"colours": [
+"#40798c",
+"#bca455",
+"#bfb37f",
+"#805730",
+"#514a2e"
+]
+},
+{
+"id": "lisa:SalvadorDali_1",
+"set": "lisa",
+"name": "SalvadorDali_1",
+"work": "palette from the work of Salvador Dali",
+"year": null,
+"era": null,
+"colours": [
+"#9bc0cc",
+"#cad8d8",
+"#d0ce9f",
+"#806641",
+"#534832"
+]
+},
+{
+"id": "lisa:LeonardodaVinci",
+"set": "lisa",
+"name": "LeonardodaVinci",
+"work": "palette from the work of Leonardoda Vinci",
+"year": null,
+"era": null,
+"colours": [
+"#c8b272",
+"#a88b4c",
+"#a0a584",
+"#697153",
+"#43362a"
+]
+},
+{
+"id": "lisa:GeneDavis",
+"set": "lisa",
+"name": "GeneDavis",
+"work": "palette from the work of Gene Davis",
+"year": null,
+"era": null,
+"colours": [
+"#293757",
+"#568d4b",
+"#d5bb56",
+"#d26a1b",
+"#a41d1a"
+]
+},
+{
+"id": "lisa:GiorgiodeChirico",
+"set": "lisa",
+"name": "GiorgiodeChirico",
+"work": "palette from the work of Giorgiode Chirico",
+"year": null,
+"era": null,
+"colours": [
+"#27403d",
+"#48725c",
+"#212412",
+"#f3e4c2",
+"#d88f2e"
+]
+},
+{
+"id": "lisa:GiorgiodeChirico_1",
+"set": "lisa",
+"name": "GiorgiodeChirico_1",
+"work": "palette from the work of Giorgiode Chirico",
+"year": null,
+"era": null,
+"colours": [
+"#2992bf",
+"#4cbed9",
+"#292c17",
+"#f9f6ef",
+"#f0742a"
+]
+},
+{
+"id": "lisa:EdgarDegas",
+"set": "lisa",
+"name": "EdgarDegas",
+"work": "palette from the work of Edgar Degas",
+"year": null,
+"era": null,
+"colours": [
+"#bdb592",
+"#acbbc5",
+"#9e8d3d",
+"#8c4f36",
+"#2c2d2c"
+]
+},
+{
+"id": "lisa:RobertDelaunay",
+"set": "lisa",
+"name": "RobertDelaunay",
+"work": "palette from the work of Robert Delaunay",
+"year": null,
+"era": null,
+"colours": [
+"#4368b6",
+"#78a153",
+"#dec23b",
+"#e4930a",
+"#c53211"
+]
+},
+{
+"id": "lisa:RobertDelaunay_1",
+"set": "lisa",
+"name": "RobertDelaunay_1",
+"work": "palette from the work of Robert Delaunay",
+"year": null,
+"era": null,
+"colours": [
+"#a4b7e1",
+"#b8b87a",
+"#efde80",
+"#efbd37",
+"#a85e5e"
+]
+},
+{
+"id": "lisa:CharlesDemuth",
+"set": "lisa",
+"name": "CharlesDemuth",
+"work": "palette from the work of Charles Demuth",
+"year": null,
+"era": null,
+"colours": [
+"#e4af79",
+"#df9c41",
+"#af7231",
+"#923621",
+"#2d2a28"
+]
+},
+{
+"id": "lisa:RichardDiebenkorn",
+"set": "lisa",
+"name": "RichardDiebenkorn",
+"work": "palette from the work of Richard Diebenkorn",
+"year": null,
+"era": null,
+"colours": [
+"#2677a5",
+"#639bc1",
+"#639bc1",
+"#90a74a",
+"#5d8722"
+]
+},
+{
+"id": "lisa:OttoDix",
+"set": "lisa",
+"name": "OttoDix",
+"work": "palette from the work of Otto Dix",
+"year": null,
+"era": null,
+"colours": [
+"#1e1d20",
+"#b66636",
+"#547a56",
+"#bdae5b",
+"#515a7c"
+]
+},
+{
+"id": "lisa:OttoDix_1",
+"set": "lisa",
+"name": "OttoDix_1",
+"work": "palette from the work of Otto Dix",
+"year": null,
+"era": null,
+"colours": [
+"#e0dbc8",
+"#c9be90",
+"#76684b",
+"#cdab7e",
+"#3c2b23"
+]
+},
+{
+"id": "lisa:MarcelDuchamp",
+"set": "lisa",
+"name": "MarcelDuchamp",
+"work": "palette from the work of Marcel Duchamp",
+"year": null,
+"era": null,
+"colours": [
+"#d0cec2",
+"#7baa80",
+"#4b6b5e",
+"#bf9a41",
+"#980019"
+]
+},
+{
+"id": "lisa:AlbrechtD\u00fcrer",
+"set": "lisa",
+"name": "AlbrechtD\u00fcrer",
+"work": "palette from the work of Albrecht D\u00fcrer",
+"year": null,
+"era": null,
+"colours": [
+"#657359",
+"#9aa582",
+"#8b775f",
+"#d7c9be",
+"#f1e4db"
+]
+},
+{
+"id": "lisa:MaxErnst",
+"set": "lisa",
+"name": "MaxErnst",
+"work": "palette from the work of Max Ernst",
+"year": null,
+"era": null,
+"colours": [
+"#91323a",
+"#3a4960",
+"#d7c969",
+"#6d7345",
+"#554540"
+]
+},
+{
+"id": "lisa:M.C.Escher",
+"set": "lisa",
+"name": "M.C.Escher",
+"work": "palette from the work of M.C.Escher",
+"year": null,
+"era": null,
+"colours": [
+"#c1395e",
+"#aec17b",
+"#f0ca50",
+"#e07b42",
+"#89a7c2"
+]
+},
+{
+"id": "lisa:PaulFeeley",
+"set": "lisa",
+"name": "PaulFeeley",
+"work": "palette from the work of Paul Feeley",
+"year": null,
+"era": null,
+"colours": [
+"#2c458d",
+"#e4dfd9",
+"#425b4f",
+"#ebad30",
+"#bf2124"
+]
+},
+{
+"id": "lisa:LorserFeitelson",
+"set": "lisa",
+"name": "LorserFeitelson",
+"work": "palette from the work of Lorser Feitelson",
+"year": null,
+"era": null,
+"colours": [
+"#202221",
+"#661e2a",
+"#ab381b",
+"#ead4a3",
+"#e3ded8"
+]
+},
+{
+"id": "lisa:HelenFrankenthaler",
+"set": "lisa",
+"name": "HelenFrankenthaler",
+"work": "palette from the work of Helen Frankenthaler",
+"year": null,
+"era": null,
+"colours": [
+"#5d7342",
+"#d7ae04",
+"#ecd7b8",
+"#a58b8c",
+"#272727"
+]
+},
+{
+"id": "lisa:LucianFreud",
+"set": "lisa",
+"name": "LucianFreud",
+"work": "palette from the work of Lucian Freud",
+"year": null,
+"era": null,
+"colours": [
+"#e1d2bd",
+"#a77e5e",
+"#2d291d",
+"#85868b",
+"#83774d"
+]
+},
+{
+"id": "lisa:TerryFrost",
+"set": "lisa",
+"name": "TerryFrost",
+"work": "palette from the work of Terry Frost",
+"year": null,
+"era": null,
+"colours": [
+"#ef5950",
+"#8d5a78",
+"#c66f26",
+"#fb6b22",
+"#dc2227"
+]
+},
+{
+"id": "lisa:PaulGauguin",
+"set": "lisa",
+"name": "PaulGauguin",
+"work": "palette from the work of Paul Gauguin",
+"year": null,
+"era": null,
+"colours": [
+"#21344f",
+"#8aad05",
+"#e2ce1b",
+"#df5d22",
+"#e17976"
+]
+},
+{
+"id": "lisa:RupprechtGeiger",
+"set": "lisa",
+"name": "RupprechtGeiger",
+"work": "palette from the work of Rupprecht Geiger",
+"year": null,
+"era": null,
+"colours": [
+"#ff62a9",
+"#f77177",
+"#fa9849",
+"#fe6e3a",
+"#fd5a35"
+]
+},
+{
+"id": "lisa:HansHofmann",
+"set": "lisa",
+"name": "HansHofmann",
+"work": "palette from the work of Hans Hofmann",
+"year": null,
+"era": null,
+"colours": [
+"#1a6ded",
+"#2c7ce6",
+"#145cbf",
+"#162b3d",
+"#f9ece4"
+]
+},
+{
+"id": "lisa:KatsushikaHokusai",
+"set": "lisa",
+"name": "KatsushikaHokusai",
+"work": "palette from the work of Katsushika Hokusai",
+"year": null,
+"era": null,
+"colours": [
+"#1f284c",
+"#2d4472",
+"#6e6352",
+"#d9ccac",
+"#ece2c6"
+]
+},
+{
+"id": "lisa:WinslowHomer",
+"set": "lisa",
+"name": "WinslowHomer",
+"work": "palette from the work of Winslow Homer",
+"year": null,
+"era": null,
+"colours": [
+"#a9944a",
+"#f2d9b3",
+"#725435",
+"#8e9dbf",
+"#bd483c"
+]
+},
+{
+"id": "lisa:EdwardHopper",
+"set": "lisa",
+"name": "EdwardHopper",
+"work": "palette from the work of Edward Hopper",
+"year": null,
+"era": null,
+"colours": [
+"#67161c",
+"#3f6148",
+"#dbd3a4",
+"#a4804c",
+"#4b5f80"
+]
+},
+{
+"id": "lisa:RobertIndiana",
+"set": "lisa",
+"name": "RobertIndiana",
+"work": "palette from the work of Robert Indiana",
+"year": null,
+"era": null,
+"colours": [
+"#2659d8",
+"#1c6ff3",
+"#5ebc4e",
+"#53a946",
+"#f24534"
+]
+},
+{
+"id": "lisa:JamesJean",
+"set": "lisa",
+"name": "JamesJean",
+"work": "palette from the work of James Jean",
+"year": null,
+"era": null,
+"colours": [
+"#51394e",
+"#f6de7d",
+"#c8af8a",
+"#658385",
+"#b04838"
+]
+},
+{
+"id": "lisa:JasperJohns",
+"set": "lisa",
+"name": "JasperJohns",
+"work": "palette from the work of Jasper Johns",
+"year": null,
+"era": null,
+"colours": [
+"#4b6892",
+"#f9e583",
+"#fed43f",
+"#f6bd28",
+"#be4c46"
+]
+},
+{
+"id": "lisa:FridaKahlo",
+"set": "lisa",
+"name": "FridaKahlo",
+"work": "palette from the work of Frida Kahlo",
+"year": null,
+"era": null,
+"colours": [
+"#121510",
+"#6d8325",
+"#d6cfb7",
+"#e5ad4f",
+"#bd5630"
+]
+},
+{
+"id": "lisa:WassilyKandinsky",
+"set": "lisa",
+"name": "WassilyKandinsky",
+"work": "palette from the work of Wassily Kandinsky",
+"year": null,
+"era": null,
+"colours": [
+"#5d7388",
+"#a08f27",
+"#e5a729",
+"#4f4d1d",
+"#8aae8a"
+]
+},
+{
+"id": "lisa:WassilyKandinsky_1",
+"set": "lisa",
+"name": "WassilyKandinsky_1",
+"work": "palette from the work of Wassily Kandinsky",
+"year": null,
+"era": null,
+"colours": [
+"#d2981a",
+"#a53e1f",
+"#457277",
+"#8dcee2",
+"#8f657d"
+]
+},
+{
+"id": "lisa:WassilyKandinsky_2",
+"set": "lisa",
+"name": "WassilyKandinsky_2",
+"work": "palette from the work of Wassily Kandinsky",
+"year": null,
+"era": null,
+"colours": [
+"#c13c53",
+"#da73a8",
+"#4052bd",
+"#efe96d",
+"#d85143"
+]
+},
+{
+"id": "lisa:PaulKlee",
+"set": "lisa",
+"name": "PaulKlee",
+"work": "palette from the work of Paul Klee",
+"year": null,
+"era": null,
+"colours": [
+"#a7b3cd",
+"#e6da9e",
+"#676155",
+"#cdb296",
+"#ccd7ad"
+]
+},
+{
+"id": "lisa:PaulKlee_1",
+"set": "lisa",
+"name": "PaulKlee_1",
+"work": "palette from the work of Paul Klee",
+"year": null,
+"era": null,
+"colours": [
+"#4f51fe",
+"#8c1e92",
+"#ff4e0b",
+"#cd2019",
+"#441c21"
+]
+},
+{
+"id": "lisa:YvesKlein",
+"set": "lisa",
+"name": "YvesKlein",
+"work": "palette from the work of Yves Klein",
+"year": null,
+"era": null,
+"colours": [
+"#344cb9",
+"#1b288a",
+"#0f185b",
+"#d7c99a",
+"#f2e4c7"
+]
+},
+{
+"id": "lisa:GustavKlimt",
+"set": "lisa",
+"name": "GustavKlimt",
+"work": "palette from the work of Gustav Klimt",
+"year": null,
+"era": null,
+"colours": [
+"#4a5fab",
+"#609f5c",
+"#e3c454",
+"#a27cba",
+"#b85031"
+]
+},
+{
+"id": "lisa:JeffKoons",
+"set": "lisa",
+"name": "JeffKoons",
+"work": "palette from the work of Jeff Koons",
+"year": null,
+"era": null,
+"colours": [
+"#d6aabe",
+"#b69f7f",
+"#ecd9ad",
+"#76a9a2",
+"#a26775"
+]
+},
+{
+"id": "lisa:LeeKrasner",
+"set": "lisa",
+"name": "LeeKrasner",
+"work": "palette from the work of Lee Krasner",
+"year": null,
+"era": null,
+"colours": [
+"#333333",
+"#d1b817",
+"#2a2996",
+"#b34325",
+"#c8ccc6"
+]
+},
+{
+"id": "lisa:JacobLawrence",
+"set": "lisa",
+"name": "JacobLawrence",
+"work": "palette from the work of Jacob Lawrence",
+"year": null,
+"era": null,
+"colours": [
+"#614671",
+"#be994a",
+"#c8b595",
+"#bd4335",
+"#8b3834"
+]
+},
+{
+"id": "lisa:JacobLawrence_1",
+"set": "lisa",
+"name": "JacobLawrence_1",
+"work": "palette from the work of Jacob Lawrence",
+"year": null,
+"era": null,
+"colours": [
+"#5e3194",
+"#9870b9",
+"#f1b02f",
+"#ea454c",
+"#cc0115"
+]
+},
+{
+"id": "lisa:SolLeWitt",
+"set": "lisa",
+"name": "SolLeWitt",
+"work": "palette from the work of Sol Le Witt",
+"year": null,
+"era": null,
+"colours": [
+"#0a71b6",
+"#f9c40a",
+"#190506",
+"#eb5432",
+"#eaf2f0"
+]
+},
+{
+"id": "lisa:RoyLichtenstein",
+"set": "lisa",
+"name": "RoyLichtenstein",
+"work": "palette from the work of Roy Lichtenstein",
+"year": null,
+"era": null,
+"colours": [
+"#3229ad",
+"#bc000e",
+"#e7cfb7",
+"#ffec04",
+"#090109"
+]
+},
+{
+"id": "lisa:RoyLichtenstein_1",
+"set": "lisa",
+"name": "RoyLichtenstein_1",
+"work": "palette from the work of Roy Lichtenstein",
+"year": null,
+"era": null,
+"colours": [
+"#00020e",
+"#ffde01",
+"#a5bad6",
+"#f1c9c7",
+"#bd0304"
+]
+},
+{
+"id": "lisa:RoyLichtenstein_2",
+"set": "lisa",
+"name": "RoyLichtenstein_2",
+"work": "palette from the work of Roy Lichtenstein",
+"year": null,
+"era": null,
+"colours": [
+"#c7991f",
+"#c63d33",
+"#23254c",
+"#e0c4ae",
+"#d5d0b2"
+]
+},
+{
+"id": "lisa:KazimirMalevich",
+"set": "lisa",
+"name": "KazimirMalevich",
+"work": "palette from the work of Kazimir Malevich",
+"year": null,
+"era": null,
+"colours": [
+"#151817",
+"#001a56",
+"#197c3f",
+"#d4a821",
+"#c74c25"
+]
+},
+{
+"id": "lisa:\u00c9douardManet",
+"set": "lisa",
+"name": "\u00c9douardManet",
+"work": "palette from the work of \u00c9douard Manet",
+"year": null,
+"era": null,
+"colours": [
+"#6486ad",
+"#2d345d",
+"#d9be7f",
+"#5a3a26",
+"#c6a490"
+]
+},
+{
+"id": "lisa:ReneMagritte",
+"set": "lisa",
+"name": "ReneMagritte",
+"work": "palette from the work of Rene Magritte",
+"year": null,
+"era": null,
+"colours": [
+"#b60614",
+"#3a282f",
+"#909018",
+"#e3bfa1",
+"#ee833e"
+]
+},
+{
+"id": "lisa:ReneMagritte_1",
+"set": "lisa",
+"name": "ReneMagritte_1",
+"work": "palette from the work of Rene Magritte",
+"year": null,
+"era": null,
+"colours": [
+"#b6b3bb",
+"#697d8e",
+"#b8b87e",
+"#6f5f4b",
+"#292a2d"
+]
+},
+{
+"id": "lisa:Masaccio",
+"set": "lisa",
+"name": "Masaccio",
+"work": "palette from the work of Masaccio",
+"year": null,
+"era": null,
+"colours": [
+"#0e2523",
+"#324028",
+"#c26b61",
+"#5a788d",
+"#de7944"
+]
+},
+{
+"id": "lisa:Michelangelo",
+"set": "lisa",
+"name": "Michelangelo",
+"work": "palette from the work of Michelangelo",
+"year": null,
+"era": null,
+"colours": [
+"#42819f",
+"#86aa7d",
+"#cbb396",
+"#555234",
+"#4d280f"
+]
+},
+{
+"id": "lisa:JoanMir\u00f3",
+"set": "lisa",
+"name": "JoanMir\u00f3",
+"work": "palette from the work of Joan Mir\u00f3",
+"year": null,
+"era": null,
+"colours": [
+"#c04759",
+"#3b6c73",
+"#383431",
+"#f1d87f",
+"#ede5d2"
+]
+},
+{
+"id": "lisa:AmedeoModigliani",
+"set": "lisa",
+"name": "AmedeoModigliani",
+"work": "palette from the work of Amedeo Modigliani",
+"year": null,
+"era": null,
+"colours": [
+"#1d2025",
+"#45312a",
+"#7e2f28",
+"#202938",
+"#d58e40"
+]
+},
+{
+"id": "lisa:PietMondrian",
+"set": "lisa",
+"name": "PietMondrian",
+"work": "palette from the work of Piet Mondrian",
+"year": null,
+"era": null,
+"colours": [
+"#314290",
+"#4a71c0",
+"#f1f2ed",
+"#f0d32d",
+"#ab3a2c"
+]
+},
+{
+"id": "lisa:ClaudeMonet",
+"set": "lisa",
+"name": "ClaudeMonet",
+"work": "palette from the work of Claude Monet",
+"year": null,
+"era": null,
+"colours": [
+"#184430",
+"#548150",
+"#deb738",
+"#734321",
+"#852419"
+]
+},
+{
+"id": "lisa:ClaudeMonet_1",
+"set": "lisa",
+"name": "ClaudeMonet_1",
+"work": "palette from the work of Claude Monet",
+"year": null,
+"era": null,
+"colours": [
+"#9f4640",
+"#4885a4",
+"#395a92",
+"#7ea860",
+"#b985ba"
+]
+},
+{
+"id": "lisa:ClaudeMonet_2",
+"set": "lisa",
+"name": "ClaudeMonet_2",
+"work": "palette from the work of Claude Monet",
+"year": null,
+"era": null,
+"colours": [
+"#82a4bc",
+"#4c7899",
+"#2f5136",
+"#b1b94c",
+"#e5dcbe"
+]
+},
+{
+"id": "lisa:EdvardMunch",
+"set": "lisa",
+"name": "EdvardMunch",
+"work": "palette from the work of Edvard Munch",
+"year": null,
+"era": null,
+"colours": [
+"#5059a1",
+"#efc337",
+"#1f386e",
+"#d1ae82",
+"#be3b2c"
+]
+},
+{
+"id": "lisa:EdvardMunch_1",
+"set": "lisa",
+"name": "EdvardMunch_1",
+"work": "palette from the work of Edvard Munch",
+"year": null,
+"era": null,
+"colours": [
+"#272a2a",
+"#e69253",
+"#edb931",
+"#e4502e",
+"#4378a0"
+]
+},
+{
+"id": "lisa:BarnettNewman",
+"set": "lisa",
+"name": "BarnettNewman",
+"work": "palette from the work of Barnett Newman",
+"year": null,
+"era": null,
+"colours": [
+"#442327",
+"#c0bc98",
+"#a6885d",
+"#8a3230",
+"#973b2b"
+]
+},
+{
+"id": "lisa:KennethNoland",
+"set": "lisa",
+"name": "KennethNoland",
+"work": "palette from the work of Kenneth Noland",
+"year": null,
+"era": null,
+"colours": [
+"#d0d8cd",
+"#586180",
+"#e2ac29",
+"#1a1915",
+"#e6e1ce"
+]
+},
+{
+"id": "lisa:GeorgiaO'Keeffe",
+"set": "lisa",
+"name": "GeorgiaO'Keeffe",
+"work": "palette from the work of Georgia O'Keeffe",
+"year": null,
+"era": null,
+"colours": [
+"#0e122d",
+"#182044",
+"#51628e",
+"#91a1ba",
+"#afd0c9"
+]
+},
+{
+"id": "lisa:ClaesOldenburg",
+"set": "lisa",
+"name": "ClaesOldenburg",
+"work": "palette from the work of Claes Oldenburg",
+"year": null,
+"era": null,
+"colours": [
+"#95b1c9",
+"#263656",
+"#698946",
+"#f8d440",
+"#c82720"
+]
+},
+{
+"id": "lisa:PabloPicasso",
+"set": "lisa",
+"name": "PabloPicasso",
+"work": "palette from the work of Pablo Picasso",
+"year": null,
+"era": null,
+"colours": [
+"#cd6c74",
+"#566c7d",
+"#dd9d91",
+"#a1544b",
+"#d5898d"
+]
+},
+{
+"id": "lisa:PabloPicasso_1",
+"set": "lisa",
+"name": "PabloPicasso_1",
+"work": "palette from the work of Pablo Picasso",
+"year": null,
+"era": null,
+"colours": [
+"#4e7989",
+"#a9011b",
+"#e4a826",
+"#80944e",
+"#dcd6b2"
+]
+},
+{
+"id": "lisa:JacksonPollock",
+"set": "lisa",
+"name": "JacksonPollock",
+"work": "palette from the work of Jackson Pollock",
+"year": null,
+"era": null,
+"colours": [
+"#d89ca9",
+"#1962a0",
+"#f1ecd7",
+"#e8c051",
+"#1a1c23"
+]
+},
+{
+"id": "lisa:Prince",
+"set": "lisa",
+"name": "Prince",
+"work": "palette from the work of Prince",
+"year": null,
+"era": null,
+"colours": [
+"#735bcc",
+"#6650b4",
+"#59449c",
+"#4b3984",
+"#3e2d6c"
+]
+},
+{
+"id": "lisa:JohnQuidor",
+"set": "lisa",
+"name": "JohnQuidor",
+"work": "palette from the work of John Quidor",
+"year": null,
+"era": null,
+"colours": [
+"#b79a59",
+"#826c37",
+"#54442f",
+"#dbceaf",
+"#c4aa52"
+]
+},
+{
+"id": "lisa:MelRamos",
+"set": "lisa",
+"name": "MelRamos",
+"work": "palette from the work of Mel Ramos",
+"year": null,
+"era": null,
+"colours": [
+"#c13e43",
+"#376ea5",
+"#565654",
+"#f9d502",
+"#e7ca6b"
+]
+},
+{
+"id": "lisa:OdilonRedon",
+"set": "lisa",
+"name": "OdilonRedon",
+"work": "palette from the work of Odilon Redon",
+"year": null,
+"era": null,
+"colours": [
+"#695b8f",
+"#b26c61",
+"#c2af46",
+"#4d5e30",
+"#8b1f1d"
+]
+},
+{
+"id": "lisa:Rembrandt",
+"set": "lisa",
+"name": "Rembrandt",
+"work": "palette from the work of Rembrandt",
+"year": null,
+"era": null,
+"colours": [
+"#dbc99a",
+"#a68329",
+"#5b5224",
+"#8a350c",
+"#090a04"
+]
+},
+{
+"id": "lisa:Pierre-AugusteRenoir",
+"set": "lisa",
+"name": "Pierre-AugusteRenoir",
+"work": "palette from the work of Pierre-Auguste Renoir",
+"year": null,
+"era": null,
+"colours": [
+"#2b5275",
+"#a69f55",
+"#f1d395",
+"#fffbdd",
+"#d16647"
+]
+},
+{
+"id": "lisa:Pierre-AugusteRenoir_1",
+"set": "lisa",
+"name": "Pierre-AugusteRenoir_1",
+"work": "palette from the work of Pierre-Auguste Renoir",
+"year": null,
+"era": null,
+"colours": [
+"#303241",
+"#b7a067",
+"#c8c2b2",
+"#686d4f",
+"#4d3930"
+]
+},
+{
+"id": "lisa:BridgetRiley",
+"set": "lisa",
+"name": "BridgetRiley",
+"work": "palette from the work of Bridget Riley",
+"year": null,
+"era": null,
+"colours": [
+"#fab9ac",
+"#7bbc53",
+"#de6736",
+"#67c1ec",
+"#e6b90d"
+]
+},
+{
+"id": "lisa:JamesRosenquist",
+"set": "lisa",
+"name": "JamesRosenquist",
+"work": "palette from the work of James Rosenquist",
+"year": null,
+"era": null,
+"colours": [
+"#e25d75",
+"#3f4c8c",
+"#6a79b0",
+"#d7bc1f",
+"#dccfab"
+]
+},
+{
+"id": "lisa:MarkRothko",
+"set": "lisa",
+"name": "MarkRothko",
+"work": "palette from the work of Mark Rothko",
+"year": null,
+"era": null,
+"colours": [
+"#e49a16",
+"#e19713",
+"#d67629",
+"#da6e2e",
+"#d85434"
+]
+},
+{
+"id": "lisa:MarkRothko_1",
+"set": "lisa",
+"name": "MarkRothko_1",
+"work": "palette from the work of Mark Rothko",
+"year": null,
+"era": null,
+"colours": [
+"#d5d6d1",
+"#bec0bf",
+"#5b382c",
+"#39352c",
+"#1b1b1b"
+]
+},
+{
+"id": "lisa:JohnSingerSargent",
+"set": "lisa",
+"name": "JohnSingerSargent",
+"work": "palette from the work of John Singer Sargent",
+"year": null,
+"era": null,
+"colours": [
+"#b43a35",
+"#3e501e",
+"#f8f2f4",
+"#6b381d",
+"#20242d"
+]
+},
+{
+"id": "lisa:JohnSingerSargent_1",
+"set": "lisa",
+"name": "JohnSingerSargent_1",
+"work": "palette from the work of John Singer Sargent",
+"year": null,
+"era": null,
+"colours": [
+"#778bd0",
+"#e2d76b",
+"#95bf78",
+"#4e6a3d",
+"#5f4f38"
+]
+},
+{
+"id": "lisa:JohnSingerSargent_2",
+"set": "lisa",
+"name": "JohnSingerSargent_2",
+"work": "palette from the work of John Singer Sargent",
+"year": null,
+"era": null,
+"colours": [
+"#eec7a0",
+"#eaa69c",
+"#bd7c96",
+"#a1a481",
+"#d97669"
+]
+},
+{
+"id": "lisa:OskarSchlemmer",
+"set": "lisa",
+"name": "OskarSchlemmer",
+"work": "palette from the work of Oskar Schlemmer",
+"year": null,
+"era": null,
+"colours": [
+"#3a488a",
+"#8785b2",
+"#dabd61",
+"#d95f30",
+"#be3428"
+]
+},
+{
+"id": "lisa:GeorgesSeurat",
+"set": "lisa",
+"name": "GeorgesSeurat",
+"work": "palette from the work of Georges Seurat",
+"year": null,
+"era": null,
+"colours": [
+"#3f3f63",
+"#808eb7",
+"#465946",
+"#8c9355",
+"#925e48"
+]
+},
+{
+"id": "lisa:SandySkoglund",
+"set": "lisa",
+"name": "SandySkoglund",
+"work": "palette from the work of Sandy Skoglund",
+"year": null,
+"era": null,
+"colours": [
+"#d7f96e",
+"#457d24",
+"#879387",
+"#e1c39f",
+"#394835"
+]
+},
+{
+"id": "lisa:PavelTchelitchew",
+"set": "lisa",
+"name": "PavelTchelitchew",
+"work": "palette from the work of Pavel Tchelitchew",
+"year": null,
+"era": null,
+"colours": [
+"#ac2527",
+"#f8cc5a",
+"#5c8447",
+"#61221a",
+"#2b4868"
+]
+},
+{
+"id": "lisa:J.M.W.Turner",
+"set": "lisa",
+"name": "J.M.W.Turner",
+"work": "palette from the work of J.M.W.Turner",
+"year": null,
+"era": null,
+"colours": [
+"#f1ecce",
+"#9ea3b5",
+"#e9d688",
+"#a85835",
+"#ae8045"
+]
+},
+{
+"id": "lisa:CyTwombly",
+"set": "lisa",
+"name": "CyTwombly",
+"work": "palette from the work of Cy Twombly",
+"year": null,
+"era": null,
+"colours": [
+"#f2788f",
+"#f591ea",
+"#f0c333",
+"#f5c2af",
+"#f23b3f"
+]
+},
+{
+"id": "lisa:JohannJacobUlrich",
+"set": "lisa",
+"name": "JohannJacobUlrich",
+"work": "palette from the work of Johann Jacob Ulrich",
+"year": null,
+"era": null,
+"colours": [
+"#fdddab",
+"#e7a974",
+"#a87250",
+"#7b533d",
+"#6a4531"
+]
+},
+{
+"id": "lisa:TheovanDoesburg",
+"set": "lisa",
+"name": "TheovanDoesburg",
+"work": "palette from the work of Theovan Doesburg",
+"year": null,
+"era": null,
+"colours": [
+"#bd748f",
+"#3d578e",
+"#bfab68",
+"#dad7d0",
+"#272928"
+]
+},
+{
+"id": "lisa:TheovanDoesburg_1",
+"set": "lisa",
+"name": "TheovanDoesburg_1",
+"work": "palette from the work of Theovan Doesburg",
+"year": null,
+"era": null,
+"colours": [
+"#53628d",
+"#b8b45b",
+"#c1c3b6",
+"#984f48",
+"#2e3432"
+]
+},
+{
+"id": "lisa:JanvanEyck",
+"set": "lisa",
+"name": "JanvanEyck",
+"work": "palette from the work of Janvan Eyck",
+"year": null,
+"era": null,
+"colours": [
+"#3c490c",
+"#3b5b71",
+"#262121",
+"#7c6c4e",
+"#6c2b23"
+]
+},
+{
+"id": "lisa:VincentvanGogh",
+"set": "lisa",
+"name": "VincentvanGogh",
+"work": "palette from the work of Vincentvan Gogh",
+"year": null,
+"era": null,
+"colours": [
+"#1a3431",
+"#2b41a7",
+"#6283c8",
+"#ccc776",
+"#c7ad24"
+]
+},
+{
+"id": "lisa:VincentvanGogh_1",
+"set": "lisa",
+"name": "VincentvanGogh_1",
+"work": "palette from the work of Vincentvan Gogh",
+"year": null,
+"era": null,
+"colours": [
+"#fbdc30",
+"#a7a651",
+"#e0ba7a",
+"#9ba7b0",
+"#5a5f80"
+]
+},
+{
+"id": "lisa:VincentvanGogh_2",
+"set": "lisa",
+"name": "VincentvanGogh_2",
+"work": "palette from the work of Vincentvan Gogh",
+"year": null,
+"era": null,
+"colours": [
+"#374d8d",
+"#93a0cb",
+"#82a866",
+"#c4b743",
+"#a35029"
+]
+},
+{
+"id": "lisa:RemediosVaro",
+"set": "lisa",
+"name": "RemediosVaro",
+"work": "palette from the work of Remedios Varo",
+"year": null,
+"era": null,
+"colours": [
+"#c8daad",
+"#989e53",
+"#738d60",
+"#debc31",
+"#9d471a"
+]
+},
+{
+"id": "lisa:DiegoVel\u00e1zquez",
+"set": "lisa",
+"name": "DiegoVel\u00e1zquez",
+"work": "palette from the work of Diego Vel\u00e1zquez",
+"year": null,
+"era": null,
+"colours": [
+"#413a2c",
+"#241f1a",
+"#c5b49b",
+"#a57f5b",
+"#5c351e"
+]
+},
+{
+"id": "lisa:JohannesVermeer",
+"set": "lisa",
+"name": "JohannesVermeer",
+"work": "palette from the work of Johannes Vermeer",
+"year": null,
+"era": null,
+"colours": [
+"#0c0b10",
+"#707da6",
+"#ccad9d",
+"#b08e4a",
+"#863b34"
+]
+},
+{
+"id": "lisa:JohannesVermeer_1",
+"set": "lisa",
+"name": "JohannesVermeer_1",
+"work": "palette from the work of Johannes Vermeer",
+"year": null,
+"era": null,
+"colours": [
+"#022f69",
+"#d6c17a",
+"#d8d0be",
+"#6b724b",
+"#7c3e2f"
+]
+},
+{
+"id": "lisa:AndyWarhol",
+"set": "lisa",
+"name": "AndyWarhol",
+"work": "palette from the work of Andy Warhol",
+"year": null,
+"era": null,
+"colours": [
+"#f26386",
+"#f588af",
+"#a4d984",
+"#fcbc52",
+"#fd814e"
+]
+},
+{
+"id": "lisa:AndyWarhol_1",
+"set": "lisa",
+"name": "AndyWarhol_1",
+"work": "palette from the work of Andy Warhol",
+"year": null,
+"era": null,
+"colours": [
+"#fd0c81",
+"#ffed4d",
+"#c34582",
+"#eba49e",
+"#272324"
+]
+},
+{
+"id": "lisa:AndyWarhol_2",
+"set": "lisa",
+"name": "AndyWarhol_2",
+"work": "palette from the work of Andy Warhol",
+"year": null,
+"era": null,
+"colours": [
+"#d32934",
+"#2f191b",
+"#2baa92",
+"#d12e6c",
+"#f4bcb9"
+]
+},
+{
+"id": "lisa:AndyWarhol_3",
+"set": "lisa",
+"name": "AndyWarhol_3",
+"work": "palette from the work of Andy Warhol",
+"year": null,
+"era": null,
+"colours": [
+"#a99364",
+"#da95aa",
+"#f4f0e4",
+"#b74954",
+"#c2ddb2"
+]
+},
+{
+"id": "lisa:GrantWood",
+"set": "lisa",
+"name": "GrantWood",
+"work": "palette from the work of Grant Wood",
+"year": null,
+"era": null,
+"colours": [
+"#a6bdb0",
+"#8b842f",
+"#41240b",
+"#9c4823",
+"#d6aa7e"
+]
+},
+{
+"id": "lisa:FrancescoXanto",
+"set": "lisa",
+"name": "FrancescoXanto",
+"work": "palette from the work of Francesco Xanto",
+"year": null,
+"era": null,
+"colours": [
+"#2c6aa5",
+"#d9ae2c",
+"#ddc655",
+"#d88c27",
+"#64894d"
+]
+},
+{
+"id": "lisa:JackYoungerman",
+"set": "lisa",
+"name": "JackYoungerman",
+"work": "palette from the work of Jack Youngerman",
+"year": null,
+"era": null,
+"colours": [
+"#59a55d",
+"#efdb56",
+"#7d9dc6",
+"#eca23f",
+"#ca4d2a"
+]
+},
+{
+"id": "lisa:KarlZerbe",
+"set": "lisa",
+"name": "KarlZerbe",
+"work": "palette from the work of Karl Zerbe",
+"year": null,
+"era": null,
+"colours": [
+"#46734f",
+"#caab6c",
+"#d0ccaf",
+"#617f97",
+"#9a352d"
+]
+}
+]
+}

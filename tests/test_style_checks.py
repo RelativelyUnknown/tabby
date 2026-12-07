@@ -262,5 +262,133 @@ class Prose(unittest.TestCase):
             self.assertIn(d["moments"][0], ("a headline that draws in once, word by word", "one number that counts up when it arrives", "type whose weight changes on hover", "an image revealed by a sliding mask, once"))
 
 
+class Periods(unittest.TestCase):
+    P = ROOT / "frontend/scripts/periods.py"
+
+    def test_data_counts_licences_and_hex(self):
+        import json
+        d = json.loads((ROOT / "frontend/assets/periods/palettes.json").read_text())["palettes"]
+        sets = {s: [p for p in d if p["set"] == s] for s in ("MetBrewer", "lisa")}
+        self.assertEqual((len(sets["MetBrewer"]), len(sets["lisa"])), (56, 128))
+        for p in d:
+            self.assertGreaterEqual(len(p["colours"]), 2)
+            for c in p["colours"]:
+                self.assertRegex(c, r"^#[0-9a-f]{6}$")
+        self.assertTrue(all(p["era"] for p in sets["MetBrewer"]))
+        self.assertTrue(all(p["era"] is None for p in sets["lisa"]))
+        for f in ("LICENSE-MetBrewer-CC0.md", "LICENSE-lisa-MIT.md"):
+            self.assertTrue((ROOT / "frontend/assets/periods" / f).read_text().strip())
+
+    def test_era_matches_the_work_year(self):
+        code, out = run(self.P, "show", "met:Monet")
+        self.assertEqual(code, 0)
+        self.assertIn("impressionist", out)
+        self.assertIn("1899", out)
+        self.assertIn("ancient", run(self.P, "show", "met:Greek")[1])
+
+    def test_find_filters_exactly_by_era(self):
+        code, out = run(self.P, "find", "--era", "ancient", "--limit", "50")
+        self.assertEqual(code, 0)
+        ids = {l.split()[0] for l in out.strip().splitlines()}
+        self.assertEqual(ids, {"met:Greek", "met:Peru1"})
+
+    def test_unknown_id_and_bad_arguments_fail_cleanly(self):
+        self.assertEqual(run(self.P, "show", "met:Nope")[0], 1)
+        for args in (("find", "--near", "zz"), ("find", "--limit", "0"), ("find", "--delta", "-1")):
+            code, out = run(self.P, *args)
+            self.assertEqual(code, 2)
+            self.assertNotIn("Traceback", out)
+
+
+class Wada(unittest.TestCase):
+    W = ROOT / "frontend/scripts/wada.py"
+
+    def test_data_matches_the_book_counts(self):
+        import json
+        d = json.loads((ROOT / "frontend/assets/wada/combinations.json").read_text())
+        self.assertEqual(len(d["colours"]), 159)
+        sizes = [len(v) for v in d["combos"].values()]
+        self.assertEqual((sizes.count(2), sizes.count(3), sizes.count(4)), (120, 120, 108))
+        for c in d["colours"]:
+            self.assertRegex(c["hex"], r"^#[0-9a-f]{6}$")
+
+    def test_show_matches_plate_122_and_rejects_unknown(self):
+        code, out = run(self.W, "show", "122")
+        self.assertEqual(code, 0)
+        for name in ("Carmine", "Cream Yellow", "Benzol Green"):
+            self.assertIn(name, out)
+        self.assertEqual(run(self.W, "show", "999")[0], 1)
+
+    def test_find_near_keeps_only_close_colours_and_drops_far_ones(self):
+        w = self.load_wada()
+        query = "#CC1236"
+        code, out = run(self.W, "find", "--size", "2", "--near", query, "--limit", "5", "--format", "colors")
+        self.assertEqual(code, 0)
+        lines = out.strip().splitlines()
+        self.assertTrue(lines)
+        for line in lines:
+            self.assertTrue(any(w.math.dist(w.lab_of_hex(query), w.lab_of_hex(h)) <= 18 for h in line.split()), line)
+        # a colour is always within range of itself
+        code, out = run(self.W, "find", "--near", "#CC1236", "--delta", "0.5", "--format", "colors")
+        self.assertIn("#cc1236", out)
+        # a tiny radius around a colour no plate has matches nothing
+        r = subprocess.run([sys.executable, str(self.W), "find", "--near", "#00FF00", "--delta", "1"], capture_output=True, text=True)
+        self.assertEqual((r.returncode, r.stdout.strip()), (0, ""))
+        self.assertIn("no match", r.stderr)
+
+    def load_wada(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("wada", self.W)
+        w = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(w)
+        return w
+
+    def test_plate_order_follows_the_book(self):
+        # checked against the printed plates: 2 and 3 colours left to right, 4 as top, left, right, bottom
+        w = self.load_wada()
+        cols, combos = w.load()
+        name = lambda n: [cols[i]["name"] for i in combos[n]]
+        self.assertEqual(name(1), ["English Red", "Cerulian Blue"])
+        self.assertEqual(name(122), ["Benzol Green", "Cream Yellow", "Carmine"])
+        self.assertEqual(name(241), ["Red Orange", "Dark Medici Blue", "Pale Lemon Yellow", "Isabella Color"])
+        self.assertEqual(name(337), ["Vistoris Lake", "Violet Carmine", "Black", "Laelia Pink"])
+        # more plates read by eye from the book (a spot check: the other plates rest on a colour match)
+        self.assertEqual(name(5), ["Cossack Green", "Vandar Poel's Blue"])
+        self.assertEqual(name(19), ["Night Green", "Mars Brown Tobacco"])
+        self.assertEqual(name(139), ["Neutral Gray", "Deep Indigo", "Salvia Blue"])
+        self.assertEqual(name(208), ["Green Blue", "Sulpher Yellow", "Antwarp Blue"])
+        self.assertEqual(name(277), ["Spinel Red", "Dull Violet Black", "Olive", "Rosolanc Purple"])
+        self.assertEqual(name(309), ["Golden Yellow", "Apricot Orange", "Vandar Poel's Blue", "Violet Blue"])
+
+    def test_every_feel_group_is_used_and_find_returns_only_that_feel(self):
+        w = self.load_wada()
+        cols, combos = w.load()
+        feels = {w.traits([cols[i]["hex"] for i in ids])["feel"] for ids in combos.values()}
+        self.assertEqual(feels, set(w.FEELS))
+        for feel in w.FEELS:
+            code, out = run(self.W, "find", "--feel", feel, "--limit", "500", "--format", "colors")
+            self.assertEqual(code, 0)
+            lines = out.strip().splitlines()
+            expected = sum(1 for ids in combos.values() if w.traits([cols[i]["hex"] for i in ids])["feel"] == feel)
+            self.assertEqual(len(lines), expected, feel)  # the filter drops none that belong
+            for line in lines:
+                self.assertEqual(w.traits(line.split())["feel"], feel, line)
+
+    def test_light_filter_keeps_only_dark_combinations(self):
+        w = self.load_wada()
+        cols, combos = w.load()
+        code, out = run(self.W, "find", "--light", "dark", "--limit", "500", "--format", "colors")
+        self.assertEqual(code, 0)
+        expected = sum(1 for ids in combos.values() if w.traits([cols[i]["hex"] for i in ids])["light"] == "dark")
+        self.assertEqual(len(out.strip().splitlines()), expected)
+        self.assertGreater(expected, 0)
+
+    def test_bad_arguments_exit_cleanly(self):
+        for args in (("find", "--near", "red"), ("find", "--near", "#abc"), ("list", "--limit", "0"), ("find", "--delta", "-5")):
+            r = subprocess.run([sys.executable, str(self.W), *args], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 2, args)
+            self.assertNotIn("Traceback", r.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

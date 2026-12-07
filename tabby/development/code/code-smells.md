@@ -57,6 +57,16 @@ A smell is a habit that looks fine and makes the next reader stop: the code runs
 - A subclass that overrides a method to raise `NotImplementedError` or do nothing, or reaches into parent attributes → composition: a small `Protocol`, the collaborator passed in
 - A class that builds its own collaborators (client, store, clock) or branches on optional config → take them in the constructor and wire once at startup; tests pass fakes, and needing `mock.patch` on a private attribute means a dependency should be injected
 - Abbreviated or single-letter names, a type in a name, a `Base` or `Abstract` prefix → full words; the general name on the parent and a specific one on the child; a name that is hard to find usually means the structure is wrong
+- Removing code, a check or a guard you do not understand → find why it exists first (`git log -S`, `git blame`); remove it only once you know (Chesterton's fence: Grug Brained Developer)
+- A feature, hook or layer built for a need that is not real yet → it costs building, delay, carrying and repair; keep a cheap option that adds no complexity, drop an abstraction that makes today's code harder to read, and still write tests and refactor, which YAGNI never excused (Fowler, Yagni)
+- A boolean or string parameter that picks between two behaviours → two named functions (Remove Flag Argument, Fowler's catalog)
+- The same two or three arguments travelling together through many calls → one small dataclass (Introduce Parameter Object)
+- Code that pulls values out of an object to compute something about it, or a chain of three dots → put the method on the object that owns the data (Tell, Don't Ask; Pragmatic Programmer)
+- One piece of knowledge (a limit, a rule, a schema) written in two places → one authoritative source; repeated lines that are not the same knowledge are not a DRY failure (Pragmatic Programmer, Grug)
+- Logic for one feature spread over files grouped by kind (all validators here, all handlers there) → keep it next to the thing it acts on until a natural cut point shows, then hide the complexity behind a narrow interface (Grug)
+- A shared function that has grown a parameter and a branch for each new caller → inline it back into each caller, delete the branches each one never uses, and extract again only what is still shared; duplication costs less than the wrong abstraction (Metz, *The Wrong Abstraction*)
+- A test that is hard to write → the design is the problem; tests are the first user of the code (Pragmatic Programmer)
+- A smell is a prompt to look closer, not proof of a bug; a long function that reads straight through can stay (Fowler, Code Smell)
 
 ## Comments and docs
 
@@ -65,3 +75,5 @@ A smell is a habit that looks fine and makes the next reader stop: the code runs
 - Conversation residue ("as discussed", "now uses", "previously"), inflated claims ("robust", "production-ready"), a docstring that restates the signature → say what is not obvious, or nothing
 
 Mechanical ones are cheapest in config: ruff `B`, `BLE`, `S`, `DTZ`, `A`, `FBT`, `ANN401`, `SIM115`, `PLW1514`, `RUF006`, `T20`, `TRY`.
+
+The last ten lines of Structure come from Fowler's refactoring catalog and essays, the Pragmatic Programmer tip list and the Grug Brained Developer and Metz's essay (all read in a later round; see `THIRD_PARTY_NOTICES.md`). Ousterhout's *A Philosophy of Software Design* was not read beyond its landing page, so its deep-module and comment rules are not used here.
