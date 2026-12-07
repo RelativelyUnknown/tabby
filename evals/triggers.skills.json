@@ -49,31 +49,31 @@
  },
  {
   "query": "review my branch against main before I open the PR",
-  "expect": "review"
+  "expect": "none"
  },
  {
   "query": "audit this FastAPI service for security problems",
-  "expect": "review"
+  "expect": "none"
  },
  {
   "query": "Write a README for the package",
-  "expect": "docs"
+  "expect": "none"
  },
  {
   "query": "write release notes for 1.4.0",
-  "expect": "docs"
+  "expect": "none"
  },
  {
   "query": "add docstrings to the public functions in stats.py",
-  "expect": "docs"
+  "expect": "none"
  },
  {
   "query": "write an ADR for moving the queue to Postgres",
-  "expect": "docs"
+  "expect": "none"
  },
  {
   "query": "draw an architecture diagram of our services",
-  "expect": "diagrams"
+  "expect": "none"
  },
  {
   "query": "the PyO3 function panics on empty input, fix it",
@@ -241,26 +241,23 @@
  },
  {
   "query": "Draw an architecture diagram of the checkout flow for the docs",
-  "expect": "diagrams"
+  "expect": "none"
  },
  {
   "query": "Make a short animation of how a request travels through the service",
-  "expect": "diagrams"
+  "expect": "none"
  },
  {
   "query": "Fix the accessibility problems on the orders page",
-  "expect": "frontend"
+  "expect": "none"
  },
  {
   "query": "Review this dashboard before we ship it",
-  "expect": [
-   "review",
-   "frontend"
-  ]
+  "expect": "none"
  },
  {
   "query": "Add a light and dark mode switch to the MkDocs site",
-  "expect": "frontend"
+  "expect": "none"
  },
  {
   "query": "Update every caller of get_user to the new signature and fix all the failing tests",
@@ -268,14 +265,11 @@
  },
  {
   "query": "Draw the states a job can be in as a diagram",
-  "expect": "diagrams"
+  "expect": "none"
  },
  {
   "query": "Design a README header image for this Python library",
-  "expect": [
-   "diagrams",
-   "frontend"
-  ]
+  "expect": "none"
  },
  {
   "query": "Write a poem about spring",
@@ -291,66 +285,63 @@
  },
  {
   "query": "Build a Streamlit page that shows signups per day",
-  "expect": "frontend"
+  "expect": "none"
  },
  {
   "query": "Make the Jinja order template look better on mobile",
-  "expect": "frontend"
+  "expect": "none"
  },
  {
   "query": "Add a status dashboard page to the Django admin",
-  "expect": "frontend"
+  "expect": "none"
  },
  {
   "query": "Add a landing page for the library to the docs site",
-  "expect": "frontend"
+  "expect": "none"
  },
  {
   "query": "Add a bar chart of monthly revenue to the Dash app",
-  "expect": "frontend"
+  "expect": "none"
  },
  {
   "query": "Draw an ER diagram of the database tables",
-  "expect": "diagrams"
+  "expect": "none"
  },
  {
   "query": "Make a sequence diagram of the login flow",
-  "expect": "diagrams"
+  "expect": "none"
  },
  {
   "query": "Animate how the queue and the worker interact",
-  "expect": "diagrams"
+  "expect": "none"
  },
  {
   "query": "Draw the deployment of our service on AWS",
-  "expect": "diagrams"
+  "expect": "none"
  },
  {
   "query": "Check this diagram I made before I put it in the README",
-  "expect": [
-   "review",
-   "diagrams"
-  ]
+  "expect": "none"
  },
  {
   "query": "Audit our GitHub workflows and the release path",
-  "expect": "review"
+  "expect": "none"
  },
  {
   "query": "Review the PR diff for noise and silenced tests",
-  "expect": "review"
+  "expect": "none"
  },
  {
   "query": "Write the commit message for this change",
-  "expect": "docs"
+  "expect": "none"
  },
  {
   "query": "Does the README still match the code?",
-  "expect": "docs"
+  "expect": "none"
  },
  {
   "query": "Write a runbook for the nightly import job",
-  "expect": "docs"
+  "expect": "none"
  },
  {
   "query": "Add retries to the Slack notifier",

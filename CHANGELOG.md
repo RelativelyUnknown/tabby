@@ -1,9 +1,21 @@
 # Changelog
 
-## Unreleased
+## Unreleased (0.4.0, breaking)
+
+### Breaking changes
+
+Tabby used to act without being called; now it acts when asked. Check these if you rely on the old behaviour.
+
+- **`review`, `docs`, `diagrams` and `frontend` no longer load on their own.** Call them: `/tabby:review`, `/tabby:docs`, `/tabby:diagrams`, `/tabby:frontend` (the `tabby` skill still loads for a Python code change). Asking "write a README" in plain words now gets no Tabby docs skill. In a flat install (`.agents/skills/`, OpenCode, Copilot) name the skill in the request.
+- **The Stop hook no longer asks for the `tabby-reviewer` subagent or an `AGENTS.md` update by default.** To get them back, set `{"review": true}` and `{"memory": true}` in `.claude/tabby.json`. `{"review": false}` is now the same as leaving it unset.
+- **Session start prints no rules in a project without Python files**, and no `detect.py` output anywhere. `lite` mode no longer includes the memory update request.
+- **`core/TABBY-CORE.md` is renumbered** (15 rules, was 13): the never-cut-for-brevity rule is 13, read-the-least is 14, replies are 15. Pages that cite "core rule 12" (project memory) are unchanged; a link to the old rule 13 (replies) should point at 15.
+- **Trigger evals follow the new behaviour:** in `evals/triggers.{dev,heldout,holdout2,skills,symptoms}.json`, 138 queries that expected `review`, `docs`, `diagrams` or `frontend` now expect `none`; 20 case prompts that exercise those skills start with the slash command (for example `/tabby:docs ...`); the 93 "skill was invoked" indicator graders also accept `prune`. A slash command loads the skill without a `Skill` tool call, so `tools/eval/triggers.py` cannot score it; check it by hand. Neither the trigger sets nor the changed cases were rerun.
+
+### Changes
 
 - Explicit, leaner Tabby, after comments on the Ponytail plugin (a prompt that makes agents write less code) and a review of it by ArjanCodes:
-  - `review`, `docs`, `diagrams` and `frontend` no longer load on their own: their descriptions say "use only when the user asks" and they set `disable-model-invocation: true`, like `interview`, `voice` and `hooks`. `tabby` loads only for a Python code change the user asked for. The trigger files in `evals/` that expect those four skills to auto-load (`triggers.dev.json`, `triggers.heldout.json`, `triggers.holdout2.json`) now describe an old behaviour; they were not rerun or rewritten, since they need the `claude` CLI.
+  - `review`, `docs`, `diagrams` and `frontend` no longer load on their own: their descriptions say "use only when the user asks" and they set `disable-model-invocation: true`, like `interview`, `voice` and `hooks`. `tabby` loads only for a Python code change the user asked for.
   - The Stop hook no longer asks for the `tabby-reviewer` subagent or for an `AGENTS.md` update unless `{"review": true}` or `{"memory": true}` is set in `.claude/tabby.json`. The shortcut check and the check command still run.
   - Session start prints the core rules only in Python projects (a build file, a requirements file or a `.py` file) and no longer prints the `detect.py` output; the `tabby` skill runs `detect.py` only when the request does not already name the tools.
   - Token cuts: `core/TABBY-CORE.md` 8.0 KB to 5.9 KB, `tabby/SKILL.md` 14.8 KB to 8.6 KB. Every core rule is kept; the "Thoughts that mean stop" table went from 14 rows to 6. New rule 14: read the least that settles it, at most two reference pages per task. `frontend` and `docs` carry the same two-page cap.

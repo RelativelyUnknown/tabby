@@ -65,147 +65,147 @@
  },
  {
   "query": "can you review the diff on this branch",
-  "expect": "review"
+  "expect": "none"
  },
  {
   "query": "Audit this repo for dead code and bloat",
-  "expect": "review"
+  "expect": "none"
  },
  {
   "query": "Look through the last 3 commits for mistakes",
-  "expect": "review"
+  "expect": "none"
  },
  {
   "query": "Do a security audit of our dependencies and CI",
-  "expect": "review"
+  "expect": "none"
  },
  {
   "query": "Does this change break the Rust/Python boundary?",
-  "expect": "review"
+  "expect": "none"
  },
  {
   "query": "Please critique this implementation before I merge",
-  "expect": "review"
+  "expect": "none"
  },
  {
   "query": "Check the PyO3 bindings for unsound unsafe blocks",
-  "expect": "review"
+  "expect": "none"
  },
  {
   "query": "Evaluate the animation I made, does it work?",
-  "expect": "review"
+  "expect": "none"
  },
  {
   "query": "Review PR 214",
-  "expect": "review"
+  "expect": "none"
  },
  {
   "query": "Check whether my tests were weakened in this change",
-  "expect": "review"
+  "expect": "none"
  },
  {
   "query": "Add docstrings to the public functions in client.py",
-  "expect": "docs"
+  "expect": "none"
  },
  {
   "query": "Document the architecture decision to use Postgres",
-  "expect": "docs"
+  "expect": "none"
  },
  {
   "query": "Create a CONTRIBUTING.md",
-  "expect": "docs"
+  "expect": "none"
  },
  {
   "query": "Write a runbook for the queue backing up",
-  "expect": "docs"
+  "expect": "none"
  },
  {
   "query": "Is the README still accurate?",
-  "expect": "docs"
+  "expect": "none"
  },
  {
   "query": "Draft a troubleshooting page for the common install errors",
-  "expect": "docs"
+  "expect": "none"
  },
  {
   "query": "Fix the typos and make the README clearer",
-  "expect": "docs"
+  "expect": "none"
  },
  {
   "query": "Document how to run the project locally",
-  "expect": "docs"
+  "expect": "none"
  },
  {
   "query": "add an upgrade guide for v2",
-  "expect": "docs"
+  "expect": "none"
  },
  {
   "query": "Document the environment variables the service reads",
-  "expect": "docs"
+  "expect": "none"
  },
  {
   "query": "Make a diagram of how a request flows through the API",
-  "expect": "diagrams"
+  "expect": "none"
  },
  {
   "query": "Sketch a sequence diagram for the login flow",
-  "expect": "diagrams"
+  "expect": "none"
  },
  {
   "query": "animate how a message travels through the queue",
-  "expect": "diagrams"
+  "expect": "none"
  },
  {
   "query": "Draw the data flow from ingest to warehouse",
-  "expect": "diagrams"
+  "expect": "none"
  },
  {
   "query": "turn this description of the pipeline into a diagram",
-  "expect": "diagrams"
+  "expect": "none"
  },
  {
   "query": "Make an animated diagram for the README that shows the cache",
-  "expect": "diagrams"
+  "expect": "none"
  },
  {
   "query": "Illustrate the deploy pipeline as a picture",
-  "expect": "diagrams"
+  "expect": "none"
  },
  {
   "query": "build an animated HTML explainer of the event loop",
-  "expect": "diagrams"
+  "expect": "none"
  },
  {
   "query": "Make the admin page responsive on mobile",
-  "expect": "frontend"
+  "expect": "none"
  },
  {
   "query": "Create a Streamlit app to explore the dataset",
-  "expect": "frontend"
+  "expect": "none"
  },
  {
   "query": "The Jinja page has contrast problems, fix them",
-  "expect": "frontend"
+  "expect": "none"
  },
  {
   "query": "Build a Gradio demo for the model",
-  "expect": "frontend"
+  "expect": "none"
  },
  {
   "query": "the buttons on the settings page are too small on phones",
-  "expect": "frontend"
+  "expect": "none"
  },
  {
   "query": "Make the Sphinx docs look better",
-  "expect": "frontend"
+  "expect": "none"
  },
  {
   "query": "Add a hero section to the project website",
-  "expect": "frontend"
+  "expect": "none"
  },
  {
   "query": "Build a Dash app with a filter and a graph",
-  "expect": "frontend"
+  "expect": "none"
  },
  {
   "query": "Explain how decorators work",

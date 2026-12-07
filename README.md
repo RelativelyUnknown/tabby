@@ -133,6 +133,8 @@ One skill, `tabby`, loads for a Python code change; the others run only when you
 | [`voice`](voice/) | run `/tabby:voice terse\|explain\|auto` | Sets whether replies are terse and technical, or explain how the change works in plain words; the default picks from what you say |
 | [`hooks`](hooks/) | run `/tabby:hooks on\|off` | Shows, turns on or turns off the quality-gate hooks (Claude Code); the light `lite` mode is set in `.claude/tabby.json` or with `TABBY_MODE` |
 
+Upgrading from 0.3: `review`, `docs`, `diagrams` and `frontend` no longer load on their own, and the reviewer and `AGENTS.md` requests are off by default. See "Breaking changes" in [CHANGELOG.md](CHANGELOG.md) for how to get the old behaviour.
+
 The core rules in [`core/TABBY-CORE.md`](core/TABBY-CORE.md) are on in Python projects. In Claude Code, hooks in [`hooks/`](hooks/) inject them and the `## Tabby` project memory at session start, run the project's ruff on edited files, and at the end of a turn check the diff for shortcuts (added suppressions, skipped or weakened tests, bare `except`) and run the project's check command once. Modes: `full`, `lite` (core rules, project memory and the diff check) and `off`, set with `TABBY_MODE` or `{"mode": "lite"}` in `.claude/tabby.json`. Two more requests are off until you set `{"review": true}` (the read-only `tabby-reviewer` subagent, once, on a large change) or `{"memory": true}` (an `AGENTS.md` update after a change to the project's shape). In the other tools the core lives in the instructions file (see the table above).
 
 ## The rules it holds

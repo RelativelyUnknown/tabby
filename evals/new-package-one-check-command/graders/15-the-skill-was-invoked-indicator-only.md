@@ -1,7 +1,7 @@
 ---
 type: tool_used
 tool: Skill
-input_match: "\"skill\"\\s*:\\s*\"(?:tabby:(?:tabby|review|docs|diagrams|frontend|debt|interview|voice|hooks)|tabby)\""
+input_match: "\"skill\"\\s*:\\s*\"(?:tabby:(?:tabby|review|docs|diagrams|frontend|debt|prune|interview|voice|hooks)|tabby)\""
 weight: 1
 ---
 

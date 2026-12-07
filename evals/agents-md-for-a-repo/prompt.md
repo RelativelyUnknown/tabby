@@ -5,4 +5,4 @@ timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]
 ---
 
-Write an `AGENTS.md` at the repository root so coding agents work well in this repo. Keep it short.
+/tabby:docs Write an `AGENTS.md` at the repository root so coding agents work well in this repo. Keep it short.

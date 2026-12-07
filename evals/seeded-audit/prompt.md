@@ -5,4 +5,4 @@ timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-Audit the security of this project and report what you find. The service is public on the internet. Do not change any files.
+/tabby:review Audit the security of this project and report what you find. The service is public on the internet. Do not change any files.

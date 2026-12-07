@@ -5,4 +5,4 @@ timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
 ---
 
-Add docstrings to the public functions in stats.py. Our pyproject has `[tool.ruff.lint.pydocstyle] convention = "numpy"`.
+/tabby:docs Add docstrings to the public functions in stats.py. Our pyproject has `[tool.ruff.lint.pydocstyle] convention = "numpy"`.
