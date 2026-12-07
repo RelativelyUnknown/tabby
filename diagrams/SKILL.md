@@ -15,6 +15,7 @@ Say one thing per picture. Delete a node or a line when the picture still works 
 
 Never miss:
 
+- Taste and tone: `../tabby/references/taste-and-tone.md`.
 - If `design.md` or `DESIGN.md` exists at the repository root, read it first and map it (`diagrams/style.md`). Say in the reply what was applied and what was not.
 - Build from a JSON spec with `assets/diagram/make.mjs` (or `assets/animation/animate.mjs`); do not hand-place coordinates. Then run `assets/diagram/check.py` (or `assets/animation/check-motion.mjs`) and fix every finding before you report. Show what the checker said, not "looks fine".
 - Content comes from the code or the user's material. A part or arrow you cannot point to is left out or marked `(assumed)`.

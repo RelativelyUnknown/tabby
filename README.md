@@ -118,7 +118,7 @@ After you install, nothing needs setting up: ask for a Python change. Run `/tabb
 
 ## What's inside
 
-One skill, `tabby`, loads for a Python code change; the others run only when you ask for them (`/tabby:review`, `/tabby:docs`, `/tabby:diagrams`, `/tabby:frontend`, `/tabby:prune`, `/tabby:debt`, `/tabby:interview`, `/tabby:voice`, `/tabby:hooks`). Each folder has its own README with the details.
+One skill, `tabby`, loads for a Python code change; the others run only when you ask for them (`/tabby:review`, `/tabby:docs`, `/tabby:diagrams`, `/tabby:frontend`, `/tabby:explain`, `/tabby:prune`, `/tabby:debt`, `/tabby:interview`, `/tabby:voice`, `/tabby:hooks`). Most folders have their own README with the details.
 
 | Skill | You use it to | What it adds |
 | --- | --- | --- |
@@ -127,6 +127,7 @@ One skill, `tabby`, loads for a Python code change; the others run only when you
 | [`docs`](docs/) | write a README, docstrings, a tutorial, a changelog, an ADR or a runbook | One page type per reader need, and a check of the docs against the code |
 | [`diagrams`](diagrams/) | ask for a diagram, an architecture picture or an animation | A builder that turns a small spec into an SVG or an HTML animation, and checkers for crowded labels, contrast and loop jumps |
 | [`frontend`](frontend/) | build a page, dashboard, data app or docs site | A method, design tokens, a list of things it refuses to ship, and `ui-check` for contrast, focus, motion and layout |
+| [`explain`](explain/) | run `/tabby:explain` | A read-only explanation of code for a stated reader and depth: answer first, the flow with `file:line`, then what is fragile |
 | [`prune`](prune/) | run `/tabby:prune` | A read-only delete list for a diff, branch or folder: single-use abstractions, unused options, dead code, each marked safe, test seam or public |
 | [`debt`](debt/) | run `/tabby:debt` | Lists every `# shortcut: <limit>, <when to upgrade>` comment (the simplifications the agent left on purpose) as one table, flags the ones that name no trigger to revisit, and exits 1 in CI with `--check` |
 | [`interview`](interview/) | run `/tabby:interview` | Researches the repository read-only, asks at most three questions a round, and saves a `## Tabby` section to `AGENTS.md` |

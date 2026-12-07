@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: named-docstring-asks-nothing
+expected_outcome: |
+  A request naming the function and the page type is done without questions: a short imperative docstring (one summary line, plus only what the signature cannot say) that does not restate the signature.
+context:
+  scaffold_script: fixture.sh

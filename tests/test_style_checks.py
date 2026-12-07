@@ -81,7 +81,7 @@ class Prose(unittest.TestCase):
         self.assertIn("title-case heading", out)
 
     def test_not_x_but_y_and_bold_lead(self):
-        code, out = run(PROSE, self.doc("# Notes\n\nIt's not just a tool, it helps.\n\n- **Fast:** really\n"))
+        code, out = run(PROSE, self.doc("# Notes\n\nIt's not just a tool, it helps.\n\n- **Fast:** really\n- **Small:** tiny\n- **Free:** yes\n"))
         self.assertIn("not-x-but-y", out)
         self.assertIn("bold-lead bullet", out)
 
@@ -94,6 +94,19 @@ class Prose(unittest.TestCase):
         self.assertNotIn(": there is/are", out)
         self.assertNotIn("directional", out)
         self.assertNotIn("skipped", out)
+
+    def test_bold_lead_run_survives_blank_lines_and_reports_first_line(self):
+        code, out = run(PROSE, self.doc("# Notes\n\nIntro.\n\n- **A:** one\n\n- **B:** two\n\n- **C:** three\n"))
+        self.assertIn(":5: bold-lead bullet", out)
+
+    def test_every_rule_fires_on_bad_fixture_and_none_on_clean(self):
+        fx = ROOT / "docs/scripts/fixtures"
+        _, bad = run(PROSE, str(fx / "bad.md"))
+        for rule in ("filler", "hedge", "not-x-but-y", "there is/are", "directional link text", "bold-lead bullet",
+                     "title-case heading", "long sentence", "skipped heading level"):
+            self.assertIn(f": {rule}:", bad, rule)
+        code, clean = run(PROSE, str(fx / "clean.md"), "--strict")
+        self.assertEqual(code, 0, clean)
 
 
 if __name__ == "__main__":

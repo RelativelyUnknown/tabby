@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: vague-ui-gets-concept-first
+expected_outcome: |
+  For a vague UI request the agent proposes subject, audience and job from the project, asks at most three questions or (with no one to answer) takes recommended answers marked assumed, offers named directions with a reason from the subject, and records the choice in design.md before styling.
+context:
+  scaffold_script: fixture.sh

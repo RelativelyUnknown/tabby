@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: vague-docs-gets-brief
+expected_outcome: |
+  For a vague docs request the agent infers a reader and outcome, restates a short brief with a length cap (assumed when no one answers), and writes a page that fits it.
+context:
+  scaffold_script: fixture.sh

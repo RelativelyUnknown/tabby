@@ -12,17 +12,20 @@ Infer from the project (logo colours, README tone, existing templates, the UI st
 
 ## 2. Offer three directions
 
-Pick three from the table that fit the subject, in one message: name, a one-line preview of palette, type pair and radius, and your recommendation with a reason from the subject. The user answers by name, "recommended", or "none of these". These are starting points to adapt, not a catalogue: if every project picks one of them they become the next default, so the reason must come from this subject.
+Pick three from the table that fit the subject, in one message: name, a one-line preview of palette, type pair and radius, and your recommendation with a reason from the subject. The user answers by name, "recommended", or "none of these". These are starting points to adapt: if every project picks one of them they become the next default, so the reason must come from this subject. Values marked (s) come from a published design system; the rest are this package's own starting points, unsourced.
 
-| Direction | Concrete values | Fits |
-| --- | --- | --- |
-| Dense ops tool | 13 to 14 px base, 1 px borders, tabular numerals, mono for IDs, 2 to 4 px radius, dark or light neutral with one signal colour | admin, monitoring, logs |
-| Editorial | serif display over a text sans, 60 to 75 character measure, hairline rules, no shadows | reports, long reading |
-| Swiss | grotesque sans, strict grid, white and black plus one red, no radius | docs, data reports |
-| Soft minimal | 12 to 16 px radius, low shadows, rounded sans, generous space; watch contrast | consumer tools |
-| Neo-brutalist | 2 to 3 px black borders, hard offset shadows, flat saturated fills; poor for dense data | playful internal tools |
-| Retro terminal | mono throughout, dark ground, green or amber, no images | developer tools, logs |
-| Warm paper | cream, ink, serif body, muted accent; a listed AI default, so needs a reason from the brief | reading apps |
+| Direction | Concrete values | Fonts (OFL-1.1 unless noted) | Fits |
+| --- | --- | --- | --- |
+| Dense ops tool | 14 px base, 14/18 body, spacing 2, 4, 8, 12, 16, 24, 32 px (s: IBM Carbon productive set); radius 3/6/12 px, borders 1/2/4 px (s: GitHub Primer); neutral ground, one signal colour | Inter or system-ui; IBM Plex Mono or JetBrains Mono for IDs and figures | admin, monitoring, logs |
+| Editorial | 15 px root, line-height 2rem, 55% text column, background `#fffff8`, ink `#111`, dark `#151515` / `#ddd` (s: Tufte CSS); serif display over a text sans, hairline rules, no shadows | Source Serif 4 or Newsreader over Public Sans or DM Sans; ET Book is MIT | reports, long reading |
+| Public-service plain | scale 19/25 body, 16/20 small, 24/30, 27/30, 36/40, 48/50 px; spacing in 5 px steps; blue `#1d70b8`, ink `#0b0c0c`, grey `#f3f3f3`, focus `#ffdd00` (s: GOV.UK Design System; take the values, not the identity or the New Transport font) | system-ui or Public Sans | forms, services, anything many people must use |
+| Swiss | grotesque sans, strict grid, flush left ragged right, white and black plus one red, no radius (qualitative) | Space Grotesk or Inter | docs, data reports |
+| Soft minimal | 12 to 16 px radius, low shadows, rounded sans, generous space; watch contrast (unsourced) | DM Sans or Public Sans | consumer tools |
+| Neo-brutalist | 2 to 5 px black borders, hard shadows of 4 or 6 px with zero blur, flat saturated fills; community convention, poor for dense data | Space Grotesk, JetBrains Mono | playful internal tools |
+| Retro terminal | mono throughout, dark ground, green or amber, no images (unsourced) | JetBrains Mono or IBM Plex Mono | developer tools, logs |
+| Warm paper | cream, ink, serif body, muted accent; a listed AI default, so it needs a reason from the brief | Fraunces or Source Serif 4 | reading apps |
+
+Check a font's licence page before bundling; system stacks need no bundling. Self-host with Fontsource, not a runtime CDN call.
 
 ## 3. Write the concept down
 
@@ -44,7 +47,15 @@ Do not: gradients, icon cards, a second accent.
 
 ## 4. Cheap personality per stack
 
-Server-rendered Jinja: one classless stylesheet (Pico, Water.css, Simple.css, Tufte CSS are MIT; Pico is archived but works) plus a short `:root` override of the tokens. Streamlit: the `[theme]` table in `config.toml`. Gradio: a built-in theme with hue, radius and font arguments. Dash: a Bootswatch theme through dash-bootstrap-components. MkDocs Material and Furo: brand colour and font variables. Check each font's licence before bundling; prefer system fonts or self-hosted open-licence fonts over a runtime CDN call.
+Key names below were checked against each project's docs.
+
+- **Streamlit** (`.streamlit/config.toml`): `[theme]` with `base`, `primaryColor`, `backgroundColor`, `secondaryBackgroundColor`, `textColor`, `linkColor`, `borderColor`, `font`, `headingFont`, `codeFont`, `baseFontSize`, `baseRadius`; a `[theme.sidebar]` table overrides the sidebar.
+- **Gradio:** `gr.themes.Soft(primary_hue="emerald", neutral_hue="slate", radius_size="sm", font=[gr.themes.GoogleFont("Inter"), "system-ui"])`, then `.set(...)` for single variables.
+- **Dash:** `dash.Dash(external_stylesheets=[dbc.themes.FLATLY])`; dash-bootstrap-components ships 26 Bootswatch themes (Bootswatch is MIT). Which theme fits which direction is untested.
+- **MkDocs Material:** `theme.font.text` and `theme.font.code`, `palette.scheme`, `palette.primary`; CSS variables `--md-text-font`, `--md-code-font`, `--md-primary-fg-color`.
+- **Sphinx Furo:** `html_theme_options = {"light_css_variables": {"color-brand-primary": "#1d70b8", "font-stack": "system-ui, sans-serif"}, "dark_css_variables": {...}}`; a misspelled key is ignored silently.
+- **Server-rendered Jinja:** one classless stylesheet (Pico, Water.css, Simple.css, Tufte CSS, all MIT; Pico is archived but works) plus a short `:root` override. For Pico set `--pico-font-family`, `--pico-border-radius`, `--pico-primary`, and repeat colour overrides for light, auto-dark and forced-dark.
+- **Token sets:** Open Props (MIT) gives size and type scales and system-font stacks with nothing to bundle; Radix Colors (MIT) gives accessible palettes.
 
 ## 5. Variants
 

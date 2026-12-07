@@ -7,7 +7,7 @@ license: MIT
 
 # Prune: a delete list
 
-Read-only. Name the target (a diff, a branch from its fork point `git merge-base HEAD <default>`, or a folder) and read only that. Apply no edit and stage nothing.
+Read-only. If the target is unclear ("what can we delete?"), propose one first (`../tabby/references/ask.md`): the diff or folder you would read and what you will skip, then go. Name the target (a diff, a branch from its fork point `git merge-base HEAD <default>`, or a folder) and read only that. Apply no edit and stage nothing.
 
 Look for:
 

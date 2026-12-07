@@ -28,7 +28,7 @@ def prose_lines(text):
             fenced = not fenced
             continue
         if not fenced:
-            yield n, re.sub(r"`[^`]*`", "", line)
+            yield n, re.sub(r"\"[^\"]{1,40}\"|\u201c[^\u201d]{1,40}\u201d", "", re.sub(r"`[^`]*`", "", line))
 
 
 def title_case(heading):
@@ -40,6 +40,7 @@ def check(path, budget):
     text = open(path, errors="ignore").read()
     hits = []
     words = 0
+    run = []
     for n, line in prose_lines(text):
         words += len(line.split())
         if line.startswith("#"):
@@ -50,7 +51,11 @@ def check(path, budget):
             for m in rx.finditer(line):
                 hits.append((n, rule, m.group(0)))
         if BOLD_LEAD.match(line):
-            hits.append((n, "bold-lead bullet", line.strip()[:50]))
+            run.append(n)
+            if len(run) == 3:
+                hits.append((run[0], "bold-lead bullet", "three or more bullets in a row start with a bold phrase"))
+        elif line.strip():
+            run = []
         for s in re.split(r"(?<=[.!?])\s+", line):
             if len(s.split()) > 30:
                 hits.append((n, "long sentence", f"{len(s.split())} words"))

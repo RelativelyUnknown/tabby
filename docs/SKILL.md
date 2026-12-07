@@ -15,12 +15,15 @@ Read this first for any documentation task, then the one leaf for the page, or t
 - `page-types.md`: a tutorial, how-to, reference or explanation page; a page that fits none or mixes two: `placing.md`
 - `docstrings.md`: docstrings and API reference; `code-examples.md`: code samples and shell commands
 - `readme-changelog-commits.md`: a README, a changelog or release notes, a commit message or pull request description. A changelog starts at the branch's fork point from the default branch (`git merge-base HEAD <default>`), not the whole history
+- `templates.md`: an onboarding page, a postmortem, release notes (skeletons with a "must not contain" line)
 - `project-docs.md`: CONTRIBUTING, an architecture decision record, a runbook, a troubleshooting page
 - `drift.md`: docs that must change with a code change; auditing docs against code
 - `voice-and-style.md`: voice, word choice and AI writing patterns, for any page
 
 ## Never miss
 
+- **A vague request** ("write the docs", "document this"): read only `brief.md`, state the five-line brief in your first message (reader, outcome, type, scope and non-scope, source, length cap, `(assumed)` where you could not ask), then draft to it. Read other leaves after the brief, at most one more.
+- Taste and tone (specific, one idea, choose and say why, cut before add): `../tabby/references/taste-and-tone.md`.
 - Name the reader and their need first. One page serves one need; if a page needs two, write two and link them.
 - Follow the project's conventions over these defaults: the docs tool (`mkdocs.yml` means MkDocs, `docs/conf.py` means Sphinx), the docstring style (`[tool.ruff.lint.pydocstyle] convention`, or read five existing docstrings), a style guide or `.vale.ini`, the changelog format, the English variety. Report differences as suggestions; do not convert existing docs unasked.
 - Read the code and run it before describing it. Documentation that states intended behavior instead of actual behavior is a bug. If the code and the existing docs disagree, report it rather than picking one silently. When the request gives the facts and there is no code to read, write from what you were given, mark anything you inferred `(assumed)`, and say the page was not checked against code; do not refuse to write.

@@ -47,7 +47,7 @@ By kind of project (`project-kind-detection.md` names it; read only its line, an
 - **HTTP service**: `application/service-smells.md`, `application/apis/http/http-service-design.md`, then `fastapi-services.md` or `django-services.md`; `application/apis/shared/api-security-owasp.md`; `application/shared/` pages (`settings-and-secrets.md`, `database-and-migrations.md`, `logging-metrics-tracing.md`, `deployment-and-containers.md`, `async-io-and-patterns.md`).
 - **worker or scheduler**: `application/service-smells.md`, `application/shared/retries-timeouts-circuit-breakers.md`.
 
-Review, docs, diagrams and frontend work have their own skills; they run when the user asks for them.
+Review, docs, diagrams and frontend work have their own skills; they run when the user asks for them, and share `references/taste-and-tone.md`.
 
 ## Project memory
 

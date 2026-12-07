@@ -68,6 +68,10 @@ The reader is mid-task and reads in order, looking for the next thing to do. Ask
 - Numerals for 10 and up and any measurement; spell out one to nine in prose. Units with a space: `500 ms`, `16 GB`.
 - Unambiguous dates: `2026-11-03` in technical text, "November 3, 2026" in prose; never `11/03/26`. Time zones explicit (UTC).
 
+## What the writing canon agrees on
+
+Orwell's six rules, Zinsser, Strunk, Williams, Google and GitLab converge on a short set: cut words that carry nothing; prefer the short, concrete word; use active voice and name the actor; answer first; write for a reader who lacks your context; use descriptive link text; state prerequisites before steps. They conflict in three places, so decide per page: Orwell bans the passive, Williams allows it for cohesion (old information first, new last); some guides repeat key terms on each page while others link instead; answer-first (Minto) can clash with old-before-new (Gopen and Swan). A project's own style guide settles each. Ideas are credited in `THIRD_PARTY_NOTICES.md`; none of this text is copied.
+
 ## Editing pass
 
 ### An editing pass

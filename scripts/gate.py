@@ -176,7 +176,7 @@ def is_python_project(proj):
 
 
 LEVELS = {
-    "lite": "Level lite: build exactly what was asked. Mention a better or cheaper option in one line and do not build it.",
+    "lite": "Level lite: build exactly what was asked, the smallest working version first for exploratory work. Mention a better or cheaper option in one line and do not build it.",
     "strict": "Level strict: cleanup mode. Cut speculative options, single-use abstractions and dead code you touch; never public names, validation, error handling or security.",
 }
 

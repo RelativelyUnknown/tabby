@@ -11,6 +11,8 @@ Read `interfaces/index.md` and follow it (for a vague request, `interfaces/conce
 
 Never miss:
 
+- **A vague request** ("make a dashboard"): read only `interfaces/concept.md`, state the concept in your first message (subject, audience, job; three named directions with a recommendation), write `design.md`, and only then read the other pages and build. With no one to answer, take the recommended answers and mark them `(assumed)`. Do not read `index.md`, `design-plan.md` or `refuse.md` before the concept is written.
+- Taste and tone: `../tabby/references/taste-and-tone.md`.
 - Read `design.md` (or `DESIGN.md`) and the project's existing pages, CSS framework and theme config first, and match them. A redesign only when it is asked.
 - Build with the tools the project already has (Tailwind, Bootstrap, Pico, Streamlit theme, MkDocs Material). Do not add a second styling system. Reuse in order: an existing template or partial, the project's framework or theme, a standard HTML element, then a new component.
 - Never cut for brevity: labels, focus order, contrast and keyboard use.
