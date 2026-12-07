@@ -30,7 +30,7 @@ Audit before editing: list each generic sign with where it is, and call the scre
 
 ## 4. Build, then critique once
 
-After `ui-check` and `scripts/tells_check.py <templates and css>`, look at the page at 390, 768 and 1280 px and write three concrete flaws, each naming an element ("headline and body differ by one size step", "the table has no visual anchor"). Score the page on four questions, originality weighted most: does it hold together; does it look like the subject and not like any similar page; is the craft clean (alignment, spacing, type); does it work (states, keyboard). Fix the three flaws once. Do not loop.
+After `ui-check` and `scripts/tells_check.py <templates and css>`, look at the page at 390, 768 and 1280 px and write three concrete flaws, each naming an element ("headline and body differ by one size step", "the table has no visual anchor"). Score the page on four questions, originality weighted most: does it hold together; does it look like the subject and not like any similar page; is the craft clean (alignment, spacing, type); does it work (states, keyboard). Fix the three flaws once, then look again. A flaw you can name and fix is fixed before you hand the page over; the final reply lists only flaws you could not fix, each with the reason. Never hand over a page with "known weaknesses" you chose not to fix.
 
 ## Copy is design
 

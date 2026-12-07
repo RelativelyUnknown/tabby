@@ -10,6 +10,7 @@ license: MIT
 Read `interfaces/index.md` and follow it (for a vague request, `interfaces/concept.md` first: propose, ask at most three questions, offer three directions, write `design.md`; then `interfaces/design-plan.md`: plan before CSS, critique once after), plus the one page for the surface you touch (two pages at most; say which). It covers the method (context, a five-line brief, the mode, build with the project's own tools, tokens, refuse list, check and look) and links one page per surface: `interfaces/server-rendered.md`, `interfaces/data-apps.md`, `interfaces/docs-and-readme.md`, plus `interfaces/layout-and-states.md`, `interfaces/tokens-and-type.md` and `interfaces/refuse.md` for the details.
 
 Never miss:
+- Fix every flaw you can name before delivering; report only what you could not fix, and why.
 
 - **Design canon:** for any page, read `interfaces/design-canon.md` once, pick the three or four lines that bear on it (type, grid, hierarchy, restraint) and name them in the plan. Lines marked second-hand or memory there are to verify, not to quote as fact.
 - **A landing or public page from scratch:** read `interfaces/kinds-and-deal.md` first (for a vague one-line brief ask the `concept.md` questions, character included, then deal): name the kind, write the copy before markup, plan the page as screens, and take character, palette, type and hero from `python3 scripts/deal.py --kind <kind>` (full path) instead of choosing by habit. Skip it when the user, the chat or `design.md` fixed the look.
