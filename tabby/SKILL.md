@@ -25,12 +25,12 @@ A named file, a question or a one-line fix needs no leaf. Otherwise read at most
 - A layer or package boundary in the request ("the domain must not import the web layer"): `architecture/architecture-fitness-functions.md`, and add an automated check (an import-linter contract or a test over imports). A comment or a sentence does not keep a rule.
 - A record with a status, flags or optional fields, or functions that move it between states: `architecture/parse-dont-validate.md`. Make invalid combinations impossible to build in one place.
 - A rename or changed shape of something others use (a parameter, payload, column): `workflow/deprecation-and-migration.md`. The old form keeps working and warns.
-- Adding, removing or tidying a package: `dependencies/dependency-hygiene.md`; choosing one: `dependencies/choosing-dependencies.md`, `stdlib-vs-community-libraries.md`.
+- Adding, removing or tidying a package: `dependencies/dependency-hygiene.md`; choosing one: `dependencies/choosing-dependencies.md`, `stdlib-vs-community-libraries.md`; uv, CI and Docker: `dependencies/uv-workflows-ci-docker.md`.
 - Writing, rating or cleaning up tests: `testing/test-quality-scorecard.md`; see each new test fail once when the code under it is broken, and name what stays untested. Basics and fixtures: `testing/testing-basics-and-fixtures.md`, `testing/test-smells.md`.
 
 ## Read when the task touches the area
 
-- More than a few lines, or "clean up this file": `code/code-smells.md`; a new function, class, option or name: `code/minimalism-reuse-names.md`; a loop that builds, filters or searches: `code/concise-code.md`.
+- More than a few lines, or "clean up this file": `code/code-smells.md` (`code/shortcut-examples.md` shows the common shortcuts as before and after); a new function, class, option or name: `code/minimalism-reuse-names.md`; a loop that builds, filters or searches: `code/concise-code.md`.
 - Reads a file, export, API reply, dates or money from outside: `code/foreseeable-failures.md`. Raises, catches or retries: `code/errors-validation-logging.md`, `application/shared/retries-timeouts-circuit-breakers.md`. Annotations: `code/type-annotations.md`. Files, locks, subprocesses: `code/files-connections-locks.md`. Script or CLI: `code/scripts-and-cli.md`. Data frames and large files: `code/dataframes-arrays-large-files.md`. Threads and pools: `code/threads-processes-pools.md`. Slow code: `performance/performance-profiling.md`.
 - An API, queue, cache, ORM or async change: `references/growth.md` first; the final message gives the options, the choice and what stays open.
 - Newer than the Python target, or an old API form: `workflow/checking-apis-and-python-versions.md`, `code/outdated-apis.md`.

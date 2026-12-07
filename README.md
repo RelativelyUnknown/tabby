@@ -155,7 +155,7 @@ Tabby does the task first and never interviews you before it. Project memory liv
 
 ## Measured effect
 
-Same agent, with and without Tabby, on Claude Haiku 5.5 (`claude plugin eval`, 112 cases, regex and model-judged graders, 3 runs per case, November 2026).
+Same agent, with and without Tabby, on Claude Haiku 5.5 (`claude plugin eval`, 112 cases, run before 0.4 on the older set; the eval set has since been cut to 81 cases and these numbers have not been remeasured, regex and model-judged graders, 3 runs per case, November 2026).
 
 <p align="center">
   <picture>

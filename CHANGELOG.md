@@ -14,6 +14,8 @@ Tabby used to act without being called; now it acts when asked. Check these if y
 
 ### Changes
 
+- Evals cut and merged: 124 cases to 81, 894 graders to 632, 8 trigger files to 3. Removed: the 23 cases where the agent already scored 0.95 or more without Tabby and Tabby changed nothing (`tiny-fix-stays-tiny` stays as the one smallest-diff guard), merged near-duplicates (three vague-request cases to one, two of four seeded audits, three settings cases to one, the native, metrics, dependency and testing duplicates), and 9 cases with a flat or near-zero score in both arms that cannot tell the arms apart. Kept: every case with hidden quality tests, every case where Tabby changed the score by 0.10 or more, the three `lean-*` security guards, and the cases added since the last run. Trigger sets are now `dev` (122), `holdout` (61) and `nearmiss` (24), deduplicated; `tools/eval/triggers.py` defaults to `dev`. The README's measured numbers (112 cases) are from the old set and were not remeasured. No eval was rerun.
+
 - Explicit, leaner Tabby, after comments on the Ponytail plugin (a prompt that makes agents write less code) and a review of it by ArjanCodes:
   - `review`, `docs`, `diagrams` and `frontend` no longer load on their own: their descriptions say "use only when the user asks" and they set `disable-model-invocation: true`, like `interview`, `voice` and `hooks`. `tabby` loads only for a Python code change the user asked for.
   - The Stop hook no longer asks for the `tabby-reviewer` subagent or for an `AGENTS.md` update unless `{"review": true}` or `{"memory": true}` is set in `.claude/tabby.json`. The shortcut check and the check command still run.
