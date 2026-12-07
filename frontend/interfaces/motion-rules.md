@@ -74,8 +74,23 @@ From the Hallmark microinteractions guide (MIT), fitted to server-rendered pages
 - **Drag to reorder.** The handle shows on hover and focus, a ghost at half opacity follows, a thin accent line marks the drop target, release snaps in 220 ms with no spring, and arrow keys reorder too.
 - **At most three motion primitives per page** (for example one reveal, one hover signal, one functional loop). Under reduced motion, spatial movement collapses to a 150 ms fade and state still changes.
 
+## Scroll-linked motion: at most one
+
+From Hallmark's scroll-choreography guide (MIT). The default is none; a reveal-once is the norm. Use one scroll-linked pattern per page, on structure only (a pinned section whose steps appear in turn, one display headline that wipes in mid-page, a 2 px progress line, a pinned half of a two-column section), never on body text and never on the hero headline.
+
+- The base CSS shows the finished page. Put the effect inside `@supports (animation-timeline: view())` and `@media (prefers-reduced-motion: no-preference) and (min-width: 40rem)`, so reduced motion, phones and older browsers get the complete layout.
+- Declare `animation-timeline` and `animation-range` after the `animation` shorthand, which resets them.
+- Use `linear` easing: scrubbing maps scroll distance to progress, and a curve detaches the page from the thumb.
+- Where the CSS is unsupported, the one fallback is an `IntersectionObserver` that adds a class once. Hide the element only under a `.js` class, so a failed script never leaves a blank page. No scroll listeners, no scrub polyfills.
+- It counts as one of the page's three motion primitives.
+
+## Motion character
+
+Pick one for the whole product and scale every duration by it: **still** (print; nothing moves), **severe** (about 0.7 times the durations, snaps, no spring), **brisk** (0.85 to 0.9, an instrument panel), **calm** (1.0 to 1.3, gentle ease-out). Most pages carry too much motion, so the still answer is often right. Search as you type: debounce 250 ms, mark matches with `<mark>`, and announce the result count once when it settles, never per keystroke.
+
 ## Accessibility
 
+- Do not answer reduced motion with a global `animation-duration: 0.01ms` kill: it destroys useful feedback (a state change, a progress cue). Replace spatial movement with a short fade and keep the state change and the hierarchy.
 - `@media (prefers-reduced-motion: reduce)` makes non-essential motion instant. WCAG 2.2 criterion 2.3.3 (AAA) asks that motion triggered by interaction can be turned off; the OS setting counts as that signal (W3C WAI).
 - Content that scrolls is essential movement. Extra motion added to scrolling must be controllable.
 - Motion that runs by itself falls under 2.2.2: anything over five seconds needs a way to pause, stop or hide it.

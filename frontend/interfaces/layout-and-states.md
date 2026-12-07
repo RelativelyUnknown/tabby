@@ -36,6 +36,24 @@ default, hover, focus (keyboard), active (pressed), disabled, loading, empty, er
 - **First run.** Onboarding gets people to the first useful result, not through a tour: show with a working example, let experienced users skip, teach the one or two things that matter and leave the rest to the place where they are needed (an empty state is the best teaching moment).
 - **Controls name their action** (`Place order`, not `Submit`). A modal only for what needs interruption or protected focus.
 
+## Forms, head and navigation details
+
+From taste-skill's system page (MIT), fitted to server-rendered pages.
+
+- **Form fields.** A visible `<label for>` above each field, in words that say what goes in; a placeholder is never the label and `aria-label` alone is not one. Use the right type and `autocomplete` (`type="email" autocomplete="email"`, `autocomplete="name"`), `inputmode="numeric"` for a count, and `type="tel"` only when a phone is really collected. 16 px text in fields, so a phone browser does not zoom the page; 44 px tap targets; six fields at most; one column on a phone. Allow paste in every field.
+- **Errors.** Each failing field gets `aria-invalid="true"` and its reason in a node named by `aria-describedby`; the reason names the field and what to type ("Write an email address with an @"). The first failing field takes focus. Keep everything the user typed when a send fails.
+- **One status line.** `<p role="status">` under the button, read out as it changes: "Sending" after 300 ms, then the result. The button is the action's own words ("Request a table"), the confirmation reuses them ("Your table request is in. We reply within a day."), and a line under the form says when the reply comes. Never `action="#"` or an empty action.
+- **Page head.** A `<title>` ("Name: what it is, for whom") and a one-sentence meta description that are not the same words; `og:title`, `og:description`, `og:image` and `twitter:card`; a favicon; `theme-color` set to the page ground; `lang` on `<html>`. A `canonical` link only when the real domain is known.
+- **Navigation.** Four to six one-word nouns, 15 px, never wrapping; one main action as the button. The bar looks the same at every scroll depth and is the only sticky thing; an icon-only button has an `aria-label`; the menu button carries `aria-expanded`; `aria-current="page"` on at most one link; no `tabindex` above 0 (tab order is reading order). A control focused by keyboard is never hidden under a fixed header (`scroll-padding-top`).
+- **Phone.** From 640 px down, the menu opens as a full-screen sheet with 56 px rows. A fixed bottom action bar (one 48 px main action) appears once the hero's own button has scrolled off, and hides while an identical action is on screen: one screen never shows the same action twice.
+- **Opening hours.** A `<dl>` of day and time pairs; mark today's row and print "Open now, until 16:00" from the venue's time zone, and print nothing live for hours the brief did not give.
+- **Touch.** WCAG 2.2 criterion 2.5.8 (AA) asks for at least 24 by 24 CSS px per target unless spacing, an equivalent control, inline text or an essential size excuses it; aim for 44 px. Custom sliders and drag surfaces need `touch-action` set so a drag is not lost to page scroll, and must recover when a gesture is interrupted.
+- **Cards.** One step off the page, a 1 px hairline, padding 24 px at least, one height per row, running text at full body ink (small grey text only for labels), a card with a link lifts 2 px on hover and one without does not. Two levels at most: card, then picture; never a card inside a card, never glass.
+
+## Onboarding and reuse
+
+From impeccable (Apache-2.0). Onboarding's job is to reach the first moment that proves the product, not to teach all of it: skip it for experts, keep real functionality in it (no separate tutorial mode), teach the 20% that gives most of the value, and put the rest at the point of use (empty states, a hint beside the control). Say honestly how long it takes and why each piece of information is asked. When the same pattern, colour or spacing value repeats three or more times with the same intent, lift it into a shared component or token; two that look alike but serve different purposes stay separate, because a premature abstraction costs more than a little duplication.
+
 ## Motion
 
 Motion shows state, relationship or continuity, and a little of it makes a page feel finished: hover, press, focus and entrance motion are expected (`visuals-and-motion.md`). 150 to 300 ms for feedback, ease-out. Under `prefers-reduced-motion` nothing loops (the checker fails an infinite animation that still runs).

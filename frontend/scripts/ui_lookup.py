@@ -7,9 +7,10 @@
   ui_lookup.py chart "share of total"       which chart form fits the data, when not to use it
   ui_lookup.py ux "form validation"         web UX rules with do and don't (--severity High)
   ui_lookup.py qss "theme"                  PySide6 and Qt style rules
+  ui_lookup.py material "bakery warm"       a whole look (paper, ink, display face, accent) from 50 named materials
 
 Matching counts query words found in each row; the best rows print first. These are starting points
-from a third-party catalogue (MIT), not rules: the project's own design system wins, and the palette
+from a third-party catalogue (MIT; materials are from Hallmark, MIT), not rules: the project's own design system wins, and the palette
 still goes through palette.py. Run `--json` for machine output.
 """
 import argparse
@@ -19,7 +20,7 @@ import sys
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "assets" / "ui-data"
-KINDS = {"product": "products", "fonts": "fonts", "palette": "palettes", "chart": "charts", "ux": "ux", "qss": "qss"}
+KINDS = {"material": "materials", "product": "products", "fonts": "fonts", "palette": "palettes", "chart": "charts", "ux": "ux", "qss": "qss"}
 
 
 def load(name):
@@ -55,6 +56,10 @@ def show(kind, r):
     if kind == "charts":
         return (f'{r["Data Type"]}: {r["Best Chart Type"]} (or {r["Secondary Options"]}); not when: {r["When NOT to Use"]}; '
                 f'colour: {r["Color Guidance"]}; fallback: {r["A11y Fallback"]}')
+    if kind == "materials":
+        lic = ", ".join(f"{k}: {v}" for k, v in r["display_licence"].items())
+        return (f'{r["slug"]} [{r["genre"]}, {r["posture"]}]: {r["material"]}. Paper {r["paper"]}; display {r["display_class"]} '
+                f'({lic}); accent {r["accent"]}')
     if kind == "ux":
         return f'[{r["severity"]}] {r["category"]}, {r["issue"]}: do {r["do"]}; don\'t {r["dont"]}'
     return f'[{r["severity"]}] {r["category"]}, {r["guideline"]}: do {r["do"]}; don\'t {r["dont"]}'

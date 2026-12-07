@@ -4,7 +4,7 @@
     python3 tells_check.py <file or folder> [...]      a design.md in the list has its `colors:` front matter checked too
 
 FAIL (exit 2): text pairs under 4.5:1 in a `:root` token block, gradient text, `outline: none` with no `:focus-visible` rule.
-WARN: 100vh heights or 100vw widths, drawn window dots, middle-dot or arrow template punctuation, a form with no action stopped in JavaScript, pure #000 or #fff outside the tokens, an <svg> with no aria-hidden or label, animation with no reduced-motion rule, autoplay video without muted, an emoji as an icon, an <img> without alt, width or height, three or more tables, repeated equal three-column grids, a whole page with no image, SVG or icon, or with no transition or animation, `transition: all`, Inter as the only family, caps tracked eyebrows, one radius on everything, 01/02/03 numbering.
+WARN: 100vh heights or 100vw widths, drawn window dots, middle-dot or arrow template punctuation, a form with no action stopped in JavaScript, pure #000 or #fff outside the tokens, an <svg> with no aria-hidden or label, animation with no reduced-motion rule, autoplay video without muted, an emoji as an icon, a skipped heading level, a page with no lang, title or meta description, justified text without hyphens, two sticky top-0 elements, tabindex above 0, an empty form action, an <img> without alt, width or height, three or more tables, repeated equal three-column grids, a whole page with no image, SVG or icon, or with no transition or animation, `transition: all`, Inter as the only family, caps tracked eyebrows, one radius on everything, 01/02/03 numbering.
 A warning is a decision to defend in the brief, not a ban. Judgment (hierarchy, fit, voice) is not here; look at the page.
 """
 import pathlib
@@ -121,6 +121,21 @@ def check(path):
         f.append(("WARN", str(path), "autoplay video without muted: browsers block it and it surprises users"))
     if re.search(r"<(?:button|a|li|h[1-4])\b[^>]*>\s*[\U0001F300-\U0001FAFF\u2600-\u27BF]", text):
         f.append(("WARN", str(path), "an emoji standing in for an icon: use one icon set or none"))
+    levels = [int(n) for n in re.findall(r"<h([1-6])\b", text, re.I)]
+    if any(b - a_ > 1 for a_, b in zip(levels, levels[1:])):
+        f.append(("WARN", str(path), "a heading level is skipped (h2 to h4): screen readers navigate by level"))
+    if re.search(r"<body\b", text) and re.search(r"<(main|section|header)\b", text):
+        miss = [n for n, ok in (("lang on <html>", re.search(r"<html\b[^>]*\blang\s*=", text, re.I)), ("<title>", re.search(r"<title\b", text, re.I)), ("a meta description", re.search(r"<meta\b[^>]*name\s*=\s*[\"']description", text, re.I))) if not ok]
+        if miss:
+            f.append(("WARN", str(path), "page without " + ", ".join(miss)))
+    if re.search(r"text-align\s*:\s*justify", text) and "hyphens" not in text:
+        f.append(("WARN", str(path), "justified text without hyphens: auto: it leaves rivers of white space"))
+    if len(re.findall(r"position\s*:\s*sticky\s*;\s*top\s*:\s*0\b", text)) >= 2:
+        f.append(("WARN", str(path), "two position: sticky; top: 0 elements: the second slides under the first; offset it by the first's height"))
+    if re.search(r"tabindex\s*=\s*[\"']?[1-9]", text):
+        f.append(("WARN", str(path), "tabindex above 0: tab order should be reading order"))
+    if re.search(r"<form\b[^>]*\baction\s*=\s*[\"'](?:#)?[\"']", text, re.I):
+        f.append(("WARN", str(path), "a form with action=\"#\" or an empty action sends nowhere"))
     if len(re.findall(r">\s*0[1-9]\s*<", text)) >= 3:
         f.append(("WARN", str(path), "01/02/03 numbering where order carries no meaning"))
     return f

@@ -16,6 +16,7 @@ A Python project's screens: a server-rendered web app, a data app, a docs site, 
 8b. **Another script or language?** Arabic, Persian, Hebrew, Korean, Japanese or Chinese, or `dir="rtl"`: read [scripts-and-languages.md](scripts-and-languages.md) before the type and layout rules.
 8c. **Choosing a font?** [fonts.md](fonts.md): classes with verified-licence faces, the pairing lookup, the wordmark, loading.
 8d. **Choosing a voice for the copy?** [copy-registers.md](copy-registers.md): ten registers and the headline forms.
+8e. **Planning a landing or public page?** [page-plans.md](page-plans.md): name the shape, a software page's cards, plans by kind, the grid and edges. `ui_lookup.py material "<words>"` finds a whole look (paper, ink, display face, accent) from 50 named materials.
 9. **Refuse the known defaults** in [refuse.md](refuse.md) unless the brief earns one.
 10. **Check, then look.** `node assets/interfaces/ui-check.mjs <url or file>` measures what a machine can (it needs Playwright Chromium; ask before installing). A finding is fixed, or waived with a reason of at least 12 characters in `.tabby-ui-waivers.json`. Then look at the page at 390 px and at 1280 px, in light and dark, with the keyboard: the checker does not see hierarchy, fit or voice.
 

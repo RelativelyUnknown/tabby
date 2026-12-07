@@ -2,6 +2,12 @@
 
 ## Unreleased (0.4.0, breaking)
 
+### Added (third pass over the shared skills)
+
+- Frontend: seven more `tells_check.py` warnings (skipped heading level, no lang, title or meta description, justified text without hyphens, two sticky top-0 elements, tabindex above 0, empty form action); pages on pretending pages, scroll-linked motion, motion character, forms and head details, onboarding and reuse.
+- Diagrams: sixteen more diagram types with their usual mistakes; guidance for cuts between animation scenes and for release videos.
+- Review: five personas and the ten usability heuristics for design reviews.
+
 ### Breaking changes
 
 Tabby used to act without being called; now it acts when asked. Check these if you rely on the old behaviour.

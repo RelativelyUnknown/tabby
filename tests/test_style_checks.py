@@ -35,6 +35,26 @@ class Tells(unittest.TestCase):
         self.assertIn("gradient text", out)
         self.assertIn("keyboard focus", out)
 
+    def test_structure_warnings_fire_and_clean_page_is_silent(self):
+        d = pathlib.Path(tempfile.mkdtemp())
+        bad = d / "bad.html"
+        bad.write_text('<html><body><main><h2>A</h2><h4>B</h4></main><style>p{text-align:justify}.a{position:sticky;top:0}.b{position:sticky;top:0}</style></body></html>')
+        good = d / "good.html"
+        good.write_text('<html lang="en"><head><title>T</title><meta name="description" content="d"></head><body><main><h1>A</h1><h2>B</h2><img src="a.png" alt="x" width="1" height="1"><style>a{transition:color .2s}@media (prefers-reduced-motion:reduce){a{transition:none}}</style></main></body></html>')
+        _, out = run(TELLS, str(bad))
+        for k in ("heading level is skipped", "page without lang", "without hyphens", "two position: sticky"):
+            self.assertIn(k, out)
+        _, out = run(TELLS, str(good))
+        for k in ("heading level", "page without", "hyphens", "sticky"):
+            self.assertNotIn(k, out)
+
+    def test_tabindex_and_empty_form_action_warn(self):
+        d = pathlib.Path(tempfile.mkdtemp())
+        (d / "a.html").write_text('<form action="#"><input tabindex="2"></form>')
+        _, out = run(TELLS, str(d / "a.html"))
+        self.assertIn("tabindex above 0", out)
+        self.assertIn("empty action", out)
+
     def test_focus_visible_rule_clears_outline_finding(self):
         code, out = run(TELLS, self.page("a{outline:none}a:focus-visible{outline:2px solid}"))
         self.assertEqual(code, 0, out)
@@ -338,6 +358,16 @@ class UiLookup(unittest.TestCase):
         for f in fonts:
             self.assertTrue(set(f["licence"]) <= {"OFL", "APACHE2"}, f["name"])
         self.assertTrue((d / "LICENSE-ui-ux-pro-max-MIT.txt").read_text().startswith("MIT License"))
+
+    def test_material_lookup_names_the_look_and_the_display_licence(self):
+        code, out = run(self.U, "material", "terminal phosphor", "--limit", "1")
+        self.assertEqual(code, 0)
+        self.assertTrue(out.startswith("terminal ["), out)
+        self.assertIn("Martian Mono", out)
+        import json
+        rows = json.loads((ROOT / "frontend/assets/ui-data/materials.json").read_text())
+        self.assertEqual(len(rows), 50)
+        self.assertTrue((ROOT / "frontend/assets/ui-data/LICENSE-hallmark-MIT.txt").read_text().startswith("MIT License"))
 
     def test_product_lookup_finds_the_matching_row_and_adds_palette_and_fonts(self):
         code, out = run(self.U, "product", "legal services", "--limit", "1")

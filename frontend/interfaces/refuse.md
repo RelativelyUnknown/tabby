@@ -69,6 +69,19 @@ Tables, grids of equal cards and bullet stacks are what a model builds whenever 
 
 Ask what the reader does not yet know. If nothing, open with nothing: space above, the heading flush. Otherwise: let the heading announce its subject in its first two words; a bold lead-in inside the first paragraph; a rule that does more than rule; a real numbered list when the sequence is real; a caption below the content instead of a label above it; a change of paper at the band's edge; or a running head that persists. Two moves in a section at most. A label is legitimate when it names something present: a `figcaption`, a table head, a form label, a byline, a unit after its figure.
 
+## Pages that pretend
+
+From Hallmark's gates (MIT), the ones about honesty rather than looks:
+
+- **The fake send.** A form that answers "Sent" or "You're on the list" with no request behind it invents an outcome. Until it is wired, it validates, posts nowhere and says so ("Nothing was sent; this form is not connected yet").
+- **The fake product.** If the product exists (a URL, a running app, a project in the folder), show captures of it, not a drawn mock of styled divs. A built mock is right only for a product not built yet, and the hand-off names the screens to capture later.
+- **Invented proof.** No made-up metric, testimonial, logo wall or case-study count. Use the user's number, a labelled placeholder, or nothing.
+- **The echo.** Say each fact (a price, a date, a count) once, where it does work, not in the hero, on every card, in the FAQ and in the footer. A section's last line should not restate its heading.
+- **The stock close.** Do not end every page on an email sign-up. End on what the visitor came to do: the booking, the buy box, the download, the next date and the address.
+- **Blank frames.** Many empty image boxes read as a wireframe somebody forgot to finish; set a set of people or products in type, and keep a slot or two for the real pictures. The opposite also fails: a page that is only photographs reads as a stock gallery.
+- **Hidden at rest.** A reveal that sets `opacity: 0` and needs JavaScript to show it ships a blank page when the script fails. Hide only under a `.js` class, or animate from visible.
+- **Drawn pictures.** An inline SVG of a loaf, a plant or a mountain in strokes reads as generated; use a photograph, the product itself, or type at scale. A chart or diagram of real data is fine.
+
 ## Never the whole page
 
 A page that avoids every item above is not thereby good. These are floors. Spend the page on a clear brief, real content and one committed choice of look.
