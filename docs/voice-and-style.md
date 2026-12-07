@@ -72,6 +72,10 @@ The reader is mid-task and reads in order, looking for the next thing to do. Ask
 
 Orwell's six rules, Zinsser, Strunk, Williams, Google and GitLab converge on a short set: cut words that carry nothing; prefer the short, concrete word; use active voice and name the actor; answer first; write for a reader who lacks your context; use descriptive link text; state prerequisites before steps. They conflict in three places, so decide per page: Orwell bans the passive, Williams allows it for cohesion (old information first, new last); some guides repeat key terms on each page while others link instead; answer-first (Minto) can clash with old-before-new (Gopen and Swan). A project's own style guide settles each. Ideas are credited in `THIRD_PARTY_NOTICES.md`; none of this text is copied.
 
+## Cleaning a draft
+
+Weigh signals by strength: a few (an AI-vocabulary word, "not X but Y", a closing one-liner that restates) are worth editing on one sighting; most are weak alone and count only in company. Leave informal text, quotations and proper names alone. Mark the tells, rewrite around the main point instead of patching phrases, then check the rewrite for dropped facts and for tells that survived. For a pasted text, return the rewrite and the tells you kept on purpose.
+
 ## Editing pass
 
 ### An editing pass
@@ -97,7 +101,12 @@ Language models drift toward the statistical middle: safe, inflated, generic phr
 
 ### Sentence level
 
+- **Copula avoidance**: "serves as", "stands as", "acts as", "functions as" where "is" works.
+- **Forced triads**: keep three items only when the meaning needs three; each item adds a distinct idea.
+- **Writing about the document**: "This section explains", a first sentence that repeats the heading, and re-explaining what the reader already knows.
+
 - **Negative parallelism**: "It's not just a parser, it's a platform." State what it is.
+- **Marketing cadence**: "X tracks everything in your A, B and C, so you stop D, use E, and always know F." Read `../tabby/references/copy-that-sounds-human.md` before writing any tagline, hero line or README opener.
 - **Rule of three**: lists padded to three items or three adjectives ("fast, flexible, and reliable") regardless of content.
 - **False range**: "from small scripts to enterprise pipelines" when nothing in the docs is about either end.
 - **Elegant variation**: calling one thing "the client", "the connector" and "the tool" in one page. Docs need one term.
@@ -107,8 +116,10 @@ Language models drift toward the statistical middle: safe, inflated, generic phr
 
 ### Structure and formatting
 
+- **Tables everywhere.** A table is right for values a reader looks up or compares: options and defaults, versions, error codes. The failure is how many: a table for every list, steps, a label and its description, pros and cons, a feature list, or most of a page. Use the table where the content is a grid, and write the rest as a numbered list, prose or a short list. `prose_check.py` reports three or more tables on a page, one- or two-row tables, and pages that are mostly table.
+
 - Bold sprinkled on phrases in every paragraph.
-- Bulleted lists where each item is a bold label, a colon and a sentence ("**Speed:** It is fast."). Use a table or prose.
+- Bulleted lists where each item is a bold label, a colon and a sentence ("**Speed:** It is fast."). Use prose or a plain list.
 - Headings in Title Case, often with emoji.
 - Em dashes as the default punctuation.
 - Sections that exist because a template has them: "Key features", "Benefits", "Conclusion", "Future enhancements".

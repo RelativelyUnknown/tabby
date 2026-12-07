@@ -105,8 +105,65 @@ class Prose(unittest.TestCase):
         for rule in ("filler", "hedge", "not-x-but-y", "there is/are", "directional link text", "bold-lead bullet",
                      "title-case heading", "long sentence", "skipped heading level"):
             self.assertIn(f": {rule}:", bad, rule)
+        _, copy = run(PROSE, str(fx / "bad-copy.html"))
+        for rule in ("benefit stack", "universal claim", "three-item list"):
+            self.assertIn(f": {rule}:", copy, rule)
         code, clean = run(PROSE, str(fx / "clean.md"), "--strict")
         self.assertEqual(code, 0, clean)
+
+
+    def test_bare_page_warns_about_no_visuals_and_no_motion(self):
+        with tempfile.TemporaryDirectory() as d:
+            page = pathlib.Path(d, "p.html")
+            page.write_text("<!doctype html><html><body><main><h1>Pantry</h1></main></body></html>")
+            code, out = run(TELLS, str(page))
+            self.assertEqual(code, 0, out)
+            self.assertIn("no image, SVG, icon or logo", out)
+            self.assertIn("no transition or animation", out)
+            page.write_text("<html><body><main><svg></svg><style>a{transition:color .2s}</style></main></body></html>")
+            _, out = run(TELLS, str(page))
+            self.assertNotIn("no image", out)
+            self.assertNotIn("no transition", out)
+
+
+    def test_markup_is_stripped_before_copy_rules(self):
+        with tempfile.TemporaryDirectory() as d:
+            page = pathlib.Path(d, "p.html")
+            page.write_text("<p>Notes <b>so</b> <i>you</i> stop</p><p>x</p>")  # a rule matches only once tags are gone
+            _, out = run(PROSE, str(page))
+            self.assertIn("benefit stack", out)
+            md = pathlib.Path(d, "a.md")
+            md.write_text("Notes so you stop worrying. It serves as a hub and always works.\n")
+            _, out = run(PROSE, str(md))
+            self.assertIn("copula avoidance", out)
+            self.assertNotIn("benefit stack", out)  # copy rules are for pages unless --copy
+            _, out = run(PROSE, str(md), "--copy")
+            self.assertIn("benefit stack", out)
+
+    def test_page_with_linked_stylesheet_is_not_flagged_for_motion(self):
+        with tempfile.TemporaryDirectory() as d:
+            page = pathlib.Path(d, "p.html")
+            page.write_text('<html><head><link rel="stylesheet" href="a.css"></head><body><main><img src="a.png" alt=""></main></body></html>')
+            _, out = run(TELLS, str(page))
+            self.assertNotIn("no transition", out)
+            page.write_text("<html><body><main><style>@font-face{src:url(a.woff)}</style></main></body></html>")
+            _, out = run(TELLS, str(page))
+            self.assertIn("no image, SVG", out)  # a font url() is not an image
+
+    def test_table_overuse_is_reported(self):
+        with tempfile.TemporaryDirectory() as d:
+            md = pathlib.Path(d, "a.md")
+            md.write_text("# Page\n\n| Name | What |\n| --- | --- |\n| a | b |\n| c | d |\n\nText.\n\n| A | B | C |\n| --- | --- | --- |\n| 1 | 2 | 3 |\n| 4 | 5 | 6 |\n| 7 | 8 | 9 |\n\nMore.\n\n| A | B | C |\n| --- | --- | --- |\n| 1 | 2 | 3 |\n| 4 | 5 | 6 |\n| 7 | 8 | 9 |\n")
+            _, out = run(PROSE, str(md))
+            for rule in ("many tables", "tiny table"):
+                self.assertIn(f": {rule}:", out, rule)
+            md.write_text("# Page\n\nText.\n\n| A | B | C |\n| --- | --- | --- |\n| 1 | 2 | 3 |\n| 4 | 5 | 6 |\n| 7 | 8 | 9 |\n" + "\nA short plain line of text.\n" * 12)
+            _, out = run(PROSE, str(md))
+            self.assertNotIn("table", out.split("words,")[0])
+            page = pathlib.Path(d, "p.html")
+            page.write_text("<table></table>" * 3)
+            _, out = run(TELLS, str(page))
+            self.assertIn("three or more <table>s", out)
 
 
 if __name__ == "__main__":

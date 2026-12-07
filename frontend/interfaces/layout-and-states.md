@@ -31,4 +31,4 @@ default, hover, focus (keyboard), active (pressed), disabled, loading, empty, er
 
 ## Motion
 
-Motion shows state, relationship or continuity; it does not decorate. 150 to 300 ms for feedback, ease-out. Under `prefers-reduced-motion` nothing loops (the checker fails an infinite animation that still runs).
+Motion shows state, relationship or continuity, and a little of it makes a page feel finished: hover, press, focus and entrance motion are expected (`visuals-and-motion.md`). 150 to 300 ms for feedback, ease-out. Under `prefers-reduced-motion` nothing loops (the checker fails an infinite animation that still runs).

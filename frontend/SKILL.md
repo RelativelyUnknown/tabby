@@ -11,6 +11,7 @@ Read `interfaces/index.md` and follow it (for a vague request, `interfaces/conce
 
 Never miss:
 
+- **Marks, visuals and motion:** a page has a logo or mark, one visual that belongs to the subject (the real UI, a diagram, a drawn SVG, never an invented customer or photo), and subtle motion (hover, focus, a small entrance, reduced-motion honoured). Read `interfaces/visuals-and-motion.md` when you build a page, not a fragment.
 - **A vague request** ("make a dashboard"): read only `interfaces/concept.md`, state the concept in your first message (subject, audience, job; three named directions with a recommendation), write `design.md`, and only then read the other pages and build. With no one to answer, take the recommended answers and mark them `(assumed)`. Do not read `index.md`, `design-plan.md` or `refuse.md` before the concept is written.
 - Taste and tone: `../tabby/references/taste-and-tone.md`.
 - Read `design.md` (or `DESIGN.md`) and the project's existing pages, CSS framework and theme config first, and match them. A redesign only when it is asked.

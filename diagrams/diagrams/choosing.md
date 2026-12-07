@@ -1,6 +1,10 @@
 # Choosing and checking a diagram
 
-A diagram answers one question a reader has about structure, order or state. Write that question down first. If a sentence, a table or a list answers it as well, write that instead: a list of things is a table, a before-and-after of attributes is a table, a single box is a sentence.
+A diagram answers one question a reader has about structure, order or state. Write that question down first. If a sentence or a short list answers it as well, write that instead: a single box is a sentence, a list of things is a list. A grid of equal boxes is a table drawn as a diagram: write it as a table, a list or a sentence instead. Boxes earn their place by being connected: when nothing flows, depends or changes between the things, there is no diagram.
+
+## Cut before you draw
+
+State the type, the size and what you left out in one line before drawing. Then apply the remove test: drop any node, arrow or label the reader can do without, and keep the picture only if it tells the reader more than a paragraph would. After rendering, name at least one defect you see (a crowded label, a weak focal node) and fix it; look twice at most.
 
 ## Pick the type from the question
 

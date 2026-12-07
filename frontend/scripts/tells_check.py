@@ -4,7 +4,7 @@
     python3 tells_check.py <file or folder> [...]      a design.md in the list has its `colors:` front matter checked too
 
 FAIL (exit 2): text pairs under 4.5:1 in a `:root` token block, gradient text, `outline: none` with no `:focus-visible` rule.
-WARN: `transition: all`, Inter as the only family, caps tracked eyebrows, one radius on everything, 01/02/03 numbering.
+WARN: three or more tables, repeated equal three-column grids, a whole page with no image, SVG or icon, or with no transition or animation, `transition: all`, Inter as the only family, caps tracked eyebrows, one radius on everything, 01/02/03 numbering.
 A warning is a decision to defend in the brief, not a ban. Judgment (hierarchy, fit, voice) is not here; look at the page.
 """
 import pathlib
@@ -75,6 +75,15 @@ def check(path):
         f.append(("FAIL", str(path), "gradient text (background-clip: text): emphasis is weight or size"))
     if re.search(r"outline\s*:\s*(none|0)\b", text) and ":focus-visible" not in text:
         f.append(("FAIL", str(path), "outline removed and no :focus-visible rule: keyboard focus is invisible"))
+    if re.search(r"<body\b", text) and re.search(r"<(main|section|header)\b", text):  # a whole page, not a fragment
+        if not re.search(r"<(img|svg|picture|video|canvas)\b|<use\b|background(?:-image)?\s*:[^;}]*url\(", text, re.I):
+            f.append(("WARN", str(path), "no image, SVG, icon or logo: add a mark and one visual that belongs to the subject (interfaces/visuals-and-motion.md)"))
+        if not re.search(r"\btransition\s*:|\banimation\s*:|@keyframes|\btransition-", text) and not re.search(r"<link[^>]+\.css", text):
+            f.append(("WARN", str(path), "no transition or animation: add hover, focus and entrance motion that honours prefers-reduced-motion"))
+    if len(re.findall(r"<table\b", text)) >= 3:
+        f.append(("WARN", str(path), "three or more <table>s: keep the lookups, give the rest another shape (refuse.md, Sameness of structure)"))
+    if len(re.findall(r"grid-template-columns\s*:\s*(?:repeat\(\s*3\s*,\s*(?:1fr|minmax)|1fr\s+1fr\s+1fr)", text)) >= 2:
+        f.append(("WARN", str(path), "two or more equal three-column grids: vary the layout between sections"))
     if re.search(r"transition\s*:\s*all\b", text):
         f.append(("WARN", str(path), "transition: all; name the properties that animate"))
     if re.search(r"text-transform\s*:\s*uppercase", text) and re.search(r"letter-spacing\s*:\s*0?\.(1|15|2)\d*em", text):

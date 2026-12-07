@@ -20,10 +20,18 @@ Read it as a stranger. If it would fit any similar page (a SaaS dashboard with a
 
 Record the chosen direction in the project (a `design.md`, or a comment at the top of the CSS tokens) so the next change continues it instead of restarting.
 
+## Page budgets and the mirror test
+
+For a landing page: six to nine sections, about 450 visible words at most, a hero headline of seven words or fewer, one primary button style, one container width, photographs under a third of the page below the hero and never two photo-led sections in a row. Then ask: would a different brief in the same category get this same combination of layout, palette and type? If yes, change one decision until it would not.
+
+## Redesigning a screen that exists
+
+Audit before editing: list each generic sign with where it is, and call the screen heavy, light or no slop. Write a five-line direction (product, character, world, moments, signature) and wait for a yes. Then make the fixes in passes across the whole screen, finishing each before the next: spacing, colour, icons, copy, type, layout, details, visuals, motion. Keep the sections and their order unless the user asks otherwise.
+
 ## 4. Build, then critique once
 
 After `ui-check` and `scripts/tells_check.py <templates and css>`, look at the page at 390, 768 and 1280 px and write three concrete flaws, each naming an element ("headline and body differ by one size step", "the table has no visual anchor"). Score the page on four questions, originality weighted most: does it hold together; does it look like the subject and not like any similar page; is the craft clean (alignment, spacing, type); does it work (states, keyboard). Fix the three flaws once. Do not loop.
 
 ## Copy is design
 
-Controls name their action ("Save changes", not "Submit"); one verb per action through a flow. Empty states say what belongs and what to do. No "Welcome to", no lorem ipsum, no invented figures.
+Controls name their action ("Save changes", not "Submit"); one verb per action through a flow. Empty states say what belongs and what to do. No "Welcome to", no lorem ipsum, no invented figures. Headlines and blurbs pass the swap test in `../../tabby/references/copy-that-sounds-human.md`; run `docs/scripts/prose_check.py` on the page.

@@ -27,6 +27,19 @@ Models converge on a few looks. Each is fine when the subject earns it and a ski
 - Sparklines, progress rings and soft-shadowed rectangles standing in for content.
 - Unicode glyphs or emoji as icons. One icon set, one stroke weight.
 
+## Sameness of structure
+
+Tables, grids of equal cards and bullet stacks are what a model builds whenever it has a list. Each is right somewhere; the habit is the failure.
+
+- A table where the content is not a grid: a feature list, steps, a label and its description, pricing as rows of ticks. Use prose rows, a definition list, a numbered list or a form. A table is right for data people compare; the habit of one in every section is the failure.
+- Three or more tables on one page or screen (a reference page may have them). Keep the ones that are lookups and give the rest another shape.
+- A row of three equal cards with an icon, a heading and two lines under each. Make one feature larger, run them as a list with a visual beside it, or tell one in a sentence. A grid of equal tiles on every section is the same failure.
+- Cards nested inside cards, and a rounded icon tile above every heading.
+- Every section the same shape (heading, subtitle, grid). Alternate: a wide image beside text, a single large statement, a list, a quote from a real user, a screenshot.
+- A dashboard that is a wall of stat cards over a table. Lead with the one number or chart the user came for: one chart is the largest thing on screen, the rest are smaller and different in kind (a ranked list beside a wide chart). A stat card is a label, a figure and a change against a stated comparison, with no sparkline or icon added.
+
+`tells_check.py` warns about three or more `<table>`s and about repeated equal three-column grids.
+
 ## Type and colour
 
 - A system display face as a headline voice when the page has its own world; the nearest installed font is a failure, not a fallback.
@@ -38,12 +51,14 @@ Models converge on a few looks. Each is fine when the subject earns it and a ski
 
 ## Motion
 
-- The same fade-and-rise on every section as it scrolls into view.
+- The same large fade-and-rise on every section, or one that moves text while it is read. A small entrance on the hero and one or two groups lower down is expected (`visuals-and-motion.md`); having no motion at all is the opposite failure.
+- A page with no logo, image, illustration or icon at all, a text-only hero called minimal, or stock-style abstract blobs.
 - Pulsing status dots, blinking cursors, marquees, bounce or elastic easing.
 - Infinite animations that ignore `prefers-reduced-motion` (c).
 
 ## Copy
 
+- A hero or tagline that fits any product ("tracks everything in your A, B and C, so you stop D and always know E"): read `../../tabby/references/copy-that-sounds-human.md`, name the mechanism and one concrete thing, and use only features the project has.
 - Generic claims ("a seamless, powerful platform"), forced contrast ("Not a tool. A platform."), and puffery. Say what it does.
 - The same sentence repeated inside one block; filler in a button; an error with no way out.
 - Figures, quotes, logos or testimonials the project does not have. Mark a placeholder as one.

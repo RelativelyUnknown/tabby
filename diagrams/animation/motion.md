@@ -33,6 +33,9 @@ Use these step kinds in `assets/animation/animate.mjs`; each does one job.
 - **Order of reading:** inputs, then the method, then the result. Parts that explain nothing (a retry path, a legend of context) appear with their neighbours or stay still.
 - **Loop without a jump:** hold on the finished picture for 2 s, fade the story out over 0.5 s, then restart from the empty or "before" state. `check-motion.mjs` fails a loop whose boundary is not empty.
 - **One mover at a time on the eye:** while a packet moves, nothing else draws.
+- **Stagger and overlap:** list items 40 to 80 ms apart, words 60 to 120 ms; start the next element when the previous is 30 to 50% done. An exit takes 40 to 50% less time than its entrance. Ease by role: ease-out for arrivals, ease-in for exits, ease in-out for moves of the whole picture, linear only for rotation and progress.
+- **Reading holds:** about 0.5 s plus 0.3 s per word for text; the last frame holds at least 2 s. Text lands once and then holds still; it does not keep sliding or scaling.
+- Never build a table or a grid of equal cards on screen. A comparison is two states of one picture (before, after), and a list of parts is the parts in the order the reader needs them, one at a time.
 - Never animate for decoration: no idle pulsing, no ambient drift, no looping shimmer.
 
 ## Before and after
