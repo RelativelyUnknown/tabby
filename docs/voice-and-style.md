@@ -12,6 +12,8 @@ The reader is mid-task and reads in order, looking for the next thing to do. Ask
 - Put the condition before the instruction: "To export a table, run ...". Put the goal before the location: "To change the schema, edit `config.toml`".
 - Numbered lists for sequences, one action per step, with the expected result when the reader needs to check it. Bullets for unordered items. List items share a grammatical form.
 - One idea per sentence; aim for under 25 words. Short paragraphs. Tables for options and comparisons with more than two attributes.
+- Start a sentence with the actor, not "There is" or "There are"; make a bare "it" or "this" name its noun; no strings of three nouns ("user session timeout value"); the first sentence of a reference entry names the symbol and says what it does or returns. These are judged, and `prose_check.py` flags the first.
+- Never point with "above" or "below" or "click here"; link to the page by name. Do not skip a heading level.
 - Link text names its destination ("see [Authentication](#authentication)"); never "click here", "this" or a bare URL in prose.
 - Code font for code, commands, file names, paths, parameters and literal values. Bold only for UI labels. Italics for a term at its definition, if at all.
 - Use one term per concept, defined once, matching the API and UI exactly. Do not vary terms for style.

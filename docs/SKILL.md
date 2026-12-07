@@ -11,6 +11,7 @@ Documentation lets a reader do or understand something without asking the author
 
 Read this first for any documentation task, then the one leaf for the page, or two at most (paths are relative to this skill's folder):
 
+- `brief.md`: a vague request ("write the docs"): five questions, a five-line brief, a length cap. Skip it when the request names the file and the type
 - `page-types.md`: a tutorial, how-to, reference or explanation page; a page that fits none or mixes two: `placing.md`
 - `docstrings.md`: docstrings and API reference; `code-examples.md`: code samples and shell commands
 - `readme-changelog-commits.md`: a README, a changelog or release notes, a commit message or pull request description. A changelog starts at the branch's fork point from the default branch (`git merge-base HEAD <default>`), not the whole history

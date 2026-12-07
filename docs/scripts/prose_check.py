@@ -4,7 +4,7 @@
     python3 prose_check.py <file> [...] [--budget WORDS] [--strict]
 
 It strips fenced and inline code, then reports: filler and hedge words, "not X but Y" and "it's not just" turns, bold-lead bullets,
-title-case headings, sentences over 30 words, and words against a budget. One signal alone is weak: the summary line counts
+title-case headings, "there is/are", "click here" and "see below" link text, skipped heading levels, sentences over 30 words, and words against a budget. One signal alone is weak: the summary line counts
 signals per 1,000 words, and a passage with two or more signals on nearby lines is listed as a cluster. It reports; it does not
 rewrite. Exit 1 only with --strict and findings. Thresholds are unvalidated; tune them on the project's own pages.
 """
@@ -14,6 +14,8 @@ import sys
 FILLER = re.compile(r"\b(simply|just|easily|easy|powerful|seamless(?:ly)?|robust|blazing[- ]fast|in order to|please note|note that|it is worth noting|it's worth noting|let's|delve|leverage|utilize|cutting-edge)\b", re.I)
 HEDGE = re.compile(r"\b(might|perhaps|arguably|generally|typically|basically|essentially|various|numerous)\b", re.I)
 TURN = re.compile(r"\b(?:it'?s|this is|that'?s) not (?:just|only|merely) |\bnot (?:just|only) [^.]{3,40}, but\b|\bnot a? ?\w+[^.]{0,30}\bbut (?:a|an|the)\b", re.I)
+THERE_IS = re.compile(r"\bthere (?:is|are|was|were)\b", re.I)
+DIRECTIONAL = re.compile(r"\b(?:click here|the (?:above|below) (?:example|section|table)|see (?:above|below)|as (?:mentioned|described) (?:above|below))\b", re.I)
 BOLD_LEAD = re.compile(r"^\s*(?:[-*]|\d+\.)\s+\*\*[^*]+\*\*")
 SMALL = {"a", "an", "and", "as", "at", "but", "by", "for", "in", "of", "on", "or", "the", "to", "with", "vs"}
 
@@ -44,7 +46,7 @@ def check(path, budget):
             if title_case(line.lstrip("# ")):
                 hits.append((n, "title-case heading", line.strip()))
             continue
-        for rule, rx in (("filler", FILLER), ("hedge", HEDGE), ("not-x-but-y", TURN)):
+        for rule, rx in (("filler", FILLER), ("hedge", HEDGE), ("not-x-but-y", TURN), ("there is/are", THERE_IS), ("directional link text", DIRECTIONAL)):
             for m in rx.finditer(line):
                 hits.append((n, rule, m.group(0)))
         if BOLD_LEAD.match(line):
@@ -52,6 +54,10 @@ def check(path, budget):
         for s in re.split(r"(?<=[.!?])\s+", line):
             if len(s.split()) > 30:
                 hits.append((n, "long sentence", f"{len(s.split())} words"))
+    levels = [len(re.match(r"#+", ln).group(0)) for _, ln in prose_lines(text) if ln.startswith("#")]
+    for i in range(1, len(levels)):
+        if levels[i] > levels[i - 1] + 1:
+            hits.append((0, "skipped heading level", f"h{levels[i - 1]} to h{levels[i]}"))
     if budget and words > budget:
         hits.append((0, "over budget", f"{words} words, budget {budget}"))
     return words, hits

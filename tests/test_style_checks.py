@@ -46,6 +46,16 @@ class Tells(unittest.TestCase):
         self.assertIn("Inter is the only family", out)
 
 
+    def test_design_md_front_matter_is_checked(self):
+        d = pathlib.Path(tempfile.mkdtemp())
+        (d / "design.md").write_text('---\ncolors: {surface: "#ffffff", ink: "#bbbbbb"}\n---\nText\n')
+        code, out = run(TELLS, str(d / "design.md"))
+        self.assertEqual(code, 2)
+        self.assertIn("--ink on --surface", out)
+        (d / "design.md").write_text('---\ncolors: {surface: "#ffffff", ink: "#14171f"}\n---\nText\n')
+        self.assertEqual(run(TELLS, str(d / "design.md"))[0], 0)
+
+
 class Prose(unittest.TestCase):
     def doc(self, text):
         f = tempfile.NamedTemporaryFile("w", suffix=".md", delete=False)
@@ -74,6 +84,16 @@ class Prose(unittest.TestCase):
         code, out = run(PROSE, self.doc("# Notes\n\nIt's not just a tool, it helps.\n\n- **Fast:** really\n"))
         self.assertIn("not-x-but-y", out)
         self.assertIn("bold-lead bullet", out)
+
+    def test_wider_rules_fire_and_clean_rewrite_is_silent(self):
+        code, out = run(PROSE, self.doc("# Setup\n\n#### Deep\n\nThere are three steps. Click here to continue; see below.\n"))
+        self.assertIn("there is/are", out)
+        self.assertIn("directional link text", out)
+        self.assertIn("skipped heading level", out)
+        code, out = run(PROSE, self.doc("# Setup\n\n## Install\n\nRun three steps. Continue with [the next page](next.md).\n"))
+        self.assertNotIn(": there is/are", out)
+        self.assertNotIn("directional", out)
+        self.assertNotIn("skipped", out)
 
 
 if __name__ == "__main__":

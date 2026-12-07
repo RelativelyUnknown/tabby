@@ -1,6 +1,6 @@
 # Design plan and critique
 
-A page with taste has a subject, a plan and one bold choice. Write the plan in the reply before any CSS; it is short.
+A page with taste has a subject, a plan and one bold choice. Write the plan in the reply before any CSS; it is short. A vague request starts with [concept.md](concept.md), which ends in a `design.md` this plan follows.
 
 ## 1. Subject first
 

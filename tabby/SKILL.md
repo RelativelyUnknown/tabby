@@ -8,6 +8,8 @@ allowed-tools: Bash(python3 *detect.py*)
 
 The core rules (`../core/TABBY-CORE.md`) apply to every task: the session hook injects them; with hooks off, or in OpenCode and Copilot, read that file once. Project memory is the `## Tabby` section of AGENTS.md (below). Tool and style defaults are the `## Python defaults` section; infer gaps from the repo, ask only what is still unknown, and mark guesses `(assumed)`.
 
+Asking: a vague request gets a propose-first round (`references/ask.md`), never an interrogation.
+
 ## Detection
 
 Skip it when the request already names the project, its tools or the file. Otherwise run `python3 scripts/detect.py` from this skill's folder (use its full path) once: runner, Python target, test, format, lint and type tools, check command, CI and native parts, from files only. If it fails, read the repo.

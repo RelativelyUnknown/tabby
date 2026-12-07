@@ -25,7 +25,7 @@ Ask round one now and stop: the user asked for the interview, so the interview i
 | Established | many commits, CI, tests, docs | 2: corrections to the table only; then growth, out of scope, boundaries. A third round only for a conflict the research found: docs against code, two build systems, a TODO that contradicts the README |
 | Has a section | `## Tabby` exists | no rounds unless the drift check (section 6) finds a change |
 
-Each round is at most three questions, in one call of your question tool. Each question is one short sentence, never restates the request, and carries a recommended answer and the evidence behind it ("`Cargo.toml` and `src/lib.rs` (one exported function): guess a native hot path?"). Without a question tool, send the same questions in one message.
+Follow `../../tabby/references/ask.md`. Each round is at most three questions, in one call of your question tool. Each question is one short sentence, never restates the request, and carries a recommended answer and the evidence behind it ("`Cargo.toml` and `src/lib.rs` (one exported function): guess a native hot path?"). Without a question tool, send the same questions in one message.
 
 Between rounds, update the table and research deeper where an answer opens something: if the user names a Rust hot path, find the candidate function, its tests and any benchmark before asking about it. A follow-up question that the code can answer is not asked.
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """tells_check.py: grep a project's HTML, templates and CSS for the known AI-default tells and check token contrast. Stdlib only.
 
-    python3 tells_check.py <file or folder> [...]
+    python3 tells_check.py <file or folder> [...]      a design.md in the list has its `colors:` front matter checked too
 
 FAIL (exit 2): text pairs under 4.5:1 in a `:root` token block, gradient text, `outline: none` with no `:focus-visible` rule.
 WARN: `transition: all`, Inter as the only family, caps tracked eyebrows, one radius on everything, 01/02/03 numbering.
@@ -11,7 +11,7 @@ import pathlib
 import re
 import sys
 
-EXT = {".html", ".htm", ".css", ".j2", ".jinja", ".jinja2", ".svelte", ".vue"}
+EXT = {".html", ".htm", ".css", ".j2", ".jinja", ".jinja2", ".svelte", ".vue", ".md"}
 TEXT = ("ink", "text", "fg", "label", "muted")
 SURFACE = ("surface", "bg", "background", "zone", "paper")
 
@@ -37,6 +37,13 @@ def token_blocks(css):
     return out
 
 
+def design_md_tokens(text):
+    """The `colors: {name: "#hex", ...}` line in the front matter of a design.md."""
+    m = re.match(r"---\n(.*?)\n---", text, re.S)
+    line = re.search(r"^colors:\s*\{([^}]*)\}", m.group(1), re.M) if m else None
+    return {k: v for k, v in re.findall(r"([\w-]+)\s*:\s*[\"']?(#[0-9a-fA-F]{3,6})\b", line.group(1))} if line else {}
+
+
 def contrast_findings(tokens, where):
     found = []
     for name, fg in tokens.items():
@@ -57,6 +64,10 @@ def contrast_findings(tokens, where):
 def check(path):
     text = path.read_text(errors="ignore")
     f = []
+    if path.suffix == ".md":
+        if path.name.lower() == "design.md":
+            f += contrast_findings(design_md_tokens(text), str(path))
+        return f
     if path.suffix == ".css" or "<style" in text:
         for block in token_blocks(text):
             f += contrast_findings(block, f"{path}")

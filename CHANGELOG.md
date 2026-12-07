@@ -14,6 +14,12 @@ Tabby used to act without being called; now it acts when asked. Check these if y
 
 ### Changes
 
+- Conversational discovery, from a second research round (`reports/` is not committed): `tabby/references/ask.md` is one shared propose-first pattern (infer first, at most three questions with a recommended answer, restate in five lines and get a yes, `(assumed)` when no one can answer). Used by:
+  - `frontend/interfaces/concept.md`: propose subject, audience and job; three questions; three named directions from a table of seven with concrete values and a "none of these" option; the pick is written to `design.md`; stack-specific theming routes; a one-axis variants step.
+  - `docs/brief.md`: five questions (reader, outcome, page type, scope and non-scope, source), a five-line brief with a length cap, a light voice check.
+  - `diagrams`, `review` and `interview` point to it; core rule 5 says "propose first".
+  - `tells_check.py` reads the `colors:` line of `design.md`; `prose_check.py` adds "there is/are", "click here" and "see below" link text and skipped heading levels. `docs/drift.md` lists the failures of generated docs; `docs/page-types.md` adds a "must not contain" line per type. Fixtures in `tests/test_style_checks.py`. The directions and the question sets are this package's own design; no study shows they improve results.
+
 - Frontend and docs quality, from a review of existing design and writing skills (ideas credited in `THIRD_PARTY_NOTICES.md`, no text copied):
   - `frontend/interfaces/design-plan.md`: a subject-first brief, a five-line written plan (direction, colour, type, layout, one bold choice) reviewed against the brief before CSS, and one critique pass after, scored on coherence, originality, craft and function. `refuse.md` lists the whole-page looks that became defaults, to be chosen from the subject, not avoided by list. `layout-and-states.md` gets a checkable interaction floor.
   - `frontend/scripts/tells_check.py`: greps HTML, templates and CSS for gradient text, hidden focus, `transition: all`, Inter as the only family, caps eyebrows, one radius everywhere and 01/02/03 numbering, and checks token contrast (exit 2 under 4.5:1).

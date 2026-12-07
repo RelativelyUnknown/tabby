@@ -15,6 +15,8 @@ On a branch, scope the check to the branch: the changed files are `git diff --na
 | A dependency, Python version or platform | README requirements, `pyproject.toml` classifiers, CI matrix |
 | An error message | the troubleshooting page that quotes it |
 
+Generated docs fail in known ways; check a draft for them: a repeated title or intro, a command, flag, parameter or UI name that is not in the code, a new page where an existing one fits, a page that opens with the product instead of the reader's task, and promises of future features. Each is a finding with the line.
+
 Update what your change made false, in the same change. Leave unrelated stale text alone and mention it.
 
 ## A drift audit

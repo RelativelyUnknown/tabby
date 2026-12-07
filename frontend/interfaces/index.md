@@ -2,6 +2,7 @@
 
 A Python project's screens: a server-rendered web app, a data app, a docs site, a README. The method is the same for each: know the visitor's job, build with the project's own tools, check by measuring and by looking.
 
+0. **Vague request?** Find the concept first ([concept.md](concept.md)): propose subject, audience and job, ask at most three questions, offer three named directions, write `design.md`. Skip it when the brief is specific.
 1. **Context before looks.** Read `design.md` (or `DESIGN.md`) and `## Tabby` in AGENTS.md; look at what the project already has (its CSS framework, templates, theme config, existing pages). Match it. A redesign is only for when it is asked.
 2. **Brief in five lines, then a plan, then build.** The plan (direction, colour, type, layout, one bold choice) is in [design-plan.md](design-plan.md); review it against the brief before any CSS. Who comes; the one job they came to do; the one thing the screen must make easy; the content that really exists (never invented figures, names or logos); the limits (accessibility, devices, existing components). Write it in the reply, not in a file.
 3. **Pick the mode from the visitor's job** and read [layout-and-states.md](layout-and-states.md): *persuade* (a landing page, a project site), *operate* (a dashboard, an admin screen, an internal tool), *read* (documentation, a reference).

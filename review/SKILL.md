@@ -22,6 +22,7 @@ Defaults: read the `## Python defaults` section of AGENTS.md; its `report` value
 
 Never miss:
 
+- A target that is not clear ("review this") is settled in one round, propose-first (`../tabby/references/ask.md`): the range (branch against its fork point, `git merge-base HEAD <default>`), the risk to weigh most (security, correctness, design) and whether to stop at findings or fix. A named diff or file needs no question.
 - Every finding names the file and line and the input or situation where it goes wrong. A smell with no such situation is not a finding.
 - A candidate vulnerability is a finding only after you traced it from input to sink and tried to disprove it. Rejected candidates are listed with the reason.
 - A clean diff or a clean audit gets the verdict and a `Checked` line, nothing more. Do not invent findings to look thorough.

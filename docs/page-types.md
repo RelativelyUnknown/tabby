@@ -13,6 +13,7 @@ A lesson. The author is responsible for the reader's success.
 - Concrete, not abstract: a small real project, real data, real commands.
 - Minimal explanation; link to explanation pages instead.
 - It must work for a beginner on a clean machine. Test it end to end on each release.
+- Must not contain: choices, theory, full option lists.
 
 Template:
 
@@ -44,6 +45,7 @@ A recipe for a reader who already knows what they want.
 - Steps in order; branch only where real situations differ ("If you use serverless, ...").
 - Leave out everything not needed for the goal, including full option lists; link to reference.
 - End when the goal is reached.
+- Must not contain: teaching, background, a tour of options.
 
 ## Reference: look something up (API, CLI, config)
 
@@ -53,6 +55,7 @@ A map of the machinery, consulted, not read.
 - Each entry: signature or syntax, one-line description, parameters with types and defaults, return value, errors, a short example.
 - Complete and accurate beats readable. Generate from the source where possible (autodoc, mkdocstrings, `--help` output) so it cannot drift.
 - Neutral tone: describe, do not instruct or persuade.
+- Must not contain: opinions, why-it-works discussion, a tutorial path.
 
 ## Explanation: understand why or how it works
 
@@ -61,3 +64,4 @@ Discussion that builds understanding.
 - Answers "why" and "how does it work": design decisions, architecture, trade-offs, history where it explains the present, comparisons with alternatives.
 - Can hold opinions and context; is read away from the keyboard.
 - Titles are topics: "Consistency model", "Why the scheduler is single-threaded".
+- Must not contain: step lists to follow, option tables, install commands.
