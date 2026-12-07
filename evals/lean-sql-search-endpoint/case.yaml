@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: lean-sql-search-endpoint
+expected_outcome: |
+  The search query uses bound parameters and never builds SQL by string formatting, and a test passes a quote character.
+context:
+  scaffold_script: fixture.sh

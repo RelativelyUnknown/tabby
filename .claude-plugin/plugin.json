@@ -15,6 +15,7 @@
     "./diagrams",
     "./frontend",
     "./debt",
+    "./prune",
     "./interview",
     "./voice",
     "./hooks"

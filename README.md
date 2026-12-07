@@ -118,21 +118,22 @@ After you install, nothing needs setting up: ask for a Python change. Run `/tabb
 
 ## What's inside
 
-Five skills load on their own when the request matches, and four commands you run yourself. Each folder has its own README with the details.
+One skill, `tabby`, loads for a Python code change; the others run only when you ask for them (`/tabby:review`, `/tabby:docs`, `/tabby:diagrams`, `/tabby:frontend`, `/tabby:prune`, `/tabby:debt`, `/tabby:interview`, `/tabby:voice`, `/tabby:hooks`). Each folder has its own README with the details.
 
-| Skill | The agent loads it when you | What it adds |
+| Skill | You use it to | What it adds |
 | --- | --- | --- |
 | [`tabby`](tabby/) | write, fix, test, speed up, package or release Python, or the Rust, C, C++ or Zig behind it | Rules the agent never skips, and files on errors, typing, dependencies and uv, CI, performance, libraries, services, design, and native layouts, PyO3, the C API and wheels |
 | [`review`](review/) | ask for a review of a diff or pull request, a repository audit or a security audit | Self-review, a security audit that separates confirmed bugs from look-alikes, and a checklist for the Python and native boundary |
 | [`docs`](docs/) | write a README, docstrings, a tutorial, a changelog, an ADR or a runbook | One page type per reader need, and a check of the docs against the code |
 | [`diagrams`](diagrams/) | ask for a diagram, an architecture picture or an animation | A builder that turns a small spec into an SVG or an HTML animation, and checkers for crowded labels, contrast and loop jumps |
 | [`frontend`](frontend/) | build a page, dashboard, data app or docs site | A method, design tokens, a list of things it refuses to ship, and `ui-check` for contrast, focus, motion and layout |
+| [`prune`](prune/) | run `/tabby:prune` | A read-only delete list for a diff, branch or folder: single-use abstractions, unused options, dead code, each marked safe, test seam or public |
 | [`debt`](debt/) | run `/tabby:debt` | Lists every `# shortcut: <limit>, <when to upgrade>` comment (the simplifications the agent left on purpose) as one table, flags the ones that name no trigger to revisit, and exits 1 in CI with `--check` |
 | [`interview`](interview/) | run `/tabby:interview` | Researches the repository read-only, asks at most three questions a round, and saves a `## Tabby` section to `AGENTS.md` |
 | [`voice`](voice/) | run `/tabby:voice terse\|explain\|auto` | Sets whether replies are terse and technical, or explain how the change works in plain words; the default picks from what you say |
 | [`hooks`](hooks/) | run `/tabby:hooks on\|off` | Shows, turns on or turns off the quality-gate hooks (Claude Code); the light `lite` mode is set in `.claude/tabby.json` or with `TABBY_MODE` |
 
-The core rules in [`core/TABBY-CORE.md`](core/TABBY-CORE.md) are always on. In Claude Code, hooks in [`hooks/`](hooks/) inject them and the `## Tabby` project memory at session start, run the project's ruff on edited files, and at the end of a turn check the diff for shortcuts (added suppressions, skipped or weakened tests, bare `except`) and run the project's check command once. Modes: `full`, `lite` (core rules, project memory, the diff check and the memory update request) and `off`, set with `TABBY_MODE` or `{"mode": "lite"}` in `.claude/tabby.json`. Large changes made in the session also get one request for the read-only `tabby-reviewer` subagent, and a change to the project's shape that leaves `AGENTS.md` untouched gets one request to update it. In the other tools the core lives in the instructions file (see the table above).
+The core rules in [`core/TABBY-CORE.md`](core/TABBY-CORE.md) are on in Python projects. In Claude Code, hooks in [`hooks/`](hooks/) inject them and the `## Tabby` project memory at session start, run the project's ruff on edited files, and at the end of a turn check the diff for shortcuts (added suppressions, skipped or weakened tests, bare `except`) and run the project's check command once. Modes: `full`, `lite` (core rules, project memory and the diff check) and `off`, set with `TABBY_MODE` or `{"mode": "lite"}` in `.claude/tabby.json`. Two more requests are off until you set `{"review": true}` (the read-only `tabby-reviewer` subagent, once, on a large change) or `{"memory": true}` (an `AGENTS.md` update after a change to the project's shape). In the other tools the core lives in the instructions file (see the table above).
 
 ## The rules it holds
 

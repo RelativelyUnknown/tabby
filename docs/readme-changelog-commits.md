@@ -45,6 +45,15 @@ All notable changes to this project are documented in this file. The format is b
 [1.4.0]: https://github.com/<owner>/<repo>/compare/v1.3.2...v1.4.0
 ```
 
+### Which changes to include
+
+A changelog for work in progress covers the branch, from where it left the default branch, not the whole history.
+
+1. Find the fork point: `git merge-base HEAD <default>`, where `<default>` is the branch named by `git symbolic-ref --short refs/remotes/origin/HEAD`, else `main`, else `master`. On the default branch itself, use the latest tag (`git describe --tags --abbrev=0`) instead.
+2. Read only that range: `git log --no-merges --format='%h %s%n%b' <base>..HEAD` and `git diff --stat <base>..HEAD`. Open a file's diff only when a commit message does not say what changed for users.
+3. Write one entry per user-visible change under `[Unreleased]`, grouped by the sections below. Skip commits that only touch tests, CI or internals.
+4. With no fork point (a new repo, a detached HEAD), ask once which commit to start from and suggest the first or the latest tag.
+
 - Sections, in this order, only when non-empty: Added, Changed, Deprecated, Removed, Fixed, Security.
 - Newest version first; ISO 8601 dates; one entry per user-visible change.
 - Written for users: what changed for them and what they must do. Name the public API, link the issue. Not commit messages, not internal refactors.

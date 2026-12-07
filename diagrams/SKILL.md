@@ -1,6 +1,7 @@
 ---
 name: diagrams
-description: "Load at the start for any picture of how a system works, as SVG or animated HTML: a diagram, flowchart or layout of architecture, flow, sequence, state, entity-relationship (database tables), deployment (Kubernetes, AWS), data flow, module dependencies, or an explainer animation. It holds the builder and the checkers. Not for web pages or dashboards (frontend)."
+description: "Use only when the user asks for it: /tabby:diagrams, or a request for a diagram, flowchart, architecture, sequence, state, entity-relationship, deployment or data-flow picture, or an explainer animation, as SVG or animated HTML. It holds the builder and the checkers. Never start on your own."
+disable-model-invocation: true
 license: MIT
 ---
 

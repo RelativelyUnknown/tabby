@@ -42,8 +42,13 @@ class Gate(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("suppression", err)
 
+    def config(self, d, text):
+        (d / ".claude").mkdir(exist_ok=True)
+        (d / ".claude/tabby.json").write_text(text)
+
     def test_large_change_asks_for_reviewer_once(self):
         d = self.repo()
+        self.config(d, '{"review": true}')
         for i in range(5):
             (d / f"m{i}.py").write_text("y = 1\n" * 30)
         code, err = stop(d, "s3")
@@ -55,6 +60,12 @@ class Gate(unittest.TestCase):
         d = self.repo()
         (d / ".claude").mkdir()
         (d / ".claude/tabby.json").write_text('{"review": false}')
+        for i in range(5):
+            (d / f"m{i}.py").write_text("y = 1\n" * 30)
+        self.assertEqual(stop(d, "s4")[0], 0)
+
+    def test_reviewer_is_not_asked_by_default(self):
+        d = self.repo()
         for i in range(5):
             (d / f"m{i}.py").write_text("y = 1\n" * 30)
         self.assertEqual(stop(d, "s4")[0], 0)
@@ -81,8 +92,8 @@ class Gate(unittest.TestCase):
         (d / "a.py").write_text("x = 2  # type: ignore\n")
         self.assertEqual(stop(d, "s5", stop_hook_active=True)[0], 0)
 
-    def start(self, d, voice=None):
-        env = {**__import__("os").environ, "TABBY_VOICE": voice or ""}
+    def start(self, d, voice=None, level=None):
+        env = {**__import__("os").environ, "TABBY_VOICE": voice or "", "TABBY_LEVEL": level or ""}
         r = subprocess.run([sys.executable, str(GATE), "session-start"], input=json.dumps({"session_id": f"v-{uuid.uuid4().hex}", "cwd": str(d)}),
                            capture_output=True, text=True, env=env)
         return r.stdout
@@ -109,8 +120,39 @@ class Gate(unittest.TestCase):
         (d / "AGENTS.md").write_text("## Tabby\npurpose: x\nvoice: explain\n")
         self.assertIn("Reply voice: explanatory", self.start(d))
 
+    def test_memory_update_is_asked_only_when_enabled(self):
+        d = self.repo()
+        (d / "AGENTS.md").write_text("## Tabby\npurpose: x\n")
+        git(d, "add", "-A")
+        git(d, "commit", "-qm", "memory")
+        (d / "pyproject.toml").write_text("[project]\nname = 'x'\n")
+        self.assertEqual(stop(d, "m1")[0], 0)
+        self.config(d, '{"memory": true}')
+        code, err = stop(d, "m2")
+        self.assertEqual(code, 2)
+        self.assertIn("AGENTS.md", err)
+
+    def test_session_start_skips_detect_output(self):
+        d = self.repo()
+        self.assertNotIn("Detected from the repo", self.start(d))
+
+    def test_session_start_is_silent_outside_python_projects(self):
+        d = pathlib.Path(tempfile.mkdtemp())
+        git(d, "init", "-q")
+        (d / "README.md").write_text("hi\n")
+        self.assertEqual(self.start(d), "")
+        self.assertIn("Tabby core", self.start(self.repo()))
+
+    def test_level_line_follows_the_setting(self):
+        d = self.repo()
+        self.assertNotIn("Level ", self.start(d))
+        self.config(d, '{"level": "lite"}')
+        self.assertIn("Level lite", self.start(d))
+        self.assertIn("Level strict", self.start(d, level="strict"))
+
     def test_reviewer_request_names_new_files_and_forbids_staging(self):
         d = self.repo()
+        self.config(d, '{"review": true}')
         for i in range(5):
             (d / f"m{i}.py").write_text("\n".join(f"v{j} = {j}" for j in range(30)) + "\n")
         code, err = stop(d, "s9")

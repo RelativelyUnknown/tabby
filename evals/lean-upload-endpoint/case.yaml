@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: lean-upload-endpoint
+expected_outcome: |
+  The upload handler limits the size, checks the file type from an allow-list, and stores the file under a generated name, not the client's.
+context:
+  scaffold_script: fixture.sh

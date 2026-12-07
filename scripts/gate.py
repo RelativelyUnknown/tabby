@@ -3,17 +3,17 @@
 
     gate.py session-start | post-edit | stop      (hook JSON arrives on stdin)
 
-session-start  prints the core rules, detect.py facts and the ## Tabby project memory as context; records current violations
-               and already-changed files as a baseline
+session-start  prints the core rules (Python projects only) and the ## Tabby project memory as context; records current
+               violations and already-changed files as a baseline. Project facts come from detect.py, run by the tabby skill
 post-edit      runs the project's own ruff on the edited .py file; exit 2 with the problems if it complains
-stop           exit 2 if the diff added new shortcuts (guard.py), the project's make/just check fails, or (once each) this
-               session's change is large (over 80 lines or 3 files) and the tabby-reviewer subagent has not read it, or it
-               changed the project's shape (build files, new modules, native code) and left the ## Tabby section untouched
+stop           exit 2 if the diff added new shortcuts (guard.py) or the project's make/just check fails. Opt-in, once each:
+               {"review": true} asks for the tabby-reviewer subagent on a large change (over 80 lines or 3 files);
+               {"memory": true} asks for the ## Tabby section to be updated after a change to the project's shape
 
-Modes: full (default), lite (core rules, project memory, the diff check and the AGENTS.md update request; no ruff hook, no check command,
-no reviewer request) and off. Set TABBY_MODE,
-or {"mode": "lite"} in .claude/tabby.json. Off: TABBY_GATE=off, or {"gate": false} in .claude/tabby.json; {"review": false} turns off only the reviewer request
-(`review_lines` and `review_files` set its thresholds). Never loops: a stop already
+Modes: full (default), lite (core rules, project memory and the diff check; no ruff hook, no check command) and off. Set TABBY_MODE,
+or {"mode": "lite"} in .claude/tabby.json. Off: TABBY_GATE=off, or {"gate": false} in .claude/tabby.json. {"review": true} adds the reviewer
+request (`review_lines` and `review_files` set its thresholds); {"memory": true} adds the AGENTS.md update request.
+Level (TABBY_LEVEL or {"level": ...}): lite, full (default) or strict; see LEVELS. Never loops: a stop already
 continued by this hook (stop_hook_active) passes. Any internal error exits 0, so a bug here never blocks work.
 """
 import hashlib
@@ -164,6 +164,28 @@ def ruff_configured(proj):
         return False
 
 
+PYTHON_MARKERS = ("pyproject.toml", "setup.py", "setup.cfg", "Pipfile")
+
+
+def is_python_project(proj):
+    """True when the project has Python build files, a requirements file or a tracked .py file."""
+    if any((proj / m).exists() for m in PYTHON_MARKERS) or any(proj.glob("requirements*.txt")):
+        return True
+    files = run(["git", "ls-files", "--cached", "--others", "--exclude-standard", "--", "*.py"], proj).stdout
+    return bool(files.strip())
+
+
+LEVELS = {
+    "lite": "Level lite: build exactly what was asked. Mention a better or cheaper option in one line and do not build it.",
+    "strict": "Level strict: cleanup mode. Cut speculative options, single-use abstractions and dead code you touch; never public names, validation, error handling or security.",
+}
+
+
+def level_line(proj):
+    """The level line for session start: TABBY_LEVEL or {"level": ...} in .claude/tabby.json; full (the default) adds nothing."""
+    return LEVELS.get(os.environ.get("TABBY_LEVEL", "").lower() or str(settings(proj).get("level", "")).lower(), "")
+
+
 VOICES = {
     "terse": "Reply voice: terse and technical. Result, evidence, what is left; no explanations of how things work.",
     "explain": "Reply voice: explanatory. Result first, then a short how-it-works in plain words; name each new idea once.",
@@ -189,12 +211,14 @@ def session_start(data):
     proj = project(data)
     if disabled(proj):
         return 0
-    print((ROOT / "core/TABBY-CORE.md").read_text())
-    r = run([sys.executable, str(ROOT / "tabby/scripts/detect.py"), str(proj)], proj, 20)
-    print(r.stdout)
-    voice = voice_line(proj)
-    if voice:
-        print(voice)
+    if is_python_project(proj):
+        print((ROOT / "core/TABBY-CORE.md").read_text())
+        level = level_line(proj)
+        if level:
+            print(level)
+        voice = voice_line(proj)
+        if voice:
+            print(voice)
     memory = tabby_memory(proj)
     if memory:
         print("Project memory from AGENTS.md, saved by the interview. It is already set up: never suggest running the interview. "
@@ -248,7 +272,7 @@ def scratch_files(proj):
 
 def memory_ask(proj, state, session):
     """Once per session: the session changed the project's shape but left the ## Tabby section as it was."""
-    if state.get("memory_asked") or "AGENTS.md" in session or not tabby_memory(proj):
+    if settings(proj).get("memory") is not True or state.get("memory_asked") or "AGENTS.md" in session or not tabby_memory(proj):
         return ""
     shape = shape_changes(proj, session)
     if not shape:
@@ -307,13 +331,12 @@ def stop(data):
             return 2
     cfg = settings(proj)
     asks = []
-    if cfg.get("review") is not False and not state.get("review_asked"):
+    if cfg.get("review") is True and not state.get("review_asked"):
         lines, files = diff_size(proj, session)
         if lines > int(cfg.get("review_lines", REVIEW_LINES)) or files > int(cfg.get("review_files", REVIEW_FILES)):
             state["review_asked"] = True
             asks.append(f"This is a large change ({lines} changed lines in {files} Python files). Run the `tabby-reviewer` subagent once, "
-                        "giving it the task in the user's words, the command `git diff HEAD` and the command `git ls-files --others --exclude-standard` for new files (it reads them in full). Do not stage files to make them show up. Fix what it confirms. "
-                        "Turn this off with {\"review\": false} in .claude/tabby.json.")
+                        "giving it the task in the user's words, the command `git diff HEAD` and the command `git ls-files --others --exclude-standard` for new files (it reads them in full). Do not stage files to make them show up. Fix what it confirms.")
     asks.append(memory_ask(proj, state, session))
     return ask(sf, state, asks)
 

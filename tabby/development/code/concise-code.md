@@ -106,6 +106,8 @@ Leave the long form when the short one:
 - drops a name that explained the value (`total_with_tax`) for an inline expression
 - trades a clear stack trace for brevity (a long chain on one line, so the failing step is unknown)
 
+Fewer lines is not the goal. Shorter is better only when it reads plainer; never merge, inline or compress code to lower a line count.
+
 ## Before you finish
 
 For each block you wrote: if you can delete a variable, a flag or a manual loop with a standard idiom and the line still reads in one pass, do it. If the short version made you reread it, put back the plain one. Never trade a name, a type annotation or a test for a shorter line.

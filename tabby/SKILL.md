@@ -1,87 +1,65 @@
 ---
 name: tabby
-description: "Load at the start of any Python code task, before reading files or editing, including a bug report that only describes a symptom (a failing or flaky test, red CI, a crash, a 500, wrong output, a hang, a leak, a slowdown, a duplicate run): fix a bug, add a feature, flag or endpoint, refactor, add types or tests, make code faster, add a dependency, set up CI, cut a release, bind Rust, C, C++ or Zig. It holds the project detection and the rules and pages for each area. Applies even when the task looks simple. Reviews, docs, diagrams and web pages use review, docs, diagrams and frontend."
+description: "Rules and reference pages for a Python code change the user asked for: fix a bug, add a feature, refactor, add tests or types, make code faster, add a dependency, set up CI, cut a release, bind Rust, C, C++ or Zig. Not for reviews, docs, diagrams or web pages (the review, docs, diagrams and frontend skills run only when the user asks)."
 allowed-tools: Bash(python3 *detect.py*)
 ---
 
 # Tabby
 
-Project memory is the `## Tabby` section of AGENTS.md, written by the interview: it decides the design ("Project memory" below). OpenCode and Copilot read AGENTS.md; Claude Code reads CLAUDE.md, and the plugin's hooks print the section at session start (without the hooks, suggest a CLAUDE.md with one line, `@AGENTS.md`). Tool and style defaults are the `## Python defaults` section; infer gaps from the repo, ask only what is still unknown, and mark guesses `(assumed)`.
+The core rules (`../core/TABBY-CORE.md`) apply to every task: the session hook injects them; with hooks off, or in OpenCode and Copilot, read that file once. Project memory is the `## Tabby` section of AGENTS.md (below). Tool and style defaults are the `## Python defaults` section; infer gaps from the repo, ask only what is still unknown, and mark guesses `(assumed)`.
 
-## First command
+## Detection
 
-Run `python3 scripts/detect.py` from this skill's folder (the harness names the folder when it loads the skill; use its full path) once before reading project files. It lists the runner, Python target, test, format, lint and type tools, the check command, CI and native parts from files only, so you do not search for them one by one. If it fails, read the repo instead.
+Skip it when the request already names the project, its tools or the file. Otherwise run `python3 scripts/detect.py` from this skill's folder (use its full path) once: runner, Python target, test, format, lint and type tools, check command, CI and native parts, from files only. If it fails, read the repo.
 
-## Never miss
+## How much to read
 
-The core rules (`../core/TABBY-CORE.md`) apply to every task: the session hook injects them; with hooks off, or in OpenCode and Copilot, read that file once first. The rules below add what the core does not say.
+A named file, a question or a one-line fix needs no leaf. Otherwise read at most two leaves, the ones for the area you are about to touch, when you reach it, and say which. Open them with Read at the path given (paths start at `development/`); do not search for them. Commands in the leaves are written for uv; use the project's own runner and tools (`project-kind-detection.md`).
 
-- A bug, failing or flaky test, red CI, crash or wrong output: read `development/workflow/debugging.md` before the first edit; a test that fails sometimes also `development/testing/flaky-tests.md` (measure the failure rate, name the cause, no sleeps or retries).
-- Writing, reviewing, rating or cleaning up tests: read `development/testing/test-quality-scorecard.md` before reporting. Each new test is seen to fail once when the code under it is broken, and the reply names what stays untested.
-- Code that takes a URL, a file path or name, an upload, SQL or shell input, a password or token, or handles a secret: read `development/code/input-and-secrets-security.md` before the first edit.
-- Code that decides something (a permission or eligibility rule, a price, discount or fee, a parser, a state transition) and its tests: read `development/testing/proof-based-testing.md` before writing the tests. State what must be allowed and what must be refused, pin both sides of every boundary, take expected values from the spec, and break the function on purpose once to see a test fail.
-- A rule, format, rate or literal that would end up in more than one file, or two parts that must agree: read `development/architecture/coupling-and-connascence.md` before the first edit. One definition, used by every caller, and the reply says where it lives and how many places had it.
-- A layer or package boundary stated in the request ("the domain must not import the web layer", "core stays free of I/O"): read `development/architecture/architecture-fitness-functions.md` before the first edit, and add an automated check that fails when the boundary is crossed (an import-linter contract or a test over the imports). A sentence in a comment or the reply does not keep a rule.
-- A record or class with a status, flags or optional fields, or functions that move it between states (ship, cancel, approve): read `development/architecture/parse-dont-validate.md` before the first edit, and make the invalid combinations impossible to build in one place (a type per state, or one transition function), not a check repeated in each function.
-- A rename or changed shape of anything others can use (a parameter, a payload, a column): `development/workflow/deprecation-and-migration.md`. The old form keeps working and warns; remove it later.
-- Adding, removing or tidying a package: read `development/dependencies/dependency-hygiene.md` (match imports to the declared list by import name, and look beyond Python files: a Dockerfile, a script, an entry point).
-- Commands in the leaves are written for uv; use the project's own runner, Python target and tools, found from its lock file, `Makefile` or CI (`development/project-kind-detection.md`).
+## Read before the first edit
+
+- A bug, failing or flaky test, red CI, crash or wrong output: `workflow/debugging.md`; a test that fails sometimes also `testing/flaky-tests.md` (measure the failure rate, name the cause, no sleeps or retries).
+- Code that takes a URL, file path or name, upload, SQL or shell input, password or token, or handles a secret: `code/input-and-secrets-security.md`.
+- Code that decides something (permission, price, discount, parser, state transition) and its tests: `testing/proof-based-testing.md`. State what must be allowed and refused, pin both sides of every boundary, take expected values from the spec, and break the function once on purpose to see a test fail.
+- A rule, format, rate or literal that would live in more than one file: `architecture/coupling-and-connascence.md`. One definition; the reply says where it lives.
+- A layer or package boundary in the request ("the domain must not import the web layer"): `architecture/architecture-fitness-functions.md`, and add an automated check (an import-linter contract or a test over imports). A comment or a sentence does not keep a rule.
+- A record with a status, flags or optional fields, or functions that move it between states: `architecture/parse-dont-validate.md`. Make invalid combinations impossible to build in one place.
+- A rename or changed shape of something others use (a parameter, payload, column): `workflow/deprecation-and-migration.md`. The old form keeps working and warns.
+- Adding, removing or tidying a package: `dependencies/dependency-hygiene.md`; choosing one: `dependencies/choosing-dependencies.md`, `stdlib-vs-community-libraries.md`.
+- Writing, rating or cleaning up tests: `testing/test-quality-scorecard.md`; see each new test fail once when the code under it is broken, and name what stays untested. Basics and fixtures: `testing/testing-basics-and-fixtures.md`, `testing/test-smells.md`.
 
 ## Read when the task touches the area
 
-Open leaves with Read at the path given; do not search for them. A one-line fix, a question or a command to run needs no leaf. Otherwise read the one leaf per area that the task touches, when you reach it, and skip the rest (paths start at `development/`). A bug or a security-sensitive input is covered by the rules above.
+- More than a few lines, or "clean up this file": `code/code-smells.md`; a new function, class, option or name: `code/minimalism-reuse-names.md`; a loop that builds, filters or searches: `code/concise-code.md`.
+- Reads a file, export, API reply, dates or money from outside: `code/foreseeable-failures.md`. Raises, catches or retries: `code/errors-validation-logging.md`, `application/shared/retries-timeouts-circuit-breakers.md`. Annotations: `code/type-annotations.md`. Files, locks, subprocesses: `code/files-connections-locks.md`. Script or CLI: `code/scripts-and-cli.md`. Data frames and large files: `code/dataframes-arrays-large-files.md`. Threads and pools: `code/threads-processes-pools.md`. Slow code: `performance/performance-profiling.md`.
+- An API, queue, cache, ORM or async change: `references/growth.md` first; the final message gives the options, the choice and what stays open.
+- Newer than the Python target, or an old API form: `workflow/checking-apis-and-python-versions.md`, `code/outdated-apis.md`.
+- Three or more outcomes, or "all"/"every": `workflow/multi-outcome-gates.md`; several readings: `workflow/specs-and-slices.md`; removing or replacing something: `workflow/deprecation-and-migration.md`; a change to money, data, a migration or a deploy: pre-mortem in `workflow/planning-scope-and-shipping.md`, which also covers scope and the final report. Restructuring: `workflow/refactoring.md`.
+- Design: `architecture/design-patterns-and-layers.md`; a protocol, parser or scheduler that would need a socket or clock to test: `architecture/sans-io-core.md`; data structure or algorithm: `architecture/data-structure-and-algorithm-fit.md`; real limits or `unsafe`: `architecture/design-under-real-limits.md`; systems habits: `architecture/systems-project-lessons.md`.
+- Rust, C, C++ or Zig behind a Python API: `library/native/native-overview.md`, then the language page it names; moving a function: `native-porting-a-function.md`.
 
-- changes more than a few lines, or a request to clean up, tidy or fix a file (fix every smell on that page in that file, keep what is fine): `code/code-smells.md`; `code/shortcut-examples.md` shows the common shortcuts (suppressions, weakened tests, swallowed errors, a second helper, over-building, `Any`, Pydantic v1 on v2) as before and after
-- a new function, class, option, constant or name: `code/minimalism-reuse-names.md`
-- code that reads a file, export, API reply, user text, dates or money from outside (guard the known failures now: encodings, locale numbers, empty input, near-miss matches; recommend a package when the guard would grow into a feature): `code/foreseeable-failures.md`
-- a loop that builds, filters, counts or searches, or logic that feels long for what it does: `code/concise-code.md` (when a shorter form is plainer, and where to stop)
-- adds, removes or imports a package: also `dependencies/dependency-hygiene.md` (declared and used must match)
-- a hand-rolled utility, a new package, or a job a library may already do: `code/minimalism-reuse-names.md`, `stdlib-vs-community-libraries.md`, `dependencies/choosing-dependencies.md` (the runner is uv: `dependencies/uv-workflows-ci-docker.md`, which also covers CI and Docker)
-- raises, catches or retries an error: `code/errors-validation-logging.md` (also input validation); retries, backoff (full jitter) or timeouts on a call: `application/shared/retries-timeouts-circuit-breakers.md`; adds annotations: `code/type-annotations.md`
-- an API, queue, cache, ORM or async change: `references/growth.md` first; the final message gives the options, the choice and what stays open
-- Rust, C, C++ or Zig behind a Python API, including moving a function into one: `library/native/native-overview.md`, then the language page it names (`native-rust.md`, `native-c.md`, `native-cpp.md`, `native-zig.md`), and `library/native/native-porting-a-function.md` to move a function
-- opens files, connections, locks, subprocesses or streams: `code/files-connections-locks.md`
-- writes or changes tests: `testing/testing-basics-and-fixtures.md`, `testing/test-smells.md`; with mocks `testing/test-mocking.md`, fixtures (in `testing/testing-basics-and-fixtures.md`), property-based or release-grade `testing/test-rigor-property-and-release.md`; a rule that decides (see Never miss), a solver search or a mutation audit: `testing/proof-based-testing.md`; rating a test you wrote or relied on, or listing what no test covers: `testing/test-quality-scorecard.md`; a test that fails sometimes: `testing/flaky-tests.md`
-- three or more outcomes, or "all"/"every": `workflow/multi-outcome-gates.md` (a short list, then start); several readings: `workflow/specs-and-slices.md`
-- removes or replaces something, or changes a shape two sides must agree on (signature, payload, column): `workflow/deprecation-and-migration.md` (expand, migrate, contract); a new feature across layers: `workflow/specs-and-slices.md` (walking skeleton); a change to money, data, a migration or a deploy: pre-mortem in `workflow/planning-scope-and-shipping.md`
+By kind of project (`project-kind-detection.md` names it; read only its line, and its `-smells.md` page before finishing):
 
-Read these when you reach the situation, not before:
+- **library**: `library/library-smells.md`, `library/shared/public-api-design.md`, `public-surface-budget.md`, `package-layout-and-versioning.md`, `build-and-lint-tooling.md`, `release-process.md`.
+- **native extension**: `library/native/native-overview.md`, `native-extension-architecture.md`, `native-ci-wheels.md`, `smells.md`.
+- **HTTP service**: `application/service-smells.md`, `application/apis/http/http-service-design.md`, then `fastapi-services.md` or `django-services.md`; `application/apis/shared/api-security-owasp.md`; `application/shared/` pages (`settings-and-secrets.md`, `database-and-migrations.md`, `logging-metrics-tracing.md`, `deployment-and-containers.md`, `async-io-and-patterns.md`).
+- **worker or scheduler**: `application/service-smells.md`, `application/shared/retries-timeouts-circuit-breakers.md`.
 
-- feature newer than the Python target: `workflow/checking-apis-and-python-versions.md`; old API forms a model reaches for (typing generics, `utcnow`, `asyncio` loops, SQLAlchemy 1.x, Pydantic v1, pandas `append`): `code/outdated-apis.md`; docstring, comment: `code/minimalism-reuse-names.md`; logging: `code/errors-validation-logging.md` (last section); script or CLI: `code/scripts-and-cli.md`
-- data frames, arrays, models, notebooks, large files: `code/dataframes-arrays-large-files.md`; threads, processes, pools: `code/threads-processes-pools.md`; slow code: `performance/performance-profiling.md`
-- scope: `workflow/planning-scope-and-shipping.md`; restructuring: `workflow/refactoring.md`; unsure API: `workflow/checking-apis-and-python-versions.md`; about to report: `workflow/planning-scope-and-shipping.md` (last section)
-- pattern, layers: `architecture/design-patterns-and-layers.md`; two parts that must change together, a literal or rule written twice, "reduce coupling": `architecture/coupling-and-connascence.md`; a boundary the design depends on (layers, a core with no I/O): `architecture/architecture-fitness-functions.md`; input from outside, or a record with flags and optional fields: `architecture/parse-dont-validate.md`; a protocol, parser, scheduler or state machine that would need a socket or clock to test: `architecture/sans-io-core.md`; data structure or algorithm: `architecture/data-structure-and-algorithm-fit.md`; design under real limits, `unsafe`: `architecture/design-under-real-limits.md`; habits from systems projects (fault injection, shared-nothing, narrow ABIs, subtracting surface): `architecture/systems-project-lessons.md`
-
-By kind of project (`project-kind-detection.md` names it; read only the line for the kind, and the `-smells.md` page of that kind (`library-smells.md`, `native-smells.md`, `service-smells.md`) before finishing):
-
-- **library** others import: `library/library-smells.md`, `library/shared/public-api-design.md` for any public name, `library/shared/public-surface-budget.md` for what a change exports or breaks, `package-layout-and-versioning.md` (also layout, entry points, versioning), `build-and-lint-tooling.md`, `release-process.md` (all in `library/shared/`; templates in `development/assets/`)
-- **native extension** (Rust, C, C++ or Zig behind Python): `library/native/native-overview.md`, then only the language page the task touches, `native-extension-architecture.md` to decide whether and where, `native-porting-a-function.md` to move a function, `native-ci-wheels.md` for wheels, `smells.md` before finishing
-- **HTTP service**: `application/service-smells.md`, `application/apis/http/http-service-design.md`, then `fastapi-services.md` or `django-services.md`; `application/apis/shared/api-security-owasp.md`; `application/shared/` for `async-io-and-patterns.md`, `settings-and-secrets.md`, `logging-metrics-tracing.md`, `database-and-migrations.md`, `deployment-and-containers.md`, `retries-timeouts-circuit-breakers.md` (retries, timeouts, circuit breakers)
-- **worker or scheduler**: `application/service-smells.md` and `application/shared/retries-timeouts-circuit-breakers.md`
-
-## Other Tabby skills
-
-Review or audit: `review`. README, docstrings, changelog, ADR, commit message: `docs`. A diagram or animation: `diagrams`. A page, dashboard or docs site: `frontend`. Each loads on its own; use it instead of improvising.
+Review, docs, diagrams and frontend work have their own skills; they run when the user asks for them.
 
 ## Project memory
 
-### With a `## Tabby` section
+**With a `## Tabby` section** (the interview's answers; core rule 12). The hooks print it at session start; elsewhere, read it before the first edit.
 
-The section is the interview's answers, and it decides the design (core rule 12). In Claude Code the hooks print it at session start; elsewhere, read it from AGENTS.md before the first edit.
+1. Before designing, name in one line the entries that shape the task. If it has a `reviewed:` hash and this is new work (a feature, refactor or release), run `references/memory-check.md`. Follow `kind:`, `always:`, `ask-first:`, `never:` and `decided:`; respect `out-of-scope:`.
+2. For each `growth:` item, ask what today's choice does to it: a key, data shape, module boundary or build setup it would have to undo is the wrong choice. Build the seam, not the feature (`references/growth.md`; "When an item becomes real" when the task builds one). An `open:` item the task needs: ask it now.
+3. Before reporting, check every `goals:` line the change touches. A contradiction with `goals:` or `out-of-scope:`: ask whether the section still fits.
+4. In the same task, update the lines the work made untrue (a built `growth:` item moves to `goals:`; `map:`, `commands:`, `constraints:`, `kind:`, `open:` follow the code; a user decision goes in `decided:` with the date), set `reviewed:`, and say which lines changed or "AGENTS.md still matches".
+5. Never re-ask what the code, `decided:` or git history records. Never suggest the interview.
 
-1. **Before designing.** If `## Tabby` has a `reviewed:` hash and this is new work (a feature, a refactor, a release), run `references/memory-check.md`. Name in one line the entries that shape this task, for example `From AGENTS.md: growth 2 (Rust merge) → song matching stays behind one batch function; ask-first: new dependency`. Follow `kind:`, `always:`, `ask-first:`, `never:` and `decided:`; respect `out-of-scope:`.
-2. **While designing.** For each `growth:` item, ask what today's choice does to it: a key, a data shape, a module boundary or a build setup that the item would have to undo is the wrong choice, even when it is fine for today. Build the seam, not the feature (`references/growth.md`). A task that makes a `growth:` item real: read `references/growth.md` ("When an item becomes real") before designing it. A task that needs an `open:` item: ask it now.
-3. **Before reporting.** Check the result against every `goals:` line the change touches; one left unmet is unfinished work, not something to "leave alone". If the task contradicts `goals:` or `out-of-scope:`, ask whether the section still fits.
-4. **Write back in the same task.** Update the lines the work made untrue: a `growth:` item now built moves to `goals:` (with an ADR when it is hard to reverse), and `map:`, `commands:`, `constraints:`, `kind:` and `open:` follow the code. A decision the user made in the conversation (an approval, a changed requirement, a rejected option) goes in `decided:` with the date. Set `reviewed:`. Edit only those lines, and say in the final message which ones changed, or "AGENTS.md still matches".
-5. **Never re-ask what is recorded.** The code, `decided:` and the git history count as records: native code that exists was approved; do not ask again or offer to remove it.
+In a monorepo the nearest AGENTS.md to the changed files wins; a package section holds only what differs.
 
-Never suggest the interview when the section exists.
-
-In a monorepo, the nearest AGENTS.md to the files you change wins over the root one, so a package's own `## Tabby` section overrides the root's for that package (`detect.py` lists the nested files). Do not copy the root's rules into a package; a package section holds only what differs (its own runner, its `kind:`, its `never:`).
-
-### Without a section
-
-Do the task; missing project memory is not a reason to interview. Infer the scope and stack from the request and the repo (`development/project-kind-detection.md`), say it in one line (`Treating this as: library/native; stack: poetry, black, pytest`), and label guesses `(assumed)`. Only in this case, after the first task in a session, add one line, once, in the final message even after gate or reviewer rework: "To save purpose, growth and limits for later tasks, run the interview skill." (`/tabby:interview` in Claude Code, `/interview` in Copilot, `@interview` in OpenCode.) The interview itself is a separate skill and never a condition for the work.
+**Without a section**, do the task. Infer scope and stack from the request and repo, say it in one line (`Treating this as: library/native; stack: poetry, black, pytest`), and label guesses `(assumed)`. After the first task in a session, add once: "To save purpose, growth and limits for later tasks, run the interview skill." (`/tabby:interview` in Claude Code, `/interview` in Copilot, `@interview` in OpenCode.) The interview is never a condition for the work.
 
 ## Never
 

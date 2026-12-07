@@ -48,6 +48,7 @@ Rung 3 or rung 4? Signals, not a list: the ecosystem's own documentation points 
 
 - Do not hand-roll what rung 2 or 3 does well (HTTP with retries and pooling, time zones and free-form dates, hashing passwords, HTML sanitising, untrusted XML). Do not take a rung-3 library for a job rung 2 does in a few lines (two arguments to check: `if ... raise ValueError(...)`, not a model class).
 - Never regex-parse a structured format: dates, URLs, HTML, JSON, CSV, versions. Quote for a shell, JSON or CSV with `shlex.quote`, `json.dumps` and `csv`, never by hand. Never write your own crypto, password hashing or token handling.
+- A few output formats, handlers or strategies are a dict from name to function (`WRITERS = {"json": write_json, "csv": write_csv}`), not a class hierarchy. Use classes when the variants hold state.
 - Weigh the cost of a dependency: a dev-only one costs users nothing, a runtime one does. A library's dependencies become its users', so keep its base install small and put heavy ones in extras; an application or a single-file script may take more (PEP 723 `# /// script` declares a script's dependencies inline). Count install size, import time, transitive packages, licence and maintenance ([choosing-dependencies.md](../dependencies/choosing-dependencies.md)).
 - When you add one, say so in the report: the package, the rung, the reason. Check that the exact name exists on the index before adding it.
 

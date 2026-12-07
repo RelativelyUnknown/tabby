@@ -1,6 +1,7 @@
 ---
 name: docs
-description: "Load at the start for any writing about the code: a README, docstrings, a tutorial, how-to, reference or explanation page, changelog or release notes, ADR, runbook, troubleshooting page, CONTRIBUTING, a commit message or PR description, or checking docs against the code. Applies even to a one-line docstring or commit message."
+description: "Use only when the user asks for it: /tabby:docs, or a request to write or check a README, docstrings, a tutorial, how-to, reference or explanation page, changelog or release notes, ADR, runbook, troubleshooting page, CONTRIBUTING, a commit message or a PR description. Never start on your own."
+disable-model-invocation: true
 license: MIT
 ---
 
@@ -8,11 +9,11 @@ license: MIT
 
 Documentation lets a reader do or understand something without asking the author. Every sentence either moves the reader toward that or goes.
 
-Read this first for any documentation task, then the leaf for the page (paths are relative to this skill's folder):
+Read this first for any documentation task, then the one leaf for the page, or two at most (paths are relative to this skill's folder):
 
 - `page-types.md`: a tutorial, how-to, reference or explanation page; a page that fits none or mixes two: `placing.md`
 - `docstrings.md`: docstrings and API reference; `code-examples.md`: code samples and shell commands
-- `readme-changelog-commits.md`: a README, a changelog or release notes, a commit message or pull request description
+- `readme-changelog-commits.md`: a README, a changelog or release notes, a commit message or pull request description. A changelog starts at the branch's fork point from the default branch (`git merge-base HEAD <default>`), not the whole history
 - `project-docs.md`: CONTRIBUTING, an architecture decision record, a runbook, a troubleshooting page
 - `drift.md`: docs that must change with a code change; auditing docs against code
 - `voice-and-style.md`: voice, word choice and AI writing patterns, for any page
@@ -26,6 +27,8 @@ Read this first for any documentation task, then the leaf for the page (paths ar
 - Every example runs as written, and a test runs it.
 
 ## Workflow
+
+Match the steps to the size. A docstring, a commit message or a one-line fix needs only steps 2 and 5. A page needs all five.
 
 1. Outline with headings only; check each heading against the page type.
 2. Draft. Write the example first, run it, then write the prose around it.

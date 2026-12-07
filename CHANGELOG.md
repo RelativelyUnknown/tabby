@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Explicit, leaner Tabby, after comments on the Ponytail plugin (a prompt that makes agents write less code) and a review of it by ArjanCodes:
+  - `review`, `docs`, `diagrams` and `frontend` no longer load on their own: their descriptions say "use only when the user asks" and they set `disable-model-invocation: true`, like `interview`, `voice` and `hooks`. `tabby` loads only for a Python code change the user asked for. The trigger files in `evals/` that expect those four skills to auto-load (`triggers.dev.json`, `triggers.heldout.json`, `triggers.holdout2.json`) now describe an old behaviour; they were not rerun or rewritten, since they need the `claude` CLI.
+  - The Stop hook no longer asks for the `tabby-reviewer` subagent or for an `AGENTS.md` update unless `{"review": true}` or `{"memory": true}` is set in `.claude/tabby.json`. The shortcut check and the check command still run.
+  - Session start prints the core rules only in Python projects (a build file, a requirements file or a `.py` file) and no longer prints the `detect.py` output; the `tabby` skill runs `detect.py` only when the request does not already name the tools.
+  - Token cuts: `core/TABBY-CORE.md` 8.0 KB to 5.9 KB, `tabby/SKILL.md` 14.8 KB to 8.6 KB. Every core rule is kept; the "Thoughts that mean stop" table went from 14 rows to 6. New rule 14: read the least that settles it, at most two reference pages per task. `frontend` and `docs` carry the same two-page cap.
+  - A changelog now starts at the branch's fork point from the default branch (`git merge-base HEAD <default>`), not the whole history (`docs/readme-changelog-commits.md`); `docs/drift.md` scopes a docs check the same way.
+  - Code quality, so that fewer tokens does not mean worse code: core rule 6 spells out the reuse ladder; rule 7 says "and not smaller" and adds the grow check (extract before adding to a function over about 40 lines or one that mixes I/O with logic) and a dict of functions over a class hierarchy for a few handlers; rule 13 lists what is never cut for brevity (validation, data-loss handling, security, accessibility, requested behaviour). `concise-code.md` says fewer lines is not the goal. `frontend` gets a reuse order (partial, framework, standard element, new component) and an accessibility floor.
+  - `TABBY_LEVEL` or `{"level": "lite"|"strict"}` in `.claude/tabby.json`: `lite` builds only what was asked and mentions a better option in one line; `strict` is cleanup mode; `full` is the default.
+  - New `prune` skill (`/tabby:prune`): a read-only delete list for a diff, branch or folder, each finding marked safe, test seam or public.
+  - Three eval cases that check the short prompts still get the security basics: `lean-path-traversal-download`, `lean-sql-search-endpoint`, `lean-upload-endpoint`. Not run yet.
+
 - `experiments/io-uring-comparison/`: a rerunnable comparison of one vague request (a Rust and io_uring library for Python, then "make it faster") with and without Tabby, with the prompts, the benchmark script and the results. One run each; the README of the folder lists how the author, Claude, may have skewed it. Linked from the "Measured effect" section of the root README.
 
 - New tagline, "The daily toolkit for Python developers.", in the README and the hero banner. The line under it names what the skills cover: code, tests, reviews, docs, diagrams and animation.

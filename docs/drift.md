@@ -4,7 +4,7 @@ Documentation drifts when code changes and the page that describes it is not in 
 
 ## After a code change
 
-Search the repository for each thing you renamed, removed or changed (`git grep -n "<old name>"`), including docs, the README, examples, `.env.example`, CI files and docstrings. Then check the places that describe behaviour without naming it:
+On a branch, scope the check to the branch: the changed files are `git diff --name-only $(git merge-base HEAD <default>)..HEAD`, and only docs that mention what they changed are in play. Search the repository for each thing you renamed, removed or changed (`git grep -n "<old name>"`), including docs, the README, examples, `.env.example`, CI files and docstrings. Then check the places that describe behaviour without naming it:
 
 | You changed | Check |
 | --- | --- |
