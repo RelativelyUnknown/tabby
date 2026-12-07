@@ -1,6 +1,6 @@
 # What the design canon agrees on
 
-Read this when a page needs a decision the checkers cannot make: type, grid, hierarchy, how much to show. It distils books, free guides and designers' own writing into rules you can apply. Each line is a paraphrase; none of the sources is reproduced. The mark in brackets says how it was checked: **read** (a real page of the source was read for this round), **second-hand** (a summary or notes, not the source) or **memory** (not re-read). Treat second-hand and memory lines as a prompt to verify, not as fact.
+Read this when a page needs a decision the checkers cannot make: type, grid, hierarchy, how much to show. It distils books, free guides and designers' own writing into rules you can apply. Each line is a paraphrase; none of the sources is reproduced. The mark in brackets says how it was checked: **read** (a real page of the source was read), **second-hand** (a summary or notes, not the source) or **memory** (not re-read). Treat second-hand and memory lines as a prompt to verify, not as fact.
 
 ## Text and type
 
@@ -34,7 +34,7 @@ Read this when a page needs a decision the checkers cannot make: type, grid, hie
 - Work with the web's grain: a page that behaves like a web page beats a stunt (Chimero: **second-hand**). A visible grid is part of some brands' look (Vercel Geist: **read**).
 - Awwwards weights design 40%, usability 30%, creativity 20% and content 10% (a search snippet: **second-hand**): the fundamentals outweigh the effects, which is also how Tabby orders its checks.
 
-## Added in a later round (all read)
+## More rules (all read)
 
 - Use no more than about three element sizes, make the most important the biggest, and do not lower text contrast to de-emphasise it (Nielsen Norman Group, citing Lupton and Poulin).
 - Users skim in an F: two sweeps across, then down the left. Put the point in the first two paragraphs and start headings and bullets with the words that carry information (Nielsen, eye-tracking of 232 users).

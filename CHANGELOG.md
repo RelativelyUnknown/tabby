@@ -2,11 +2,19 @@
 
 ## Unreleased (0.4.0, breaking)
 
-### Added (third pass over the shared skills)
+### Added (design, diagram and review checks and pages)
 
 - Frontend: seven more `tells_check.py` warnings (skipped heading level, no lang, title or meta description, justified text without hyphens, two sticky top-0 elements, tabindex above 0, empty form action); pages on pretending pages, scroll-linked motion, motion character, forms and head details, onboarding and reuse.
 - Diagrams: sixteen more diagram types with their usual mistakes; guidance for cuts between animation scenes and for release videos.
 - Review: five personas and the ten usability heuristics for design reviews.
+
+### Added (verbatim reference libraries)
+
+- `frontend/reference-library/` and `diagrams/reference-library/`: verbatim copies of the taste-skill, Hallmark, impeccable and diagram-design text files, with their licences, read on demand and never loaded by a task.
+
+### Added (Python delivery pages)
+
+- `tabby/development/application/shared/ci-cd-and-environments.md`, `local-dev-environment.md` and `testing/end-to-end-tests.md`: the pipeline, one image promoted, migrations and rollbacks, scheduled jobs, when infrastructure as code is worth it, a two-command local setup, and a few critical end-to-end journeys. Python-first, written around a typical service or tool.
 
 ### Breaking changes
 
@@ -21,7 +29,7 @@ Tabby used to act without being called; now it acts when asked. Check these if y
 ### Changes
 
 - **Fonts: recognising styles and where to get them.** `fonts.md` gains an eight-style table (traits, use, licence-checked Google Fonts examples) from Matej Latin's article and a list of where to buy, host and learn from Typewolf's resources.
-- **Second pass over the shared skills (eight repositories cloned and read).**
+- **Rules and data from the shared design skills.**
   - Frontend: `ui_lookup.py` over a reduced copy of ui-ux-pro-max's tables (74 font pairings with verified licences, 194 product palettes with every pair at 4.5:1, chart, UX and PySide6 rules); new pages for other scripts and languages (RTL, CJK), fonts, dark mode and responsive, and copy registers; hardening for real inputs, locale and repeat submits; type on dark and fallback metrics; nested radius, surface ladder and z-index scale; one main chart; loading and microcopy rules; stateful-control recipes; a page budget; polish order.
   - `tells_check.py` gains ten checks (vh heights, 100vw, drawn window dots, template punctuation, a form stopped in JavaScript, pure black or white, unnamed SVG, autoplay without mute, animation without a reduced-motion rule, emoji as icon).
   - Docs: second-generation copy tells, staged run-ups and "when not to act" in `voice-and-style.md`; `prose_check.py` gains virtue words, negation runs, -ing riders, stock lines, two-fragment headings (copy mode) and staged run-ups.
@@ -35,7 +43,7 @@ Tabby used to act without being called; now it acts when asked. Check these if y
 
 - **Motion rules and a wider canon.** New `frontend/interfaces/motion-rules.md` (when not to animate, a timing and easing table, cost, menus and tooltips, reduced motion with WCAG 2.3.3 and 2.2.2). `design-canon.md` gains nine lines from pages read this round (NN/g, Allsopp, Cavazza, Keith, Marcotte, Basecamp, GOV.UK, Inter). `choosing.md` gains a label-cover test and shape-by-input. Video: nothing added, the Remotion skill bodies could not be read.
 
-- Ideas from eight skill repositories read in a later round, main `SKILL.md` or README files only (credit in `THIRD_PARTY_NOTICES.md`): page budgets, a mirror test and a redesign audit in `design-plan.md`, no nested cards and stat-card shape in `refuse.md`, the entrance rule narrowed to the hero plus one or two groups, the remove test and defect check in `diagrams/choosing.md`, stagger, overlap and hold timings in `motion.md`, a draft-cleaning method and a copula rule in the docs skill.
+- Ideas from eight design and writing skill repositories (credit in `THIRD_PARTY_NOTICES.md`): page budgets, a mirror test and a redesign audit in `design-plan.md`, no nested cards and stat-card shape in `refuse.md`, the entrance rule narrowed to the hero plus one or two groups, the remove test and defect check in `diagrams/choosing.md`, stagger, overlap and hold timings in `motion.md`, a draft-cleaning method and a copula rule in the docs skill.
 - Design canon: `frontend/interfaces/design-canon.md` distils books, free guides and designers' writing (type measure and scale, space and grid, colour and shadow, honest interface, restraint) into rules, each marked read, second-hand or memory. Many designers' pages were unreachable in the research round, so several are memory only; the page says so. The deal can no longer be quietly overridden: a palette that seems wrong for the subject is raised with the user.
 - Kind, copy first and the deal, after the taste-skill project: `frontend/interfaces/kinds-and-deal.md` (seven kinds that set what leads and whether effects are allowed, copy before markup, screens, at most three fix rounds) and `frontend/scripts/deal.py` (deals character, direction, hero layout, a contrast-checked palette, a type pairing and moments from lists, with a history so consecutive pages differ). The page-level rules are untested beyond one run.
 - Character and colour: `tabby/references/color-and-character.md` (character from the subject, colour science, strategies and the marketing evidence with its limits), `frontend/scripts/palette.py` (OKLCH palette from a hue and a strategy, contrast-checked, writes `design.md` or diagram `theme`), `frontend/scripts/compose.py` (abstract and geometric SVG art: bauhaus, fields, arcs, lines), and `concept.md` now asks for a character first and lists 14 directions as a list (geometric, colour field, blueprint, art deco and others added; playful is no longer the unspoken default).

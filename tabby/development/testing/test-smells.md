@@ -1,6 +1,6 @@
 # Testing smells
 
-Rules from the books, read this round: keep control flow (an `if`, a loop) out of a test so it is obvious on inspection; do not treat coverage as a goal, it shows that lines ran and not that anything was checked; a mock-call assertion couples the test to the implementation, so prefer a small fake and a state assertion; fix a failing test within minutes or the suite loses its value; test the failure paths by injecting errors, not only the happy one; and mostly small tests (one process, no sleeps, no network), a few medium, very few end to end (*Software Engineering at Google* chapter 11, Cosmic Python chapter 3). The rest of this page is the smell list.
+Rules from the books: keep control flow (an `if`, a loop) out of a test so it is obvious on inspection; do not treat coverage as a goal, it shows that lines ran and not that anything was checked; a mock-call assertion couples the test to the implementation, so prefer a small fake and a state assertion; fix a failing test within minutes or the suite loses its value; test the failure paths by injecting errors, not only the happy one; and mostly small tests (one process, no sleeps, no network), a few medium, very few end to end (*Software Engineering at Google* chapter 11, Cosmic Python chapter 3). The rest of this page is the smell list.
 
 Same format as [code-smells.md](../code/code-smells.md): the smell, `→`, the fix. The rules are in [testing-basics-and-fixtures.md](testing-basics-and-fixtures.md).
 

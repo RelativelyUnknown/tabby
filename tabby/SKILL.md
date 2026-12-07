@@ -22,7 +22,7 @@ A named file, a question or a one-line fix needs no leaf. Otherwise read at most
 
 - A bug, failing or flaky test, red CI, crash or wrong output: `workflow/debugging.md`; a test that fails sometimes also `testing/flaky-tests.md` (measure the failure rate, name the cause, no sleeps or retries).
 - Code that takes a URL, file path or name, upload, SQL or shell input, password or token, or handles a secret: `code/input-and-secrets-security.md`.
-- Code that decides something (permission, price, discount, parser, state transition) and its tests: `testing/proof-based-testing.md`. State what must be allowed and refused, pin both sides of every boundary, take expected values from the spec, and break the function once on purpose to see a test fail.
+- Code that decides something (permission, price, discount, parser, state transition) and its tests: `testing/proof-based-testing.md`. State what must be allowed and refused, pin both sides of every boundary, take expected values from the spec, and break the function once on purpose to see a test fail. A journey through the real entry point (HTTP, CLI, browser): `testing/end-to-end-tests.md` (a few critical journeys, state set up through the API, role-based locators, no sleeps).
 - A rule, format, rate or literal that would live in more than one file: `architecture/coupling-and-connascence.md`. One definition; the reply says where it lives.
 - A layer or package boundary in the request ("the domain must not import the web layer"): `architecture/architecture-fitness-functions.md`, and add an automated check (an import-linter contract or a test over imports). A comment or a sentence does not keep a rule.
 - A record with a status, flags or optional fields, or functions that move it between states: `architecture/parse-dont-validate.md`. Make invalid combinations impossible to build in one place.
@@ -46,6 +46,7 @@ By kind of project (`project-kind-detection.md` names it; read only its line, an
 - **native extension**: `library/native/native-overview.md`, `native-extension-architecture.md`, `native-ci-wheels.md`, `smells.md`.
 - **HTTP service**: `application/service-smells.md`, `application/apis/http/http-service-design.md`, then `fastapi-services.md` or `django-services.md`; `application/apis/shared/api-security-owasp.md`; `application/shared/` pages (`settings-and-secrets.md`, `database-and-migrations.md`, `logging-metrics-tracing.md`, `deployment-and-containers.md`, `async-io-and-patterns.md`).
 - **worker or scheduler**: `application/service-smells.md`, `application/shared/retries-timeouts-circuit-breakers.md`.
+- **CI, deploys, environments**: `application/shared/ci-cd-and-environments.md` (pipeline shape, one image promoted, migrations and rollbacks, scheduled jobs, when infrastructure as code is worth it) and `application/shared/local-dev-environment.md` (two-command setup, Compose services, `.env.example`, seed data).
 
 Review, docs, diagrams and frontend work have their own skills; they run when the user asks for them, and share `references/taste-and-tone.md`.
 

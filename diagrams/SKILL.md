@@ -25,3 +25,7 @@ Never miss:
 Needs: Node 22 for the builders; Playwright Chromium to render and to check motion; ffmpeg only for video. Ask before installing any of them; if one is missing, say what was not checked. Playwright is the Node package: run the renderer or `check-motion.mjs` to find out (they say when it is missing); Python's `import playwright` failing says nothing about it.
 
 Defaults come from `## Tabby` or `## Python defaults` in AGENTS.md. Ask only what is still unknown, and for a vague request ("draw our architecture") propose first: the one thing the picture says, who reads it and the type, as in `../tabby/references/ask.md`; restate in a line and go. A screen, dashboard, template or docs site is the `frontend` skill, not this one.
+
+## Full sources
+
+`reference-library/diagram-design/` holds the full guide for about 70 diagram types, verbatim (see its README). Open the one for the type being drawn when `diagrams/types.md` is not enough, and say which.

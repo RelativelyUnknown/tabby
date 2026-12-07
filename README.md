@@ -9,6 +9,8 @@
 Agent skills for code, tests, reviews, docs, diagrams and animation, all held to the rules of a careful senior engineer.<br>
 Finds the cause before the fix. Reuses before it writes. Keeps the diff small. Never edits a test to get green.</p>
 
+<p align="center"><em>Python first. The rules, reviews, docs, diagrams and interface pages are written so the lessons carry to other languages and to the rest of a software project; nothing here adds a second language's toolchain.</em></p>
+
 <p align="center">
   <img src="https://img.shields.io/badge/Claude%20Code-plugin-7c5cd6?style=flat-square" alt="Claude Code plugin">
   <img src="https://img.shields.io/badge/OpenCode-skills-7c5cd6?style=flat-square" alt="OpenCode skills">
