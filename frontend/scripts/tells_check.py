@@ -4,7 +4,7 @@
     python3 tells_check.py <file or folder> [...]      a design.md in the list has its `colors:` front matter checked too
 
 FAIL (exit 2): text pairs under 4.5:1 in a `:root` token block, gradient text, `outline: none` with no `:focus-visible` rule.
-WARN: three or more tables, repeated equal three-column grids, a whole page with no image, SVG or icon, or with no transition or animation, `transition: all`, Inter as the only family, caps tracked eyebrows, one radius on everything, 01/02/03 numbering.
+WARN: an <img> without alt, width or height, three or more tables, repeated equal three-column grids, a whole page with no image, SVG or icon, or with no transition or animation, `transition: all`, Inter as the only family, caps tracked eyebrows, one radius on everything, 01/02/03 numbering.
 A warning is a decision to defend in the brief, not a ban. Judgment (hierarchy, fit, voice) is not here; look at the page.
 """
 import pathlib
@@ -84,6 +84,9 @@ def check(path):
         f.append(("WARN", str(path), "three or more <table>s: keep the lookups, give the rest another shape (refuse.md, Sameness of structure)"))
     if len(re.findall(r"grid-template-columns\s*:\s*(?:repeat\(\s*3\s*,\s*(?:1fr|minmax)|1fr\s+1fr\s+1fr)", text)) >= 2:
         f.append(("WARN", str(path), "two or more equal three-column grids: vary the layout between sections"))
+    bare = [t for t in re.findall(r"<img\b[^>]*>", text, re.I) if not re.search(r"(?<![\w-])alt\s*=", t, re.I) or not re.search(r"(?<![\w-])width\s*=", t, re.I) or not re.search(r"(?<![\w-])height\s*=", t, re.I)]
+    if bare:
+        f.append(("WARN", str(path), f"{len(bare)} <img> without alt, width or height: the page jumps while it loads and a screen reader skips it"))
     if re.search(r"transition\s*:\s*all\b", text):
         f.append(("WARN", str(path), "transition: all; name the properties that animate"))
     if re.search(r"text-transform\s*:\s*uppercase", text) and re.search(r"letter-spacing\s*:\s*0?\.(1|15|2)\d*em", text):

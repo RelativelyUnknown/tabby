@@ -52,8 +52,8 @@ Tables, grids of equal cards and bullet stacks are what a model builds whenever 
 ## Motion
 
 - The same large fade-and-rise on every section, or one that moves text while it is read. A small entrance on the hero and one or two groups lower down is expected (`visuals-and-motion.md`); having no motion at all is the opposite failure.
-- A page with no logo, image, illustration or icon at all, a text-only hero called minimal, or stock-style abstract blobs.
-- Pulsing status dots, blinking cursors, marquees, bounce or elastic easing.
+- Photos that show nothing about the subject (smiling people at laptops), or one that stands in for a customer. A page with no logo, image, illustration or icon at all, a text-only hero called minimal, or stock-style abstract blobs.
+- Pulsing status dots, blinking cursors, marquees, bounce or elastic easing (a playful character may overshoot slightly on hover, nowhere else).
 - Infinite animations that ignore `prefers-reduced-motion` (c).
 
 ## Copy

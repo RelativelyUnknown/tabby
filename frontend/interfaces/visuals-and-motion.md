@@ -14,9 +14,19 @@ Each page section that makes a claim shows it. Pick, in this order:
 
 1. **The product itself.** A screenshot of the real UI (`../assets/interfaces/shoot.mjs` makes one at 390, 768 and 1280 px), in a plain frame, cropped to the part that matters. For a page that is not built yet, a drawn mock of one screen in HTML and CSS, marked as a mock.
 2. **A diagram or chart** from the `diagrams` skill in the same look (it reads `design.md`).
-3. **An inline SVG illustration** you draw: a few shapes in the palette, one idea, no people, no stock-style blobs. Simple geometric shapes tied to the subject (jars and shelves for Pantry) beat a generic abstract.
-4. **Icons** from one set (Tabler, MIT), one stroke width, 20 to 24 px, next to a heading or a list item; not in coloured circles on every card.
-5. **A photograph** only when the user supplies one or says to use a licensed source (Unsplash and Pexels licences allow use without attribution; check each image's page). Never hot-link; save it, compress it, give it `width`, `height`, `alt` and `loading="lazy"` below the fold.
+3. **Abstract or geometric art** for refined, abstract or bold characters: `python3 scripts/compose.py bauhaus|fields|arcs|lines --design design.md --seed N > art.svg`, in the page palette, as the hero visual or a section ground.
+4. **An inline SVG illustration** you draw: a few shapes in the palette, one idea, no people, no stock-style blobs. Simple geometric shapes tied to the subject (jars and shelves for Pantry) beat a generic abstract.
+5. **Icons** from one set (Tabler, MIT), one stroke width, 20 to 24 px, next to a heading or a list item; not in coloured circles on every card.
+6. **A photograph**, when the subject is physical or human (food, places, people at work, products) and a photo says more than a drawing. Use `scripts/fetch_image.py` (below). Prefer the user's own photos; then a licensed source.
+
+### Finding photos
+
+`python3 scripts/fetch_image.py search "<a specific subject, not a mood>" --source wikimedia --out img/candidates --landscape` downloads up to three candidates and prints their author and licence. Open them (Read the file), keep the one that fits with `keep <file> --as img/hero.jpg --alt "<what it shows>"`, and put the credit in the page footer. Sources: Wikimedia Commons needs no key and is the default when none is set (only CC0, public domain, CC BY and CC BY-SA files are kept; it rate-limits, and the script waits and retries). Unsplash (`--source unsplash`, `UNSPLASH_ACCESS_KEY`) and Pexels (`--source pexels`, `PEXELS_API_KEY`) usually have a better selection and need a free key (not run here); use one only if the user already has it, and never ask them to paste it in chat. With no key and no result worth using, say so and leave a labelled placeholder.
+
+- Search for the real subject ("jars on a pantry shelf"), not "happy people" or "technology". Stock-photo people smiling at laptops are the same tell as a gradient.
+- Look at the image before keeping it: right subject, no visible brand or text you cannot use, no face the page implies is a customer. A photo is atmosphere or evidence of the subject, never a testimonial.
+- Resize to about twice the displayed width, compress (about 200 KB for a hero), `width`, `height`, `alt`, `loading="lazy"` below the fold, and an `object-fit` crop that keeps the subject. A dark page needs a photo that sits on it: tint or dim it, or use a dark-toned one.
+- Credit what the licence asks (CC BY and CC BY-SA need author, licence and a link) and the courtesy credit for Unsplash and Pexels, in one footer line rather than a caption under each picture. `img/credits.json` lists them. Check the source's current terms before a commercial launch; they were not checked when this page was written.
 
 A hero has one visual, not a gradient behind text. If you have none of the above, say so in the reply and leave a labelled placeholder box of the right size. Do not ship a text-only hero and call it minimal.
 
@@ -32,7 +42,7 @@ Subtle motion is part of the design, and a page with none feels dead. Use these,
 - **State changes** (accordion, tab, menu, toast, loading skeleton) transition their change; they never snap.
 - **One signature moment** at most: a number that counts up once, a line that draws, a screenshot that slides in. Not several.
 
-Rules: things that move (an entrance, a lift) animate `transform` and `opacity` only, and colour, border or shadow may ease on hover; never `transition: all`; nothing loops except a spinner while loading; everything under `@media (prefers-reduced-motion: reduce)` becomes instant and still. A scroll effect must not block reading or move text while it is being read.
+Rules: things that move (an entrance, a lift) animate `transform` and `opacity` only, and colour, border or shadow may ease on hover; never `transition: all`; nothing loops except a spinner while loading, or the one dealt effect of a software, gaming, tech or studio page (a looping film or scene), which has a pause control; everything under `@media (prefers-reduced-motion: reduce)` becomes instant and still. A scroll effect must not block reading or move text while it is being read.
 
 ```css
 .js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .4s ease-out, transform .4s ease-out; transition-delay: calc(var(--i, 0) * 70ms); }

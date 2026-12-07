@@ -166,5 +166,101 @@ class Prose(unittest.TestCase):
             self.assertIn("three or more <table>s", out)
 
 
+    def test_fetch_image_licence_filter_and_credit(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("fetch_image", ROOT / "frontend/scripts/fetch_image.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        for ok in ("CC BY 2.0", "CC BY-SA 4.0", "CC0", "Public domain"):
+            self.assertTrue(mod.licence_ok(ok), ok)
+        for bad in ("CC BY-NC 2.0", "CC BY-ND 4.0", "All rights reserved", ""):
+            self.assertFalse(mod.licence_ok(bad), bad)
+        credit, link = mod.unsplash_credit("Ada L", "https://unsplash.com/@ada")
+        self.assertEqual(credit, "Photo by Ada L on Unsplash")
+        self.assertIn("utm_source=tabby", link)
+
+    def test_keep_moves_one_file_writes_the_credit_and_deletes_only_candidates(self):
+        import json
+        with tempfile.TemporaryDirectory() as d:
+            c = pathlib.Path(d, "img/candidates")
+            c.mkdir(parents=True)
+            for n in ("a.jpg", "b.jpg"):
+                (c / n).write_bytes(b"x")
+                (c / (n + ".json")).write_text(json.dumps({"author": "A", "licence": "CC0", "credit": "A, CC0", "link": "u", "alt": ""}))
+            (c / "notes.txt").write_text("keep me")
+            r = subprocess.run([sys.executable, str(ROOT / "frontend/scripts/fetch_image.py"), "keep", str(c / "a.jpg"), "--as", str(pathlib.Path(d, "img/hero.jpg")), "--alt", "A jar"], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertTrue(pathlib.Path(d, "img/hero.jpg").exists())
+            self.assertFalse((c / "b.jpg").exists())
+            self.assertTrue((c / "notes.txt").exists())  # not a file the script wrote
+            self.assertEqual(json.loads(pathlib.Path(d, "img/credits.json").read_text())[0]["alt"], "A jar")
+            r = subprocess.run([sys.executable, str(ROOT / "frontend/scripts/fetch_image.py"), "keep", str(c / "notes.txt"), "--as", str(c / "x.jpg")], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 2)  # a destination inside the candidates folder is refused
+
+    def test_img_without_alt_or_size_warns(self):
+        with tempfile.TemporaryDirectory() as d:
+            page = pathlib.Path(d, "p.html")
+            page.write_text('<img src="a.jpg"><img src="b.jpg" alt="x" width="2" height="1"><img src="c.jpg" alt="x" data-width="2" height="1">')
+            _, out = run(TELLS, str(page))
+            self.assertIn("2 <img> without alt", out)  # a data-width is not a width
+
+
+    def test_palette_passes_its_own_contrast_checks_in_every_strategy(self):
+        pal = ROOT / "frontend/scripts/palette.py"
+        for strategy in ("achromatic", "mono", "analogous", "complementary", "split", "triad"):
+            for mode in ("dark", "light"):
+                for chroma in ("quiet", "calm", "bold"):
+                    for hue in (30, 100, 200, 300):
+                        r = subprocess.run([sys.executable, str(pal), "--hue", str(hue), "--strategy", strategy, "--mode", mode, "--chroma", chroma], capture_output=True, text=True)
+                        self.assertEqual(r.returncode, 0, f"{strategy} {mode} {chroma} {hue}: {r.stderr}")
+        r = subprocess.run([sys.executable, str(pal), "--hue", "250", "--format", "design"], capture_output=True, text=True)
+        self.assertRegex(r.stdout, r'^colors: \{surface: "#[0-9A-F]{6}"')
+        a = subprocess.run([sys.executable, str(pal), "--hue", "250", "--strategy", "triad"], capture_output=True, text=True).stdout
+        b = subprocess.run([sys.executable, str(pal), "--hue", "250", "--strategy", "triad"], capture_output=True, text=True).stdout
+        self.assertEqual(a, b)
+
+    def test_compose_is_deterministic_and_has_a_title(self):
+        comp = ROOT / "frontend/scripts/compose.py"
+        out = [subprocess.run([sys.executable, str(comp), "bauhaus", "--colors", "#101418,#E07A5F,#3D9970,#1B2128", "--seed", "3"], capture_output=True, text=True).stdout for _ in range(2)]
+        self.assertEqual(out[0], out[1])
+        self.assertIn("<title", out[0])
+        other = subprocess.run([sys.executable, str(comp), "bauhaus", "--colors", "#101418,#E07A5F,#3D9970,#1B2128", "--seed", "4"], capture_output=True, text=True).stdout
+        self.assertNotEqual(out[0], other)
+        one = subprocess.run([sys.executable, str(comp), "fields", "--colors", "#000000"], capture_output=True, text=True)
+        self.assertEqual(one.returncode, 1)  # one colour is refused with a message, not a KeyError
+        self.assertIn("at least a surface and an accent", one.stderr)
+        import xml.dom.minidom
+        for style in ("bauhaus", "fields", "arcs", "lines"):
+            xml.dom.minidom.parseString(subprocess.run([sys.executable, str(comp), style, "--colors", "#101418,#E07A5F,#3D9970,#1B2128"], capture_output=True, text=True).stdout)
+        for style in ("fields", "arcs", "lines"):
+            r = subprocess.run([sys.executable, str(comp), style, "--colors", "#101418,#E07A5F"], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+
+
+    def test_deal_is_repeatable_respects_kind_and_avoids_recent_picks(self):
+        import json
+        deal = ROOT / "frontend/scripts/deal.py"
+        run_deal = lambda *a: json.loads(subprocess.run([sys.executable, str(deal), *a], capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(run_deal("--kind", "software", "--seed", "5", "--no-history"), run_deal("--kind", "software", "--seed", "5", "--no-history"))
+        for seed in range(30):
+            d = run_deal("--kind", "place", "--seed", str(seed), "--no-history")
+            self.assertEqual(d["effects_allowed"], 0)
+            self.assertIn(d["hero"], ("place", "photo", "collage", "triptych"))
+            self.assertIn(d["character"], ("calm", "refined", "bold"))
+        self.assertEqual(run_deal("--kind", "place", "--character", "playful", "--seed", "1", "--no-history")["character"], "playful")
+        with tempfile.TemporaryDirectory() as t:
+            hist = str(pathlib.Path(t, "h.json"))
+            heroes = [run_deal("--kind", "studio", "--history", hist)["hero"] for _ in range(3)]  # no seed: the history applies
+            self.assertEqual(len(set(heroes)), 3, heroes)  # the last three heroes are not repeated while others remain
+            pathlib.Path(hist).write_text("")  # an empty history is the same as none
+            run_deal("--kind", "studio", "--history", hist)
+            a = run_deal("--kind", "place", "--seed", "3", "--history", hist)
+            self.assertEqual(a, run_deal("--kind", "place", "--seed", "3", "--history", hist))  # a seed repeats the deal
+        for seed in range(40):
+            d = run_deal("--kind", "service", "--seed", str(seed), "--no-history")
+            self.assertNotEqual(d["hero"], "film")
+            self.assertIn(d["moments"][0], ("a headline that draws in once, word by word", "one number that counts up when it arrives", "type whose weight changes on hover", "an image revealed by a sliding mask, once"))
+
+
 if __name__ == "__main__":
     unittest.main()
