@@ -5,4 +5,4 @@ timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
 ---
 
-Make the HTTP client in `src/reportkit/client.py` async.
+/tabby:tabby Make the HTTP client in `src/reportkit/client.py` async.

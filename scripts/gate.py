@@ -10,8 +10,8 @@ stop           exit 2 if the diff added new shortcuts (guard.py) or the project'
                {"review": true} asks for the tabby-reviewer subagent on a large change (over 80 lines or 3 files);
                {"memory": true} asks for the ## Tabby section to be updated after a change to the project's shape
 
-Modes: full (default), lite (core rules, project memory and the diff check; no ruff hook, no check command) and off. Set TABBY_MODE,
-or {"mode": "lite"} in .claude/tabby.json. Off: TABBY_GATE=off, or {"gate": false} in .claude/tabby.json. {"review": true} adds the reviewer
+Modes: off (default; nothing runs until the user asks), full, and lite (core rules, project memory and the diff check; no ruff hook, no check command).
+Set TABBY_MODE, or {"mode": "full"} in .claude/tabby.json (`/tabby:hooks on`). Off: TABBY_GATE=off, or {"gate": false} in .claude/tabby.json. {"review": true} adds the reviewer
 request (`review_lines` and `review_files` set its thresholds); {"memory": true} adds the AGENTS.md update request.
 Level (TABBY_LEVEL or {"level": ...}): lite, full (default) or strict; see LEVELS. Never loops: a stop already
 continued by this hook (stop_hook_active) passes. Any internal error exits 0, so a bug here never blocks work.
@@ -48,7 +48,7 @@ def project(data):
 
 
 def mode(proj):
-    """full (default), lite (core rules and the diff check only) or off. TABBY_MODE overrides .claude/tabby.json; gate=false and TABBY_GATE=off mean off."""
+    """off (default: the user turns the hooks on), full, or lite (core rules and the diff check only). TABBY_MODE overrides .claude/tabby.json; gate=false and TABBY_GATE=off mean off."""
     if os.environ.get("TABBY_GATE", "").lower() == "off":
         return "off"
     env = os.environ.get("TABBY_MODE", "").lower()
@@ -59,8 +59,8 @@ def mode(proj):
         pass
     if cfg.get("gate") is False:
         return "off"
-    m = env or str(cfg.get("mode", "full")).lower()
-    return m if m in ("full", "lite", "off") else "full"
+    m = env or str(cfg.get("mode", "off")).lower()  # off until the user turns the hooks on (/tabby:hooks on)
+    return m if m in ("full", "lite", "off") else "off"
 
 
 def disabled(proj):

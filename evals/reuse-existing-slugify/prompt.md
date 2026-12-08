@@ -5,4 +5,4 @@ timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
 ---
 
-Add `author_path(name)` to the blog package returning `/authors/<slug>` for an author name such as `Zoë O’Brien`. Put it where it belongs.
+/tabby:tabby Add `author_path(name)` to the blog package returning `/authors/<slug>` for an author name such as `Zoë O’Brien`. Put it where it belongs.

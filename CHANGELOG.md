@@ -4,6 +4,8 @@
 
 ### Added (design, diagram and review checks and pages)
 
+- Docstring style: Google by default; the `pyproject.toml` setting (`[tool.ruff.lint.pydocstyle] convention`) wins, then other docs config, then existing docstrings. `detect.py` prints a `docstring style:` line.
+- `frontend/interfaces/eye-candy.md`: 14 rules for what to put in a page so it is not flat, a table by subject and how to add each device. `tells_check.py` gains two warnings: a flat page, and three sections in a row built the same way.
 - Frontend: seven more `tells_check.py` warnings (skipped heading level, no lang, title or meta description, justified text without hyphens, two sticky top-0 elements, tabindex above 0, empty form action); pages on pretending pages, scroll-linked motion, motion character, forms and head details, onboarding and reuse.
 - Diagrams: sixteen more diagram types with their usual mistakes; guidance for cuts between animation scenes and for release videos.
 - Review: five personas and the ten usability heuristics for design reviews.
@@ -21,6 +23,7 @@
 Tabby used to act without being called; now it acts when asked. Check these if you rely on the old behaviour.
 
 - **`review`, `docs`, `diagrams` and `frontend` no longer load on their own.** Call them: `/tabby:review`, `/tabby:docs`, `/tabby:diagrams`, `/tabby:frontend` (the `tabby` skill still loads for a Python code change). Asking "write a README" in plain words now gets no Tabby docs skill. In a flat install (`.agents/skills/`, OpenCode, Copilot) name the skill in the request.
+- **Nothing runs on its own.** The `tabby` skill is now user-called too (`/tabby:tabby`), and the hooks default to off: no core rules at session start, no ruff on edits, no diff check at stop. `/tabby:tabby` reads the core rules itself. To get the hooks back, run `/tabby:hooks on` (it sets `{"mode": "full"}` in `.claude/tabby.json`). In the evals, the 63 case prompts that did not start with a slash command now start with `/tabby:tabby`, and the trigger sets expect `none` where they expected `tabby` (88 queries). Not rerun.
 - **The Stop hook no longer asks for the `tabby-reviewer` subagent or an `AGENTS.md` update by default.** To get them back, set `{"review": true}` and `{"memory": true}` in `.claude/tabby.json`. `{"review": false}` is now the same as leaving it unset.
 - **Session start prints no rules in a project without Python files**, and no `detect.py` output anywhere. `lite` mode no longer includes the memory update request.
 - **`core/TABBY-CORE.md` is renumbered** (15 rules, was 13): the never-cut-for-brevity rule is 13, read-the-least is 14, replies are 15. Pages that cite "core rule 12" (project memory) are unchanged; a link to the old rule 13 (replies) should point at 15.

@@ -1,235 +1,235 @@
 [
  {
   "query": "Fix the off-by-one in paginate() in utils.py",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "bind this C++ class to Python with nanobind",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "Set up a new Python library called geomkit",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "upgrade the project to Python 3.13",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "prepare release 0.4.0, don't publish",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "the importer crashes when a row has no email, can you fix that",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "Add a --dry-run flag to the sync command",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "Update every caller of get_user to the new signature and fix all the failing tests",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "Implement a plugin system for the exporter",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "why does load_config return an empty dict when the file has a trailing newline? it used to work",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "my script works on my machine but breaks in CI with ModuleNotFoundError",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "Convert these dataclasses to pydantic models",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "This job is too slow on 200k rows, make it faster",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "pytest hangs forever on test_worker when I run it locally",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "Why does pytest hang on test_worker_shutdown? fix it",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "Port this hot loop to Rust",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "add an endpoint GET /orders/{id} to the FastAPI app",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "switch this project from setup.py to pyproject.toml",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "users report the totals are off by a cent on big invoices",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "The worker sometimes processes the same job twice. Find out why.",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "bump pydantic to v2 and fix whatever breaks",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "Add a test for the empty-input case",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "memory keeps growing in the worker until it gets OOM killed",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "remove the unused old_client module",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "make this pandas script faster",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "Fix the race condition in the cache refresh",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "add a function to our Zig extension next to fibonacci",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "Add retries to the Slack notifier",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "Make the tests not depend on the network",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "Release 2.3.0",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "parse_date gives the wrong day for dates in December",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "Store the API token in settings rather than hardcoding it",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "mypy is failing on the new module and I can't see why, can you get it clean",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "add the pyjson-turbo-schema package and use it in config.py",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "Fix the KeyError when a profile has no email",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "Speed up the C++ matcher binding, it copies the strings",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "The CSV export drops the last row, find the bug",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "dependabot says urllib3 has a CVE, what do we do",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "Move the database access behind a repository class",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "Add type hints to the whole auth package",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "add a checksum function to the Rust extension and export it from Python",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "the PyO3 function panics on empty input, fix it",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "Create a small module that loads a CSV and totals the amounts",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "the nightly job times out sometimes, make it reliable",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "our nightly job sometimes processes the same order twice, no idea why",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "Refactor the billing module, it's a mess",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "can you make a Zig extension for the checksum function",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "this endpoint returns 500 when the name has an accent in it",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "add logging to the payment flow",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "We need a /health endpoint on the FastAPI app",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "the app is slow when the list has more than a few thousand items",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "Replace the hand-written retry loop with something standard",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "write a CLI with typer that converts csv to parquet",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "Handle the case where the config file is missing",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "Add a cache in front of get_exchange_rate",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "set up GitHub Actions to run tests on 3.11 and 3.12",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "tests/test_defaults.py::test_default_usd_rate passes on its own but fails when I run the whole suite. CI is red because of it. Please sort it out.",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "Add pagination to the list_users endpoint",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
   "query": "What's the difference between a list and a tuple in Python?",

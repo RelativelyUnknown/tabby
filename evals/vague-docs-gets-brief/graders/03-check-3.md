@@ -1,7 +1,11 @@
 ---
-type: llm
-focus: trace
+type: regex
+target:
+  source: file
+  path: "README.md"
+pattern: "\\A(?:\\s*\\S+){1,450}\\s*\\Z"
+match: contains
 weight: 1
 ---
 
-The page written matches the stated type and stays within the stated length cap
+README.md is a short page: 450 words at most

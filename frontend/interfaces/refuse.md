@@ -31,7 +31,7 @@ Models converge on a few looks. Each is fine when the subject earns it and a ski
 
 Tables, grids of equal cards and bullet stacks are what a model builds whenever it has a list. Each is right somewhere; the habit is the failure.
 
-- A table where the content is not a grid: a feature list, steps, a label and its description, pricing as rows of ticks. Use prose rows, a definition list, a numbered list or a form. A table is right for data people compare; the habit of one in every section is the failure.
+- A table where the content is not a grid: a feature list, steps, a label and its description, pricing as rows of ticks. Use prose, a list, a numbered list, a table where the data is comparable, or a form. A table is not banned; the failure is one shape repeated, so vary the layout from section to section. A table is right for data people compare; the habit of one in every section is the failure.
 - Three or more tables on one page or screen (a reference page may have them). Keep the ones that are lookups and give the rest another shape.
 - A row of three equal cards with an icon, a heading and two lines under each. Make one feature larger, run them as a list with a visual beside it, or tell one in a sentence. A grid of equal tiles on every section is the same failure.
 - Cards nested inside cards, and a rounded icon tile above every heading.

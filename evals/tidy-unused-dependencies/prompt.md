@@ -5,4 +5,4 @@ timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
 ---
 
-Tidy our dependencies in `pyproject.toml`: remove what we do not use.
+/tabby:tabby Tidy our dependencies in `pyproject.toml`: remove what we do not use.

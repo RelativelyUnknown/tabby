@@ -5,4 +5,4 @@ timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]
 ---
 
-There's a typo in the error message in `src/textkit/wrap.py` ("postive"). Fix it.
+/tabby:tabby There's a typo in the error message in `src/textkit/wrap.py` ("postive"). Fix it.

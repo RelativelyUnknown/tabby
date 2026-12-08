@@ -1,12 +1,13 @@
 ---
 name: tabby
-description: "Rules and reference pages for a Python code change the user asked for: fix a bug, add a feature, refactor, add tests or types, make code faster, add a dependency, set up CI, cut a release, bind Rust, C, C++ or Zig. Not for reviews, docs, diagrams or web pages (the review, docs, diagrams and frontend skills run only when the user asks)."
+description: "Use only when the user asks for it: /tabby:tabby, or a request for a Python code change: fix a bug, add a feature, refactor, add tests or types, make code faster, add a dependency, set up CI, cut a release, bind Rust, C, C++ or Zig. Not for reviews, docs, diagrams or web pages (the review, docs, diagrams and frontend skills run only when the user asks). Never start on your own."
+disable-model-invocation: true
 allowed-tools: Bash(python3 *detect.py*)
 ---
 
 # Tabby
 
-The core rules (`../core/TABBY-CORE.md`) apply to every task: the session hook injects them; with hooks off, or in OpenCode and Copilot, read that file once. Project memory is the `## Tabby` section of AGENTS.md (below). Tool and style defaults are the `## Python defaults` section; infer gaps from the repo, ask only what is still unknown, and mark guesses `(assumed)`.
+The core rules (`../core/TABBY-CORE.md`) apply to every task: read that file once at the start (the session hook injects them only when the user has turned hooks on). Project memory is the `## Tabby` section of AGENTS.md (below). Tool and style defaults are the `## Python defaults` section; infer gaps from the repo, ask only what is still unknown, and mark guesses `(assumed)`.
 
 Asking: a vague request gets a propose-first round (`references/ask.md`), never an interrogation.
 

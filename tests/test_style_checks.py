@@ -103,6 +103,23 @@ class Tells(unittest.TestCase):
         (d / "design.md").write_text('---\ncolors: {surface: "#ffffff", ink: "#14171f"}\n---\nText\n')
         self.assertEqual(run(TELLS, str(d / "design.md"))[0], 0)
 
+    def test_same_shape_sections_flat_page_and_mismatched_diagram_accent_warn(self):
+        d = pathlib.Path(tempfile.mkdtemp())
+        (d / "d.svg").write_text("<svg><style>:root{--accent:#2F5BEA}</style></svg>")
+        head = "<!doctype html><html lang=en><head><title>t</title><meta name=description content=d><style>:root{--accent:#83609D}%s</style></head><body><main><h1>a</h1>%s</main></body></html>"
+        sec = "<section><h2>x</h2><ul><li>a</li></ul></section>"
+        bad = head % ("", sec * 3 + '<img src="d.svg" alt=x width=1 height=1>')
+        (d / "bad.html").write_text(bad)
+        _, out = run(TELLS, str(d / "bad.html"))
+        self.assertIn("built the same way", out)
+        self.assertIn("flat page", out)
+        self.assertIn("uses accent #2F5BEA", out)
+        ok = head % (".c{box-shadow:0 2px 8px #0003}", sec + "<section><h2>y</h2><table></table></section>" + sec + '<img src="d.svg" alt=x width=1 height=1>')
+        (d / "ok.html").write_text(ok.replace("#83609D", "#2F5BEA"))
+        _, out = run(TELLS, str(d / "ok.html"))
+        for gone in ("built the same way", "flat page", "uses accent"):
+            self.assertNotIn(gone, out)
+
 
 class Prose(unittest.TestCase):
     def doc(self, text):

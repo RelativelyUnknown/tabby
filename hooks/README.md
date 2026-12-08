@@ -1,6 +1,6 @@
 # hooks
 
-The quality gate of the Tabby plugin for Claude Code: three small scripts that run on their own and check what the agent did. They are on by default. `/tabby:hooks` shows or changes whether they run. OpenCode and Copilot have no plugin hooks; see "Other tools" below.
+The quality gate of the Tabby plugin for Claude Code: three small scripts that run on their own and check what the agent did. They are off until you run `/tabby:hooks on`; `/tabby:hooks` shows or changes whether they run. OpenCode and Copilot have no plugin hooks; see "Other tools" below.
 
 **Entry point:** [`SKILL.md`](SKILL.md). The hooks are declared in [`hooks.json`](hooks.json) and all run [`../scripts/gate.py`](../scripts/gate.py), which uses only the standard library.
 

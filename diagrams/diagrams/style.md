@@ -16,6 +16,8 @@ Take the first that exists; a higher one wins over a lower one where they disagr
 4. **A frontend direction** already picked (the table further down).
 5. **The default tokens.**
 
+A picture that goes on a page takes that page's look, so read the page's `--accent`, `--surface` and `--ink` and pass them as `theme` before the first build; the blue default is for a picture with no page. A static picture and its animation share one spec for the layout and `theme`, and sit at the same size and left edge. `tells_check.py` warns when an embedded SVG's accent differs from the page's.
+
 Say which source applied. When a source gives only some keys (an accent but no surface), the builder keeps defaults for the rest. When a colour fails a contrast pair in `check.py`, say so and offer the nearest passing shade; do not change the brand colour silently.
 
 ## design.md

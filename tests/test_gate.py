@@ -26,6 +26,7 @@ class Gate(unittest.TestCase):
         d = pathlib.Path(tempfile.mkdtemp())
         git(d, "init", "-q")
         (d / "a.py").write_text("x = 1\n")
+        self.config(d, "{}")
         git(d, "add", "-A")
         git(d, "commit", "-qm", "init")
         return d
@@ -43,8 +44,10 @@ class Gate(unittest.TestCase):
         self.assertIn("suppression", err)
 
     def config(self, d, text):
+        """Write .claude/tabby.json; the hooks are off until a mode is set, so a test that sets none gets full."""
         (d / ".claude").mkdir(exist_ok=True)
-        (d / ".claude/tabby.json").write_text(text)
+        cfg = {"mode": "full", **json.loads(text)}
+        (d / ".claude/tabby.json").write_text(json.dumps(cfg))
 
     def test_large_change_asks_for_reviewer_once(self):
         d = self.repo()
@@ -58,8 +61,7 @@ class Gate(unittest.TestCase):
 
     def test_review_can_be_turned_off(self):
         d = self.repo()
-        (d / ".claude").mkdir()
-        (d / ".claude/tabby.json").write_text('{"review": false}')
+        self.config(d, '{"review": false}')
         for i in range(5):
             (d / f"m{i}.py").write_text("y = 1\n" * 30)
         self.assertEqual(stop(d, "s4")[0], 0)
@@ -72,8 +74,7 @@ class Gate(unittest.TestCase):
 
     def test_lite_mode_runs_the_diff_check_only(self):
         d = self.repo()
-        (d / ".claude").mkdir()
-        (d / ".claude/tabby.json").write_text('{"mode": "lite"}')
+        self.config(d, '{"mode": "lite"}')
         for i in range(5):
             (d / f"m{i}.py").write_text("y = 1\n" * 30)
         self.assertEqual(stop(d, "s6")[0], 0)  # large, but lite asks for no reviewer
@@ -82,8 +83,7 @@ class Gate(unittest.TestCase):
 
     def test_off_mode_does_nothing(self):
         d = self.repo()
-        (d / ".claude").mkdir()
-        (d / ".claude/tabby.json").write_text('{"mode": "off"}')
+        self.config(d, '{"mode": "off"}')
         (d / "a.py").write_text("x = 2  # type: ignore\n")
         self.assertEqual(stop(d, "s8")[0], 0)
 
@@ -110,8 +110,7 @@ class Gate(unittest.TestCase):
     def test_voice_line_follows_the_setting(self):
         d = self.repo()
         self.assertNotIn("Reply voice", self.start(d))
-        (d / ".claude").mkdir()
-        (d / ".claude/tabby.json").write_text('{"voice": "explain"}')
+        self.config(d, '{"voice": "explain"}')
         self.assertIn("Reply voice: explanatory", self.start(d))
         self.assertIn("Reply voice: terse", self.start(d, voice="terse"))
 
@@ -142,6 +141,16 @@ class Gate(unittest.TestCase):
         (d / "README.md").write_text("hi\n")
         self.assertEqual(self.start(d), "")
         self.assertIn("Tabby core", self.start(self.repo()))
+
+    def test_everything_is_off_until_the_user_turns_it_on(self):
+        d = pathlib.Path(tempfile.mkdtemp())
+        git(d, "init", "-q")
+        (d / "a.py").write_text("x = 1\n")
+        git(d, "add", "-A")
+        git(d, "commit", "-qm", "init")
+        self.assertEqual(self.start(d), "")
+        (d / "a.py").write_text("x = 2  # type: ignore\n")
+        self.assertEqual(stop(d, "off1")[0], 0)
 
     def test_level_line_follows_the_setting(self):
         d = self.repo()

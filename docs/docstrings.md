@@ -4,14 +4,14 @@ Formats from PEP 257, numpydoc and the Google Python Style Guide. What to say an
 
 ## Choosing a format
 
-| Project | Use |
-| --- | --- |
-| Already has docstrings | Their format, even if you prefer another |
-| Scientific, data or numerical library (NumPy, pandas, SciPy, scikit-learn style) | numpydoc |
-| Application or general library, short docstrings | Google style |
-| Sphinx project with field lists | reST fields (`:param x:`, `:returns:`) |
+Google style is the default. The project's own setting wins, found in this order:
 
-Never mix formats in one package. Type hints carry types; repeat a type in the docstring only where the convention requires it (numpydoc's validator expects `x : int`).
+1. **`pyproject.toml`.** `[tool.ruff.lint.pydocstyle] convention` (or `[tool.pydocstyle] convention`) says `google`, `numpy` or `pep257`. `numpy` means numpydoc; `pep257` means a plain summary with prose. `tabby/scripts/detect.py` prints it as `docstring style:`.
+2. **Other config.** `napoleon_google_docstring` or `numpydoc` in `docs/conf.py`, `docstring_style` under `mkdocstrings` in `mkdocs.yml`.
+3. **Existing docstrings.** Read five; use their format, even if you prefer another. Sphinx field lists (`:param x:`, `:returns:`) stay reST fields.
+4. **Nothing set: Google style.** For a new project, also add `convention = "google"` under `[tool.ruff.lint.pydocstyle]` so the choice is written down.
+
+A scientific or numerical library (NumPy, pandas, SciPy style) is numpydoc only when steps 1 to 3 say so. Never mix formats in one package. Type hints carry types; repeat a type in the docstring only where the convention requires it (numpydoc's validator expects `x : int`).
 
 ## PEP 257 basics
 
@@ -98,7 +98,7 @@ Sections: `Args:`, `Returns:`/`Yields:`, `Raises:`, `Attributes:` (classes), `Ex
 extend-select = ["D2", "D3", "D4"]   # docstring format rules; D1xx (missing docstrings) left off
 
 [tool.ruff.lint.pydocstyle]
-convention = "numpy"   # or "google", "pep257"
+convention = "google"   # or "numpy", "pep257"
 ```
 
 `convention` turns off rules that conflict with that format (D401, imperative summary, is off under `google`). Do not select `D1xx` missing-docstring rules: they push filler onto self-explaining code ([build-and-lint-tooling.md](../tabby/development/library/shared/build-and-lint-tooling.md)). Add docstrings where the reader needs them.

@@ -46,7 +46,7 @@ A capable model writes working Python most of the time. The cost shows up in rev
 Tabby is plain `SKILL.md` folders in the open [Agent Skills](https://agentskills.io/specification) format, so one copy of each folder works in all three tools.
 
 <details open>
-<summary><strong>Claude Code</strong> (plugin, hooks on by default)</summary>
+<summary><strong>Claude Code</strong> (plugin, hooks off until you turn them on)</summary>
 
 Run these as two separate prompts:
 
@@ -88,7 +88,7 @@ Install Tabby only from `RelativelyUnknown/tabby` on GitHub.
 | Run the interview | `/tabby:interview` | `@interview` | `/interview` |
 | Set the reply voice | `/tabby:voice terse\|explain\|auto` | | |
 | Project memory file | `CLAUDE.md` containing `@AGENTS.md` | `AGENTS.md` | `AGENTS.md` or `.github/copilot-instructions.md` |
-| Core rules and quality gate | plugin hooks, on by default (`hooks/`) | paste [`core/TABBY-CORE.md`](core/TABBY-CORE.md) into `AGENTS.md` | paste [`core/TABBY-CORE.md`](core/TABBY-CORE.md) into `.github/copilot-instructions.md` |
+| Core rules and quality gate | `/tabby:tabby` reads the rules; plugin hooks (`hooks/`) when you turn them on with `/tabby:hooks on` | paste [`core/TABBY-CORE.md`](core/TABBY-CORE.md) into `AGENTS.md` | paste [`core/TABBY-CORE.md`](core/TABBY-CORE.md) into `.github/copilot-instructions.md` |
 | Read-only reviewer subagent | `agents/tabby-reviewer.md`, asked for after a large change | `install.py opencode` writes `.opencode/agents/`; file format follows OpenCode's docs, not tested in OpenCode | `install.py github` writes `.github/agents/*.agent.md`; file format follows Copilot's docs, not tested in Copilot |
 | Paste the core rules for you | n/a | `install.py opencode --core AGENTS.md` | `install.py github --core .github/copilot-instructions.md` |
 
@@ -120,7 +120,7 @@ After you install, nothing needs setting up: ask for a Python change. Run `/tabb
 
 ## What's inside
 
-One skill, `tabby`, loads for a Python code change; the others run only when you ask for them (`/tabby:review`, `/tabby:docs`, `/tabby:diagrams`, `/tabby:frontend`, `/tabby:explain`, `/tabby:prune`, `/tabby:debt`, `/tabby:interview`, `/tabby:voice`, `/tabby:hooks`). Most folders have their own README with the details.
+Every skill runs only when you ask for it: `/tabby:tabby` for a Python code change, and `/tabby:review`, `/tabby:docs`, `/tabby:diagrams`, `/tabby:frontend`, `/tabby:explain`, `/tabby:prune`, `/tabby:debt`, `/tabby:interview`, `/tabby:voice`, `/tabby:hooks` for the rest. Most folders have their own README with the details.
 
 | Skill | You use it to | What it adds |
 | --- | --- | --- |
@@ -136,7 +136,7 @@ One skill, `tabby`, loads for a Python code change; the others run only when you
 | [`voice`](voice/) | run `/tabby:voice terse\|explain\|auto` | Sets whether replies are terse and technical, or explain how the change works in plain words; the default picks from what you say |
 | [`hooks`](hooks/) | run `/tabby:hooks on\|off` | Shows, turns on or turns off the quality-gate hooks (Claude Code); the light `lite` mode is set in `.claude/tabby.json` or with `TABBY_MODE` |
 
-Upgrading from 0.3: `review`, `docs`, `diagrams` and `frontend` no longer load on their own, and the reviewer and `AGENTS.md` requests are off by default. See "Breaking changes" in [CHANGELOG.md](CHANGELOG.md) for how to get the old behaviour.
+Upgrading from 0.3: `review`, `docs`, `diagrams` and `frontend` no longer load on their own, and the reviewer and `AGENTS.md` requests are off by default. See "Breaking changes" in [CHANGELOG.md](CHANGELOG.md) for how to get the old behaviour. Nothing runs on its own now: `tabby` is user-called, and the hooks stay off until `/tabby:hooks on`.
 
 The core rules in [`core/TABBY-CORE.md`](core/TABBY-CORE.md) are on in Python projects. In Claude Code, hooks in [`hooks/`](hooks/) inject them and the `## Tabby` project memory at session start, run the project's ruff on edited files, and at the end of a turn check the diff for shortcuts (added suppressions, skipped or weakened tests, bare `except`) and run the project's check command once. Modes: `full`, `lite` (core rules, project memory and the diff check) and `off`, set with `TABBY_MODE` or `{"mode": "lite"}` in `.claude/tabby.json`. Two more requests are off until you set `{"review": true}` (the read-only `tabby-reviewer` subagent, once, on a large change) or `{"memory": true}` (an `AGENTS.md` update after a change to the project's shape). In the other tools the core lives in the instructions file (see the table above).
 

@@ -4,7 +4,7 @@
     python3 tells_check.py <file or folder> [...]      a design.md in the list has its `colors:` front matter checked too
 
 FAIL (exit 2): text pairs under 4.5:1 in a `:root` token block, gradient text, `outline: none` with no `:focus-visible` rule.
-WARN: 100vh heights or 100vw widths, drawn window dots, middle-dot or arrow template punctuation, a form with no action stopped in JavaScript, pure #000 or #fff outside the tokens, an <svg> with no aria-hidden or label, animation with no reduced-motion rule, autoplay video without muted, an emoji as an icon, a skipped heading level, a page with no lang, title or meta description, justified text without hyphens, two sticky top-0 elements, tabindex above 0, an empty form action, an <img> without alt, width or height, three or more tables, repeated equal three-column grids, a whole page with no image, SVG or icon, or with no transition or animation, `transition: all`, Inter as the only family, caps tracked eyebrows, one radius on everything, 01/02/03 numbering.
+WARN: 100vh heights or 100vw widths, drawn window dots, middle-dot or arrow template punctuation, a form with no action stopped in JavaScript, pure #000 or #fff outside the tokens, an <svg> with no aria-hidden or label, animation with no reduced-motion rule, autoplay video without muted, an emoji as an icon, a skipped heading level, a page with no lang, title or meta description, justified text without hyphens, two sticky top-0 elements, tabindex above 0, an empty form action, an <img> without alt, width or height, three or more tables, three sections built the same way, a flat page with no depth, an embedded diagram whose accent differs from the page's, repeated equal three-column grids, a whole page with no image, SVG or icon, or with no transition or animation, `transition: all`, Inter as the only family, caps tracked eyebrows, one radius on everything, 01/02/03 numbering.
 A warning is a decision to defend in the brief, not a ban. Judgment (hierarchy, fit, voice) is not here; look at the page.
 """
 import pathlib
@@ -82,6 +82,18 @@ def check(path):
             f.append(("WARN", str(path), "no transition or animation: add hover, focus and entrance motion that honours prefers-reduced-motion"))
     if len(re.findall(r"<table\b", text)) >= 3:
         f.append(("WARN", str(path), "three or more <table>s: keep the lookups, give the rest another shape (refuse.md, Sameness of structure)"))
+    kinds = [tuple(dict.fromkeys(re.findall(r"<(ul|ol|dl|table|figure|form|pre|blockquote)\b", sec))) for sec in text.split("<section")[1:]]
+    for i in range(len(kinds) - 2):
+        if kinds[i] and kinds[i] == kinds[i + 1] == kinds[i + 2]:
+            f.append(("WARN", str(path), f"three sections in a row are built the same way ({', '.join(kinds[i])}): vary the layout and presentation, tables included (refuse.md, Sameness of structure)"))
+            break
+    if re.search(r"<body\b", text) and re.search(r"<(main|section)\b", text) and not re.search(r"box-shadow|(?:linear|radial|conic)-gradient|transform\s*:", text):
+        f.append(("WARN", str(path), "flat page: no shadow, gradient or transform anywhere; add the depth, scale or motion the subject earns (interfaces/eye-candy.md)"))
+    for src in re.findall(r"<img\b[^>]*\bsrc=[\"']([^\"':]+\.svg)[\"']", text):
+        svg = path.parent / src
+        a, b = (re.search(r"--accent\s*:\s*(#[0-9a-fA-F]{6})", t) for t in (text, svg.read_text(errors="ignore") if svg.is_file() else ""))
+        if a and b and a.group(1).lower() != b.group(1).lower():
+            f.append(("WARN", str(path), f"{src} uses accent {b.group(1)} but the page uses {a.group(1)}: build the diagram with the page's theme (diagrams/style.md, Where the look comes from)"))
     if len(re.findall(r"grid-template-columns\s*:\s*(?:repeat\(\s*3\s*,\s*(?:1fr|minmax)|1fr\s+1fr\s+1fr)", text)) >= 2:
         f.append(("WARN", str(path), "two or more equal three-column grids: vary the layout between sections"))
     bare = [t for t in re.findall(r"<img\b[^>]*>", text, re.I) if not re.search(r"(?<![\w-])alt\s*=", t, re.I) or not re.search(r"(?<![\w-])width\s*=", t, re.I) or not re.search(r"(?<![\w-])height\s*=", t, re.I)]

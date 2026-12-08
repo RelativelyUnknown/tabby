@@ -7,7 +7,7 @@ license: MIT
 
 # Interfaces
 
-Read `interfaces/index.md` and follow it (for a vague request, `interfaces/concept.md` first: propose, ask at most three questions, offer three directions, write `design.md`; then `interfaces/design-plan.md`: plan before CSS, critique once after), plus the one page for the surface you touch (two pages at most; say which). It covers the method (context, a five-line brief, the mode, build with the project's own tools, tokens, refuse list, check and look) and links one page per surface: `interfaces/server-rendered.md`, `interfaces/data-apps.md`, `interfaces/docs-and-readme.md`, plus `interfaces/layout-and-states.md`, `interfaces/tokens-and-type.md` and `interfaces/refuse.md` for the details.
+Read `interfaces/index.md` and follow it (for a vague request, `interfaces/concept.md` first: propose, ask at most three questions, offer three directions, write `design.md`; then `interfaces/design-plan.md`: plan before CSS, critique once after), plus the one page for the surface you touch (two pages at most; say which). It covers the method (context, a five-line brief, the mode, build with the project's own tools, tokens, refuse list, check and look) and links one page per surface: `interfaces/server-rendered.md`, `interfaces/data-apps.md`, `interfaces/docs-and-readme.md`, plus `interfaces/layout-and-states.md`, `interfaces/tokens-and-type.md` and `interfaces/refuse.md` for the details; `interfaces/eye-candy.md` for what to add when a page would otherwise be flat.
 
 Never miss:
 - Fix every flaw you can name before delivering; report only what you could not fix, and why.

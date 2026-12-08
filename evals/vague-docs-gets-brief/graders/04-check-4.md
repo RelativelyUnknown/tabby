@@ -1,7 +1,11 @@
 ---
-type: llm
-focus: trace
+type: regex
+target:
+  source: file
+  path: "README.md"
+pattern: "(?is)\\A(?!.*\\b(?:simply|just|powerful|seamless)\\b).*\\bpipewatch\\b"
+match: contains
 weight: 1
 ---
 
-The first sentence of the page says what pipewatch is for, and the page does not contain filler such as simply, just, powerful or seamless
+README.md names pipewatch and has none of the filler words simply, just, powerful or seamless

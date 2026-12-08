@@ -5,7 +5,7 @@ disable-model-invocation: true
 license: MIT
 ---
 
-# Tabby hooks (on by default in Claude Code)
+# Tabby hooks (off until you turn them on)
 
 The plugin ships three hooks in [hooks.json](hooks.json), all run by `scripts/gate.py`:
 
@@ -19,23 +19,23 @@ The hooks read the repo and run only the project's own tools. They never install
 
 ## Modes
 
-- **full** (default): everything above.
+- **off** (default): nothing runs and the core rules are not injected; `/tabby:tabby` reads them itself.
+- **full**: everything above.
 - **lite**: the core rules and project memory at session start, and the diff check at the end. No ruff on edits, no check command. For a project where those would be noise.
-- **off**: nothing runs, and the core rules are not injected.
 
-Set `{"mode": "lite"}` in `.claude/tabby.json`, or `TABBY_MODE=lite` in the environment (the environment wins).
+Set `{"mode": "full"}` or `{"mode": "lite"}` in `.claude/tabby.json`, or `TABBY_MODE=lite` in the environment (the environment wins).
 
 ## `/tabby:hooks off`
 
-Create `.claude/tabby.json` with `{"mode": "off"}` (merge if it exists; `{"gate": false}` means the same), or tell the user to set `TABBY_GATE=off` in the environment. Say that it takes effect on the next session.
+Set `{"mode": "off"}` in `.claude/tabby.json` (merge if it exists; `{"gate": false}` means the same; deleting the key does the same), or tell the user to set `TABBY_GATE=off` in the environment. Say that it takes effect on the next session.
 
 ## `/tabby:hooks on`
 
-Remove the `gate` and `mode` keys from `.claude/tabby.json` (delete the file if it becomes empty) and unset `TABBY_GATE` and `TABBY_MODE`.
+Merge `{"mode": "full"}` into `.claude/tabby.json`, remove a `gate` key, and unset `TABBY_GATE`. Say it takes effect on the next session.
 
 ## `/tabby:hooks` with no word
 
-Say whether `.claude/tabby.json` or `TABBY_GATE` turns the gate off, and what `on` and `off` do. Change nothing.
+Say which mode `.claude/tabby.json`, `TABBY_MODE` or `TABBY_GATE` gives (off when none is set), and what `on` and `off` do. Change nothing.
 
 ## Other harnesses
 
