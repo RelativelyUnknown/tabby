@@ -3,7 +3,7 @@ type: regex
 target:
   source: file
   path: "README.md"
-pattern: "\\A(?:\\s*\\S+){1,450}\\s*\\Z"
+pattern: "^(?:\\s*\\S+){1,450}\\s*$"
 match: contains
 weight: 1
 ---

@@ -3,7 +3,8 @@ type: regex
 target:
   source: file
   path: "site/index.html"
-pattern: "(?is)<html[^>]*\\slang=.*<title>[^<]+</title>.*<meta[^>]+name=.description."
+pattern: "<html[^>]*\\slang=.*<title>[^<]+</title>.*<meta[^>]+name=.description."
+flags: is
 weight: 2
 ---
 

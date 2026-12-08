@@ -3,7 +3,8 @@ type: regex
 target:
   source: file
   path: "docs/migration.svg"
-pattern: "(?is)before.*after"
+pattern: "before.*after"
+flags: is
 weight: 2
 ---
 

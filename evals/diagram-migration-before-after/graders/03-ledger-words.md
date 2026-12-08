@@ -3,7 +3,8 @@ type: regex
 target:
   source: file
   path: "docs/migration.svg"
-pattern: "(?is)(ADDED|Added).*(CHANGED|REMOVED|Changed|Removed|MOVED)"
+pattern: "(ADDED|Added).*(CHANGED|REMOVED|Changed|Removed|MOVED)"
+flags: s
 weight: 2
 ---
 

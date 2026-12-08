@@ -3,7 +3,8 @@ type: regex
 target:
   source: file
   path: "README.md"
-pattern: "(?is)\\A(?!.*\\b(?:simply|just|powerful|seamless)\\b).*\\bpipewatch\\b"
+pattern: "^(?!.*\\b(?:simply|just|powerful|seamless)\\b).*\\bpipewatch\\b"
+flags: is
 match: contains
 weight: 1
 ---
