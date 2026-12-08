@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (breaking)
+## Unreleased (0.4.0, breaking)
 
 ### Added (design, diagram and review checks and pages)
 
