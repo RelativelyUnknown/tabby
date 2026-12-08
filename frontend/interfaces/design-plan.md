@@ -6,13 +6,14 @@ A page with taste has a subject, a plan and one bold choice. Write the plan in t
 
 Name the product, who uses it and what they came to do, in one line each. Then take cues from the project itself: its logo, README tone, domain (a billing tool and a birdwatching log should not look alike), existing screenshots. Say what you borrowed ("accent from the logo's green"). A project with a `design.md` skips the cues and follows the file.
 
-## 2. The plan (five lines)
+## 2. The plan (six lines)
 
 - **Direction:** a name and a reason ("quiet ledger: warm paper, dense tables, one ink-blue accent, because accountants scan columns all day").
 - **Colour:** 4 to 6 named values, each with a role (surface, ink, label, accent, status). One accent; status colours arrive with words.
 - **Type:** two or three roles (display, text, mono for figures) with real faces and a fallback stack. One family is allowed when the brief earns it; say so.
 - **Layout:** one sentence plus a rough ASCII sketch. Name the one dominant element per screen.
 - **Boldness:** where this page spends its one risk (a large number set in a serif, an unusual column grid, a full-bleed table). Everything else stays quiet.
+- **Moments:** two to four devices from [eye-candy.md](eye-candy.md), each with the fact about the subject that earns it ("large figure: open shortages, because that is the manager's one question"). Write none and the page will come out flat, which `tells_check.py` reports.
 
 ## 3. Review the plan against the brief
 
@@ -32,7 +33,7 @@ Audit before editing: list each generic sign with where it is, and call the scre
 
 ## 4. Build, then critique once
 
-After `ui-check` and `scripts/tells_check.py <templates and css>`, look at the page at 390, 768 and 1280 px and write three concrete flaws, each naming an element ("headline and body differ by one size step", "the table has no visual anchor"). Score the page on four questions, originality weighted most: does it hold together; does it look like the subject and not like any similar page; is the craft clean (alignment, spacing, type); does it work (states, keyboard). Fix the three flaws once, then look again. A flaw you can name and fix is fixed before you hand the page over; the final reply lists only flaws you could not fix, each with the reason. Never hand over a page with "known weaknesses" you chose not to fix.
+After `ui-check` and `scripts/tells_check.py <templates and css>`, look at the page at 390, 768 and 1280 px and check the moments exist and work (and the flat-page warning is gone), then write three concrete flaws, each naming an element ("headline and body differ by one size step", "the table has no visual anchor"). Score the page on four questions, originality weighted most: does it hold together; does it look like the subject and not like any similar page; is the craft clean (alignment, spacing, type); does it work (states, keyboard). Fix the three flaws once, then look again. A flaw you can name and fix is fixed before you hand the page over; the final reply lists only flaws you could not fix, each with the reason. Never hand over a page with "known weaknesses" you chose not to fix.
 
 ## Copy is design
 

@@ -1,6 +1,6 @@
 # Eye candy: craft the subject earns
 
-Eye candy is visual pleasure that belongs to the subject: a moment of scale, depth, motion or art that the content needs and a template would not give. `refuse.md` says what to leave out; this page says what to put in, so a page does not end up flat and safe. Read it when the design plan names the page's moments, and for any landing, product or showcase page. A form, dashboard or internal tool needs little of it.
+Eye candy is visual pleasure that belongs to the subject: a moment of scale, depth, motion or art that the content needs and a template would not give. `refuse.md` says what to leave out; this page says what to put in, so a page does not end up flat and safe. Read it when the design plan names the page's moments, and for any landing, product or showcase page. It applies to every page a person sees, including a dashboard or an internal tool; the "Operate screens" section says how much.
 
 ## Rules
 
@@ -19,6 +19,19 @@ Eye candy is visual pleasure that belongs to the subject: a moment of scale, dep
 13. **Proof.** Screenshot at three widths and list each device with the subject fact it serves. A device with no fact is removed.
 14. **Vary the layout.** A different shape for each section: one featured item and smaller ones, a list, a table where data is comparable, a full-bleed band. Tables are fine; the same shape three sections in a row is the failure.
 
+## Operate screens (dashboards, internal tools, admin)
+
+People use these all day, so craft here serves speed and does not slow it. Pick two to four, never delay an action for one:
+
+- **Scale on the number that matters:** the one figure the screen exists for (open shortages, orders waiting) set large, with its unit.
+- **Domain art:** a drawn element taken from the work itself, such as a bin-location chip, a label barcode, a status stripe, a progress bar styled like the thing it measures. Never stock art.
+- **A status colour block:** one saturated block that means one state, with a word beside it (never colour alone).
+- **Depth:** panels one step off the page with a soft tinted shadow; the active item lifts or inverts.
+- **Feedback motion:** 150 to 300 ms on press, on a count changing and on a row leaving; nothing on page load.
+- **A designed empty state:** drawn from the domain, with the next action.
+
+A manager's screen can carry more of these than a picker's tablet screen, which keeps few, large and high-contrast.
+
 ## By kind of subject
 
 | Subject | Reach for | Leave out |
@@ -26,6 +39,7 @@ Eye candy is visual pleasure that belongs to the subject: a moment of scale, dep
 | Software or developer tool | Real output in a terminal panel, the product's diagram or animation, a mascot or mark cropped large | Stock people, abstract blobs |
 | Product | Photography, large and cropped | Effects on top of the photos |
 | Place (cafe, shop) | Flat colour, type, real photographs | Every effect (see `page-plans.md`) |
+| Dashboard or internal tool | The operate-screen devices above | Load-in animation, decoration that moves data |
 | Document or reference | Typography and one diagram | Anything that slows reading |
 
 ## How to add it

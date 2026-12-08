@@ -7,7 +7,17 @@ license: MIT
 
 # Interfaces
 
-Read `interfaces/index.md` and follow it (for a vague request, `interfaces/concept.md` first: propose, ask at most three questions, offer three directions, write `design.md`; then `interfaces/design-plan.md`: plan before CSS, critique once after), plus the one page for the surface you touch (two pages at most; say which). It covers the method (context, a five-line brief, the mode, build with the project's own tools, tokens, refuse list, check and look) and links one page per surface: `interfaces/server-rendered.md`, `interfaces/data-apps.md`, `interfaces/docs-and-readme.md`, plus `interfaces/layout-and-states.md`, `interfaces/tokens-and-type.md` and `interfaces/refuse.md` for the details; `interfaces/eye-candy.md` for what to add when a page would otherwise be flat.
+Read `interfaces/index.md` and follow it (for a vague request, `interfaces/concept.md` first: propose, ask at most three questions, offer three directions, write `design.md`; then `interfaces/design-plan.md`: plan before CSS, critique once after), plus the one page for the surface you touch (two pages at most; say which). It covers the method (context, a five-line brief, the mode, build with the project's own tools, tokens, refuse list, check and look) and links one page per surface: `interfaces/server-rendered.md`, `interfaces/data-apps.md`, `interfaces/docs-and-readme.md`, plus `interfaces/layout-and-states.md`, `interfaces/tokens-and-type.md` and `interfaces/refuse.md` for the details; `interfaces/eye-candy.md` for the moments a page gets so it is not flat.
+
+Required steps, in order, for any page a person will see (a dashboard or internal tool included). Name in the report which of these you ran, with the file or command for each:
+
+1. **Concept and `design.md`** (`interfaces/concept.md`) when the request is vague; otherwise read the existing `design.md`.
+2. **Look lookup:** `python3 scripts/ui_lookup.py product "<subject>"` and `material "<words>"` (or `scripts/deal.py` for a landing page) for palette, type and material; say what you took from it.
+3. **Plan with moments:** `interfaces/design-plan.md`, including its Moments line: two to four devices from `interfaces/eye-candy.md`, each with the fact about the subject it serves. A dashboard or tool screen uses the "Operate screens" section there. A plan with no moments is not finished.
+4. **Build** with the project's tools, then `node assets/interfaces/ui-check.mjs` and `python3 scripts/tells_check.py`. A flat-page warning is fixed (add a moment) or waived with a reason.
+5. **Look** at 390, 768 and 1280 px and critique once.
+
+`concept.md`, `design-plan.md` and `eye-candy.md` do not count toward the two-page limit below.
 
 Never miss:
 - Fix every flaw you can name before delivering; report only what you could not fix, and why.

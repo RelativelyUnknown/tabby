@@ -45,7 +45,7 @@ By kind of project (`project-kind-detection.md` names it; read only its line, an
 
 - **library**: `library/library-smells.md`, `library/shared/public-api-design.md`, `public-surface-budget.md`, `package-layout-and-versioning.md`, `build-and-lint-tooling.md`, `release-process.md`.
 - **native extension**: `library/native/native-overview.md`, `native-extension-architecture.md`, `native-ci-wheels.md`, `smells.md`.
-- **HTTP service**: `application/service-smells.md`, `application/apis/http/http-service-design.md`, then `fastapi-services.md` or `django-services.md`; `application/apis/shared/api-security-owasp.md`; `application/shared/` pages (`settings-and-secrets.md`, `database-and-migrations.md`, `logging-metrics-tracing.md`, `deployment-and-containers.md`, `async-io-and-patterns.md`).
+- **HTTP service**: `application/service-smells.md`, `application/apis/http/http-service-design.md`, then `fastapi-services.md` or `django-services.md`; `application/apis/shared/api-security-owasp.md` (a cookie session needs a CSRF token or Origin check, not `SameSite` alone); `application/shared/` pages (`settings-and-secrets.md`, `database-and-migrations.md`, `logging-metrics-tracing.md`, `deployment-and-containers.md`, `async-io-and-patterns.md`).
 - **worker or scheduler**: `application/service-smells.md`, `application/shared/retries-timeouts-circuit-breakers.md`.
 - **CI, deploys, environments**: `application/shared/ci-cd-and-environments.md` (pipeline shape, one image promoted, migrations and rollbacks, scheduled jobs, when infrastructure as code is worth it) and `application/shared/local-dev-environment.md` (two-command setup, Compose services, `.env.example`, seed data).
 
