@@ -35,7 +35,7 @@ Three places set the voice, and the first one set wins (checked by running the s
 2. `{"voice": "terse"}` in `.claude/tabby.json` (Claude Code refuses writes to `.claude/`, so the command does not use it; it works if you create the file by hand)
 3. `voice:` in `AGENTS.md`
 
-With `explain` or `terse` set, the session-start hook adds one line to the agent's context: "Reply voice: explanatory. Result first, then a short how-it-works in plain words; name each new idea once." (or the terse equivalent). With `auto` it adds nothing, and the agent matches the reader by core rule 13 in [`../core/TABBY-CORE.md`](../core/TABBY-CORE.md).
+With `explain` or `terse` set and the hooks on, the session-start hook adds one line to the agent's context: "Reply voice: explanatory. Result first, then a short how-it-works in plain words; name each new idea once." (or the terse equivalent). With `auto` it adds nothing, and the agent matches the reader by core rule 13 in [`../core/TABBY-CORE.md`](../core/TABBY-CORE.md).
 
 ## Limits
 
