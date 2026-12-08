@@ -16,10 +16,13 @@ Rules (FAIL unless marked WARN):
   node-overlap      two node boxes overlap
   edge-through-node a line crosses a node box that is not one of its two ends
   pill-clearance    a label overlaps a node, or sits closer than 16 px to its arrowhead
+  pill-overlap      a label overlaps another label, or sits on a connector it does not name
   tiny-text         text below 10 px as shown in a README or docs column (at most 1040 px wide): a wider viewBox
                     shrinks every label, so a 10.5 px label in a 1220-wide picture shows at 9 px
   budget            more than 9 nodes, 12 connections or 2 focal nodes
   contrast          a token pair below its minimum, in light or in dark
+  port-corner (WARN) a connector meets a node within 8 px of a corner
+  port-crowd (WARN) two connectors meet one side of a node less than 12 px apart
   grid (WARN)       a node box that is off the 4 px grid
 """
 import json
@@ -32,6 +35,8 @@ ARROW = 12          # arrowhead length used by make.mjs
 CLEAR = ARROW + 4   # a label keeps this far from the arrowhead
 MAX_NODES, MAX_EDGES, MAX_FOCAL = 9, 12, 2
 MIN_TEXT = 10
+PORT_CORNER = 8     # a connector meets a node this far from a corner at least
+PORT_GAP = 12       # two connectors meet one side of a node this far apart at least
 SHOWN_WIDTH = 1040  # the widest common README or docs column (GitHub's is about 1000 px); wider pictures shrink to it
 
 
@@ -222,6 +227,29 @@ def check(path):
             if any(s[4] in "HVL" and seg_hits_rect(s, r) for s in segs):
                 add("FAIL", "edge-through-node", f"connector {key} passes behind {name}")
 
+    # ports: where a connector meets its node
+    ports = {}
+    for key, (segs, end, start) in parsed.items():
+        src, _, dst = key.partition(">")
+        for name, pt in ((src, start), (dst, end)):
+            if name not in nodes:
+                continue
+            x, y, w, h = nodes[name][0]
+            d = {"left": abs(pt[0] - x), "right": abs(pt[0] - (x + w)), "top": abs(pt[1] - y), "bottom": abs(pt[1] - (y + h))}
+            side = min(d, key=d.get)
+            if d[side] > 6:
+                continue  # not on the border: leave it to the other checks
+            along = pt[1] if side in ("left", "right") else pt[0]
+            lo, hi = (y, y + h) if side in ("left", "right") else (x, x + w)
+            if min(along - lo, hi - along) < PORT_CORNER:
+                add("WARN", "port-corner", f"connector {key} meets {name} within {PORT_CORNER} px of a corner; use the middle of the side")
+            ports.setdefault((name, side), []).append((along, key))
+    for (name, side), pts in ports.items():
+        pts.sort()
+        for (a, ka), (b, kb) in zip(pts, pts[1:]):
+            if b - a < PORT_GAP and ka != kb:
+                add("WARN", "port-crowd", f"connectors {ka} and {kb} meet the {side} of {name} only {b - a:.0f} px apart (needs {PORT_GAP}); spread them or merge the routes")
+
     # labels
     for key, r in pills.items():
         for name, (nr, _) in nodes.items():
@@ -231,6 +259,17 @@ def check(path):
             ex, ey = parsed[key][1]
             if dist_point_rect(ex, ey, r) < CLEAR:
                 add("FAIL", "pill-clearance", f"label {key} is within {CLEAR} px of its arrowhead; widen the gap or shorten the label")
+
+    # a label must not cover another label or another connector (it masks the line it sits on)
+    keys = list(pills)
+    for i in range(len(keys)):
+        for j in range(i + 1, len(keys)):
+            if overlap(pills[keys[i]], pills[keys[j]]):
+                add("FAIL", "pill-overlap", f"labels {keys[i]} and {keys[j]} overlap")
+    for key, r in pills.items():
+        for other, (segs, _, _) in parsed.items():
+            if other != key and any(s[4] in "HVL" and seg_hits_rect(s, r, shrink=0.0) for s in segs):
+                add("FAIL", "pill-overlap", f"label {key} sits on connector {other}")
 
     # text, at the size it is shown
     scale = min(1.0, SHOWN_WIDTH / vbox[2]) if vbox[2] > 0 else 1.0

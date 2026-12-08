@@ -38,6 +38,8 @@ Pass a theme to `launch`: `demo.launch(theme=gr.themes.Soft())`. Built-ins: `Bas
 
 - **Mode is operate.** The user came to read a number or run a step. The first screen answers the main question; filters and controls sit where they are expected and keep their place.
 - **Charts.** One accent for the series that carries the point, neutral grey for the rest; a title that states the finding, direct labels instead of a legend where there is room; axes that start where the data justify; units on the axis; no 3D, no dual axes, no gradient fills. Colour never carries a meaning alone.
+- **One main chart.** The screen has one chart that is clearly the biggest, drawn with care; anything else that shows data is smaller and different in kind (a ranked list with thin bars, a short table), not a second chart of the same size. Pick the form from the question: a trend is a line, a comparison is bars, a share is one stacked bar or a list with bars, a single goal is a progress bar.
+- **Stat cards are numbers:** a label, the figure, and a change that says what it compares to (`+12% vs last month`). No sparkline, mini bars or icon added to fill the space.
 - **Numbers.** Tabular figures, right aligned, units and period stated, the same precision down a column. Empty and loading states say what is missing and why.
 - **Do not fight the framework.** Custom CSS that targets a framework's generated class names breaks on upgrade; prefer its theme options and layout primitives, and mark any CSS override with the framework version it was written for.
 - **Check.** Run the app, point `ui-check.mjs` at the page, and look at it at 390 px and 1280 px. Framework-generated markup may fail rules you cannot fix (a control with no label): waive those with a reason and say so.

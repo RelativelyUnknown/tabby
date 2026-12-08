@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """triggers.py: which Tabby skill does a prompt load? Writes a per-query result and a confusion matrix.
 
-    python3 tools/eval/triggers.py --out results.json [--queries evals/triggers.skills.json] [--runs 3] [--model claude-haiku-5-5]
+    python3 tools/eval/triggers.py --out results.json [--queries evals/triggers.dev.json] [--runs 3] [--model claude-haiku-5-5]
         [--plugin-dir .] [--turns 4] [--jobs 6]
 
 Each query is run with `claude -p` in an empty scratch folder with the plugin loaded; the skill chosen is the first `Skill` tool call
@@ -39,7 +39,7 @@ def run(q, a):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
-    ap.add_argument("--queries", default="evals/triggers.skills.json")
+    ap.add_argument("--queries", default="evals/triggers.dev.json")
     ap.add_argument("--runs", type=int, default=3)
     ap.add_argument("--model", default="claude-haiku-5-5")
     ap.add_argument("--plugin-dir", default=".")

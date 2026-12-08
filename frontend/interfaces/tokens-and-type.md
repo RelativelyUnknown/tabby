@@ -20,13 +20,18 @@ One quiet system: neutral surfaces, one accent, one type family. The values are 
 - Body 16 px at line-height 1.5 (never below 14 px for anything a reader must read; the checker fails under 12). Headings 1.2. Scale by steps of about 1.2: 14, 16, 20, 24, 28, 36.
 - Measure 60 to 70 characters for running text (`max-width: 68ch`). Wider reads badly; the checker warns past about 90.
 - Sentence case. Weight (400, 600, 700) and size give emphasis, not colour, gradients or capitals. Tracking no tighter than -0.02em.
+- Light text on a dark surface looks thinner and tighter: give it slightly more line height, a touch more tracking and, if the face needs it, one weight step. Small text never gets negative tracking.
+- Load fonts with `font-display: swap`, set `font-synthesis: none` so a missing weight or italic is never faked, and use real typographic marks in copy: curly quotes, a true ellipsis, a non-breaking space before units (`5 MB`).
+- Paragraph rhythm uses one marker, space between paragraphs or a first-line indent, not both.
+- A web font gets a fallback sized to match it (`size-adjust`, `ascent-override`) so the swap does not reflow the page; load only the weights the page uses.
 - Figures in tables and dashboards use `font-variant-numeric: tabular-nums` and are right aligned.
 - Balance a headline (`text-wrap: balance`); avoid a lone word on the last line of a paragraph (`text-wrap: pretty`).
 
 ## Space and shape
 
 - 4 px grid: 4, 8, 12, 16, 24, 32, 48, 64. More space around a group than inside it, and more above a heading than below it.
-- Radius 10 on controls, 14 on cards, fully round on pills and chips. One radius per kind of thing.
+- Radius 10 on controls, 14 on cards, fully round on pills and chips. One radius per kind of thing. A shape inside another has the outer radius minus the padding between them, not less than 4.
+- Surfaces climb a ladder: whitespace, then a hairline rule, then a tinted well (no border), then a card (a border or a shadow, never both), kept for content that is interactive or of a different kind. No card in a card; no bordered box in a well. Layers are a fixed scale, not improvised numbers: base 1, raised 10, dropdown 100, sticky 200, sticky nav 300, modal 400, toast 500, tooltip 600.
 - Depth is one device: a hairline border or a soft shadow with a real offset and blur, not both on one card. No glow, no hard offset block shadow.
 - Focus: a visible 3 px ring in `accent` with a 2 px offset on every focusable element, never removed.
 - Touch targets 44 px (24 px is the floor the checker fails below).

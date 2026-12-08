@@ -182,3 +182,5 @@ var/
 venv.bak/
 venv/
 wheels/
+
+.tabby-deal-history.json

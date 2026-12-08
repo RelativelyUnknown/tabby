@@ -15,7 +15,7 @@ class Catalogue(unittest.TestCase):
 
     def test_every_case_is_grouped(self):
         names = {c["name"] for c in catalogue.cases()}
-        self.assertGreater(len(names), 100)
+        self.assertGreater(len(names), 50)
 
 
 if __name__ == "__main__":

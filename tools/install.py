@@ -23,7 +23,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-SKILLS = ["tabby", "review", "docs", "diagrams", "frontend", "interview", "debt"]
+SKILLS = ["tabby", "review", "docs", "diagrams", "frontend", "interview", "debt", "prune", "explain"]
 WHERE = {
     "agents": (".agents/skills", "~/.agents/skills"),
     "claude": (".claude/skills", "~/.claude/skills"),
@@ -40,7 +40,7 @@ AGENT_FRONT = {
 }
 NEXT = {
     "agents": "OpenCode: ask for the skill by name or write @tabby. Copilot: type /tabby in chat.",
-    "claude": "Claude Code loads the skills on its own; OpenCode and Copilot read this folder too.",
+    "claude": "In Claude Code, `tabby` loads for Python code changes; the other skills run when you call them (/tabby:review and so on). OpenCode and Copilot read this folder too.",
     "github": "Copilot loads a skill when your request matches it, or type /tabby in chat.",
     "opencode": "OpenCode lists the skills to the model; write @tabby to load one by name.",
 }

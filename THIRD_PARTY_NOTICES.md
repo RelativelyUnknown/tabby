@@ -2,13 +2,14 @@
 
 Tabby's own text, code and pictures are MIT-licensed (see `LICENSE`). It was written after reading a lot of other people's work and using a lot of other people's tools, and this page says what came from where.
 
-There are three kinds of debt, and the page is ordered by how much each one binds us:
+There are five kinds of debt, ordered by how much each one binds us:
 
 1. **Files shipped with the package.** Two fonts and an icon set. Their licences travel with them, in the folders named below.
 2. **Text adapted from another project.** One source, wshobson/agents. Its copyright line is repeated here, and the MIT licence requires that notice to stay with any copy of the adapted pages.
-3. **Ideas only.** Everything else. Each idea was restated in Tabby's own words for Python (and Rust, C, C++ and Zig behind it); no text, example, image or code was copied. The sources are listed as credit, not because a licence asks for it.
+3. **Bundled data and verbatim copies.** Tables and text files taken from other projects, each with its licence beside it (sections 6 and 7).
+4. **Ideas only.** Everything else. Each idea was restated in Tabby's own words for Python (and Rust, C, C++ and Zig behind it); no text, example, image or code was copied. The sources are listed as credit, not because a licence asks for it.
 
-A fourth section lists the tools used to build and check the package. None of them is a dependency of Tabby or ships in it.
+Section 5 lists the tools used to build and check the package. None of them is a dependency of Tabby or ships in it.
 
 ## At a glance
 
@@ -18,7 +19,9 @@ A fourth section lists the tools used to build and check the package. None of th
 | Shipped | JetBrains Mono (font) | SIL OFL 1.1 | `assets/src/fonts/`, used to render the banner |
 | Shipped | Tabler Icons (outline set) | MIT | `diagrams/assets/icons/` |
 | Adapted text | wshobson/agents, python-development plugin | MIT | thirteen pages under `tabby/development/` |
-| Ideas | many repositories, guides and talks | various | the pages named in sections 3 and 4 |
+| Data | ui-ux-pro-max tables; Hallmark theme headers; MetBrewer and lisa palettes; Wada combinations | MIT, MIT, CC0 and MIT, MIT | `frontend/assets/` (section 6) |
+| Verbatim copies | taste-skill, Hallmark, impeccable, diagram-design | MIT, MIT, Apache-2.0, MIT | `frontend/reference-library/`, `diagrams/reference-library/` (section 7) |
+| Ideas | many repositories, guides and talks | various | the pages named in sections 3, 4 and 8 |
 
 ## 1. Shipped with the package
 
@@ -98,6 +101,16 @@ Each entry says what idea was taken and where it went. Licences are as the repos
 - **Leonxlnx/taste-skill** (MIT): diagrams as small specs with a few layouts (hub, lanes, fan-in, sync, timeline); every motion gets a written purpose or is cut; a finish gate that runs the checker in a real browser, with documented waivers; a copy-slop vocabulary. In `diagrams/animation/` and `frontend/interfaces/`.
 - **lemomo-ai/lemo-opuscar** (docs CC BY-NC 4.0, code MIT; ideas only): each frame is a pure function of time and recorded frame by frame; one timeline drives every move; anticipation, action and follow-through; a hook early in the loop. In `tools/readme_film/`.
 
+### Interfaces and documentation quality (ideas only, no text copied)
+
+- **Anthropic `frontend-design`** (Apache-2.0) and **Impeccable** (Apache-2.0): a subject-first brief, a written plan reviewed before code, a list of default looks that the brief can override, a critique pass. Restated in `frontend/interfaces/design-plan.md` and `refuse.md`. Google's **DESIGN.md** (Apache-2.0): tokens with a contrast check, in `frontend/scripts/tells_check.py` (own code).
+- **Vercel Web Interface Guidelines** (licence not stated): the idea of a checkable interaction floor, in `frontend/interfaces/layout-and-states.md`, in our own words.
+- **Diátaxis** (CC BY-SA 4.0): the page-type test in `docs/page-types.md`, restated. **Google developer documentation style guide** (CC BY 4.0) and **Microsoft Writing Style Guide**: positive voice rules, paraphrased; no Microsoft text copied.
+- **blader/humanizer** and **hardikpandya/stop-slop** (MIT), and Wikipedia's "Signs of AI writing" (CC BY-SA): the idea of a short pattern list used as an audit, with facts checked after the rewrite, in `docs/voice-and-style.md` and `docs/scripts/prose_check.py` (own code and list). **Vale** (MIT): the model for a prose linter; not a dependency. **PEP 257**: the docstring rule.
+- **GitHub spec-kit `clarify`** and **obra/superpowers brainstorming** (both believed MIT, licences not re-read), **mattpocock/skills** (MIT) and **Google Stitch**: the propose-first interview (at most three questions, a recommended answer each, restate and get a yes, variants of one axis) in `tabby/references/ask.md`, `frontend/interfaces/concept.md` and `docs/brief.md`. **Google's technical-writing course** (CC BY 4.0): the audience, outcome and scope-and-non-scope checklist behind the five document questions. **GitLab docs** (CC BY-SA 4.0), **MDN** (CC BY-SA): the rules on "there is/are", directional link text, heading levels and the list of generated-docs failures, paraphrased with no text copied. **MADR** and **Keep a Changelog** (MIT): page shapes, own wording.
+- The directions in `frontend/interfaces/concept.md`: numbers marked (s) are facts read from IBM Carbon, GitHub Primer, Tufte CSS (MIT) and the GOV.UK Design System (values only, not identity or its font); the rest are this package's own starting points, with no source catalogue. Font licences (OFL-1.1) were read from Fontsource pages; ET Book is MIT. **Impeccable** (Apache-2.0) `shape` and `init`, and **mattpocock/skills** `grilling` (rounds over the decisions whose prerequisites are settled, a recommended answer each): the shape of the interview in `tabby/references/ask.md`. **Orwell**, "Politics and the English Language": the consensus rules in `docs/voice-and-style.md`, paraphrased.
+- **Ponytail** (MIT, DietrichGebert/ponytail): the closing "skipped or unchecked" line in core rule 15, and the reuse ladder and never-cut list in rules 6 and 13.
+
 ### Process ideas used for this package's own pages
 
 - **Proof-based testing** (`tabby/development/testing/proof-based-testing.md`): laws written as if-and-only-if before the code, from Bend 2's `LAWS.bend` and Microsoft/GitHub Next's PDD Kit.
@@ -141,13 +154,61 @@ Not dependencies and not shipped. They were run here to make and verify the page
 
 Versions are the ones the quoted output came from. The GitHub Actions behaviour, Semgrep's file-size skipping and Python 3.14 `pdb` attach were not run and are marked as such on their pages.
 
-## 6. How the sources were read
+## 6. Bundled data
 
-- Most repositories were cloned and the files named above were opened and read in full. Shallow clones were used for the large ones (TigerBeetle, NumPy, pandas, Linux, Ghostty); for Linux only the process and dev-tools documentation was checked out.
-- Not read, and so not used: orchestration code, report generators and runners of the Trail of Bits plugins; the compiler-pipeline pages of `zeroize-audit`; smart-contract references; CodeQL and SARIF skills.
-- The CodeAesthetic and ArjanCodes material was read through third-party summaries and an example repository, not by watching the videos, so details may be off. Two of those items had no usable source and nothing was taken. Five Tsoding Daily and aarthificial streams had no transcript or write-up anywhere public, so nothing was taken from them. YouTube blocks transcript requests from the build network, and no block-evasion was attempted.
-- Where a source claim was wrong, or could not be confirmed by running it, it was left out. Where a source and a run disagreed, the run won (the Python bytecode table in the constant-time material is one example). Claims that were run are marked "checked" on their pages.
+| Data | Source and licence | What changed | Where |
+| --- | --- | --- | --- |
+| Fonts, palettes, products, charts, UX rules, PySide6 rules, landing patterns | nextlevelbuilder/ui-ux-pro-max-skill, MIT (Next Level Builder) | Reduced copies of its tables. Every font in the pairings was checked against the Google Fonts licence snapshot it ships (147 uses OFL, one Apache-2.0); every palette's 1,358 on-colour pairs were recomputed and reach 4.5:1. | `frontend/assets/ui-data/*.json`, licence `LICENSE-ui-ux-pro-max-MIT.txt` |
+| 50 named looks (paper, ink, display face, accent, keywords) | Nutlope/hallmark theme headers, MIT | Header fields only; each display face is checked against the same Google Fonts snapshot and the ones outside it say so. | `frontend/assets/ui-data/materials.json`, licence `LICENSE-hallmark-MIT.txt` |
+| 56 palettes by period | CRAN MetBrewer 0.2.0 (Blake R. Mills), CC0 1.0 | The era bucket is Tabby's own, from the work's year. Artwork, year and culture are from its README. | `frontend/assets/periods/palettes.json`, licence `LICENSE-MetBrewer-CC0.md` |
+| 128 palettes by artist | CRAN lisa 0.1.2 (Tyler Littlefield), MIT; palettes from Color Lisa | Artist names only. | same file, licence `LICENSE-lisa-MIT.md` |
+| 159 colour names and 348 combinations (120 of two colours, 120 of three, 108 of four) | mattdesl/dictionary-of-colour-combinations, MIT (Matt DesLauriers 2020), derived from dblodorn/sanzo-wada, MIT (Dain Blodorn 2024). The colours and groupings are Sanzo Wada's, *Haishoku Soukan* (1933 to 1934); English names follow the Seigensha reissue *A Dictionary of Color Combinations*. | Hex values are approximate conversions from print CMYK. The order of colours inside each combination was added by sampling the plates of the reissue and matching swatches (checked by eye on a sample, one swap corrected from a printed caption). Feel groups and traits are computed by `frontend/scripts/wada.py` and are Tabby's own. No text or images from the book are reproduced. | `frontend/assets/wada/combinations.json`, licence `LICENSE-MIT.md` |
 
-### Read, nothing taken
+Not bundled: MoMAColors, the other ui-ux-pro-max tables (styles, icons, motion presets, other stacks), icon sets, photo libraries and the sources' JavaScript tools.
 
-blader/humanizer (MIT), softaworks/agent-toolkit `writing-clearly-and-concisely` (MIT), heydamir/unslop (CC BY 4.0; its copy rules are already in `docs/voice-and-style.md`), vercel-labs/agent-skills (no licence file; its one-rule-per-file layout was weighed against Tabby's smells lists and not adopted), ComposioHQ/awesome-claude-skills, olshansk/agent-skills `cmd-pr-edgecase`, and wshobson `python-anti-patterns` (already covered by `code-smells.md`). Earlier unmodified copies of humanizer, writing-clearly-and-concisely and the wshobson Python skills were removed from the repository.
+## 7. Verbatim copies
+
+Unmodified text files, read on demand and never loaded by a task. Each folder holds its source's licence. Entry files are renamed `ORIGINAL-SKILL.md` so no tool mistakes them for skills of this plugin. Images, scripts and asset kits are not copied.
+
+| Source | Licence | Where | Files |
+| --- | --- | --- | --- |
+| Leonxlnx/taste-skill | MIT | `frontend/reference-library/taste-skill/` | the `references/` pages |
+| Nutlope/hallmark | MIT | `frontend/reference-library/hallmark/` | the `references/` pages, 50 themes and 21 page shapes, and the theme index |
+| pbakaus/impeccable | Apache-2.0, with its `NOTICE.md` | `frontend/reference-library/impeccable/` | the `reference/` pages |
+| cathrynlavery/diagram-design | MIT | `diagrams/reference-library/diagram-design/` | the type, primitive, style and pattern guides |
+
+## 8. Ideas from design, writing and diagram sources
+
+Restated in Tabby's words; no text, example or code copied unless a row says so.
+
+| Source | Licence | What was taken | Where |
+| --- | --- | --- | --- |
+| pbakaus/impeccable | Apache-2.0 | critique rubric (cognitive load, five personas, Nielsen's ten heuristics), severity P0 to P3, health score, audit and polish passes, onboarding and extraction rules, reduced-motion advice | `review/design.md`, `frontend/interfaces/` |
+| Nutlope/hallmark | MIT | the gate list (honesty, type, layout, motion, access), eight-state control table, form recipe, microinteraction recipes, scroll-linked motion budget, redesign depths, the 21 page shapes and the SaaS card deck | `frontend/scripts/tells_check.py`, `frontend/interfaces/` |
+| Leonxlnx/taste-skill | MIT | classify the kind, copy before markup, plan in screens, deal the look, bounded fix rounds with capped waivers; per-kind page plans, grid rules, form, head and navigation details, performance budget numbers, copy-tell vocabulary | `frontend/interfaces/` |
+| cathrynlavery/diagram-design and caru-ini/stack-diagram | MIT | node and connector rules, per-type budgets, semantic patterns, defect checks; guides and usual mistakes for many diagram types | `diagrams/diagrams/`, `diagrams/assets/diagram/check.py` |
+| nextlevelbuilder/ui-ux-pro-max-skill | MIT | the data in section 6 and the lookup script's approach | `frontend/scripts/ui_lookup.py` |
+| heygen-com/hyperframes | Apache-2.0 | motion doctrine (exit and entry vectors, one current, mirrored eases, painted stage), release-video budget | `diagrams/animation/motion.md` |
+| heydamir/unslop | CC BY 4.0, Damir Sokolovsky, https://github.com/heydamir/unslop | weighted signs of AI writing, RTL and CJK notes, staged run-up, two-fragment headings; credited here as the licence requires, restated and modified | `docs/voice-and-style.md`, `docs/scripts/prose_check.py`, `frontend/interfaces/scripts-and-languages.md` |
+| blader/humanizer | MIT (Siqi Chen) | marketing-copy tells, structural patterns, "when not to act", text under edit is material | `docs/voice-and-style.md` |
+| greensock/gsap-skills | MIT | animation timing and easing practice | `frontend/interfaces/motion-rules.md` |
+| mblode/agent-skills `ui-animation`; anthropics/skills `frontend-design` | licences not checked | idea level only: purposeful motion, subject-first design briefs | `frontend/interfaces/` |
+| Matej Latin, "Recognising font styles" (betterwebtype.com) | copyright the site | the eight-style classification, paraphrased | `frontend/interfaces/fonts.md` |
+| Typewolf resources (typewolf.com/resources), Jeremiah Shoaf | copyright the site | foundries, shops, tools, blogs and books as links and one-line roles | `frontend/interfaces/fonts.md` |
+| Web-design canon: Butterick *Practical Typography*, Every Layout, Nielsen Norman Group, Vitsoe on Dieter Rams, Marcotte, Brad Frost, Wroblewski, MDN, web.dev, Brutalist Web Design, iA, GOV.UK, Craig Mod, Josh Comeau, Emil Kowalski, W3C WAI, Smashing Magazine, Basecamp *Getting Real*, Jeremy Keith *Resilient Web Design* (CC BY-SA 4.0), Refactoring UI, Vercel Geist | various, none quoted beyond short fragments | layout, type, motion and accessibility rules; each line on the page is marked read, second-hand or memory | `frontend/interfaces/design-canon.md`, `motion-rules.md`, `diagrams/diagrams/choosing.md` |
+| Simon Brown (C4), Okabe and Ito (colour universal design), Claus Wilke *Fundamentals of Data Visualization*, Tufte, Storytelling with Data, Rougier and others *Ten Simple Rules for Better Figures* (CC0), Fowler (UML as sketch), Financial Times Visual Vocabulary, IBM Carbon palettes | various | diagram notation, colour-blind-safe palette, chart-form and clarity rules | `diagrams/diagrams/canon.md`, `tabby/references/color-and-character.md` |
+| Orwell, Strunk (1918), Google developer style guide (CC BY 4.0), Microsoft Writing Style Guide, Diátaxis (CC BY-SA 4.0) | various | plain-writing rules and the page-type test | `docs/voice-and-style.md`, `docs/page-types.md` |
+| Cosmic Python (CC BY-NC-ND), *Software Engineering at Google* (CC BY-NC-ND 4.0), Google eng-practices, Sandi Metz *The Wrong Abstraction*, Fowler's refactoring catalog, the Pragmatic Programmer, the Grug Brained Developer | various | review standard, small changes, abstraction and smell vocabulary | `review/changes/self-review.md`, `tabby/development/code/code-smells.md`, `testing/test-smells.md` |
+| Sanzo Wada, *Haishoku Soukan* (1933 to 1934), Seigensha reissue | in copyright | Wada's preface and essay on composition, quality, material and quantity, restated | `tabby/references/color-and-character.md` |
+
+Second-hand material is marked on its page (the CodeAesthetic and ArjanCodes items come from third-party summaries and an example repository, so details may differ from the videos). Where a source claim was wrong or could not be confirmed by running it, it was left out; where a source and a run disagreed, the run won. Claims that were run are marked "checked" on their pages.
+
+## 9. Sources considered and not used
+
+- softaworks/agent-toolkit `writing-clearly-and-concisely` (MIT) and wshobson `python-anti-patterns`: already covered by existing pages.
+- vercel-labs/agent-skills (no licence file): one-rule-per-file layout not adopted.
+- ComposioHQ/awesome-claude-skills, olshansk/agent-skills `cmd-pr-edgecase`: nothing new.
+- Trail of Bits plugins: orchestration code, report generators, compiler-pipeline, smart-contract, CodeQL and SARIF material left out as outside scope.
+- Remotion skills, Vercel `web-animation-design`, Material 3 and Apple HIG motion pages: could not be fetched; nothing taken.
+- Ousterhout, *Tidy First?*, Minto, Norman, Bringhurst, Müller-Brockmann, Stephen Few, Bang Wong, Cairo, Krug (first-hand text unavailable): only common knowledge, flagged on the pages that mention it.
+- MoMAColors (MIT): source unreachable; not bundled.

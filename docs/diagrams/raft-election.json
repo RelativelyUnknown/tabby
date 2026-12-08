@@ -1,0 +1,16 @@
+{
+  "id": "raft",
+  "title": "Raft leader election",
+  "subtitle": "A node leads only after a majority votes for it. A split vote times out and runs again.",
+  "nodes": [
+    {"id": "follower", "name": "Follower", "role": "answers the leader", "icon": "users", "x": 40, "y": 176},
+    {"id": "candidate", "name": "Candidate", "role": "asks for votes", "icon": "hand-stop", "x": 392, "y": 176, "focal": true},
+    {"id": "leader", "name": "Leader", "role": "sends heartbeats", "icon": "crown", "x": 744, "y": 176}
+  ],
+  "edges": [
+    {"from": "follower", "to": "candidate", "label": "NO HEARTBEAT", "kind": "main"},
+    {"from": "candidate", "to": "leader", "label": "MAJORITY", "kind": "main"},
+    {"from": "candidate", "to": "follower", "label": "HIGHER TERM", "kind": "optional", "route": "below"},
+    {"from": "leader", "to": "follower", "label": "HIGHER TERM", "kind": "optional", "route": "above"}
+  ]
+}

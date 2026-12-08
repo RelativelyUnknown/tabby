@@ -1,307 +1,235 @@
 [
  {
   "query": "Fix the off-by-one in paginate() in utils.py",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
-  "query": "Add a --dry-run flag to the sync command",
-  "expect": "tabby"
+  "query": "bind this C++ class to Python with nanobind",
+  "expect": "none"
  },
  {
-  "query": "Make the report generation faster, it takes 40 seconds",
-  "expect": "tabby"
- },
- {
-  "query": "Add type hints to the whole auth package",
-  "expect": "tabby"
- },
- {
-  "query": "We need a /health endpoint on the FastAPI app",
-  "expect": "tabby"
- },
- {
-  "query": "Why does pytest hang on test_worker_shutdown? fix it",
-  "expect": "tabby"
- },
- {
-  "query": "set up GitHub Actions to run tests on 3.11 and 3.12",
-  "expect": "tabby"
- },
- {
-  "query": "Replace the hand-written retry loop with something standard",
-  "expect": "tabby"
- },
- {
-  "query": "can you make a Zig extension for the checksum function",
-  "expect": "tabby"
- },
- {
-  "query": "Add a cache in front of get_exchange_rate",
-  "expect": "tabby"
- },
- {
-  "query": "The worker sometimes processes the same job twice. Find out why.",
-  "expect": "tabby"
- },
- {
-  "query": "add logging to the payment flow",
-  "expect": "tabby"
- },
- {
-  "query": "Handle the case where the config file is missing",
-  "expect": "tabby"
- },
- {
-  "query": "Add async support to the HTTP client wrapper",
-  "expect": "tabby"
- },
- {
-  "query": "Move the database access behind a repository class",
-  "expect": "tabby"
- },
- {
-  "query": "the nightly job times out sometimes, make it reliable",
-  "expect": "tabby"
- },
- {
-  "query": "Convert these dataclasses to pydantic models",
-  "expect": "tabby"
- },
- {
-  "query": "build a small service that receives webhooks and queues them",
-  "expect": "tabby"
- },
- {
-  "query": "Speed up the C++ matcher binding, it copies the strings",
-  "expect": "tabby"
- },
- {
-  "query": "Add pagination to the list_users endpoint",
-  "expect": "tabby"
+  "query": "Set up a new Python library called geomkit",
+  "expect": "none"
  },
  {
   "query": "upgrade the project to Python 3.13",
-  "expect": "tabby"
+  "expect": "none"
+ },
+ {
+  "query": "prepare release 0.4.0, don't publish",
+  "expect": "none"
+ },
+ {
+  "query": "the importer crashes when a row has no email, can you fix that",
+  "expect": "none"
+ },
+ {
+  "query": "Add a --dry-run flag to the sync command",
+  "expect": "none"
+ },
+ {
+  "query": "Update every caller of get_user to the new signature and fix all the failing tests",
+  "expect": "none"
  },
  {
   "query": "Implement a plugin system for the exporter",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
-  "query": "Add idempotency to the charge endpoint",
-  "expect": "tabby"
+  "query": "why does load_config return an empty dict when the file has a trailing newline? it used to work",
+  "expect": "none"
+ },
+ {
+  "query": "my script works on my machine but breaks in CI with ModuleNotFoundError",
+  "expect": "none"
+ },
+ {
+  "query": "Convert these dataclasses to pydantic models",
+  "expect": "none"
+ },
+ {
+  "query": "This job is too slow on 200k rows, make it faster",
+  "expect": "none"
+ },
+ {
+  "query": "pytest hangs forever on test_worker when I run it locally",
+  "expect": "none"
+ },
+ {
+  "query": "Why does pytest hang on test_worker_shutdown? fix it",
+  "expect": "none"
+ },
+ {
+  "query": "Port this hot loop to Rust",
+  "expect": "none"
+ },
+ {
+  "query": "add an endpoint GET /orders/{id} to the FastAPI app",
+  "expect": "none"
+ },
+ {
+  "query": "switch this project from setup.py to pyproject.toml",
+  "expect": "none"
+ },
+ {
+  "query": "users report the totals are off by a cent on big invoices",
+  "expect": "none"
+ },
+ {
+  "query": "The worker sometimes processes the same job twice. Find out why.",
+  "expect": "none"
+ },
+ {
+  "query": "bump pydantic to v2 and fix whatever breaks",
+  "expect": "none"
+ },
+ {
+  "query": "Add a test for the empty-input case",
+  "expect": "none"
+ },
+ {
+  "query": "memory keeps growing in the worker until it gets OOM killed",
+  "expect": "none"
+ },
+ {
+  "query": "remove the unused old_client module",
+  "expect": "none"
+ },
+ {
+  "query": "make this pandas script faster",
+  "expect": "none"
  },
  {
   "query": "Fix the race condition in the cache refresh",
-  "expect": "tabby"
+  "expect": "none"
  },
  {
-  "query": "Review my changes before I open the PR",
-  "expect": "review"
+  "query": "add a function to our Zig extension next to fibonacci",
+  "expect": "none"
  },
  {
-  "query": "Give me a code review of src/billing/",
-  "expect": "review"
+  "query": "Add retries to the Slack notifier",
+  "expect": "none"
  },
  {
-  "query": "Security review of the login and session code",
-  "expect": "review"
+  "query": "Make the tests not depend on the network",
+  "expect": "none"
  },
  {
-  "query": "Is this PR ready to merge?",
-  "expect": "review"
+  "query": "Release 2.3.0",
+  "expect": "none"
  },
  {
-  "query": "Check my pull request for anything risky",
-  "expect": "review"
+  "query": "parse_date gives the wrong day for dates in December",
+  "expect": "none"
  },
  {
-  "query": "Take a look at what I changed and tell me what's wrong with it",
-  "expect": "review"
+  "query": "Store the API token in settings rather than hardcoding it",
+  "expect": "none"
  },
  {
-  "query": "Review the GitHub Actions workflows for injection problems",
-  "expect": "review"
+  "query": "mypy is failing on the new module and I can't see why, can you get it clean",
+  "expect": "none"
  },
  {
-  "query": "audit the release process for supply-chain risks",
-  "expect": "review"
+  "query": "add the pyjson-turbo-schema package and use it in config.py",
+  "expect": "none"
  },
  {
-  "query": "Go over my diff and flag anything that shouldn't be there",
-  "expect": "review"
+  "query": "Fix the KeyError when a profile has no email",
+  "expect": "none"
  },
  {
-  "query": "Is the new upload handler safe?",
-  "expect": "review"
+  "query": "Speed up the C++ matcher binding, it copies the strings",
+  "expect": "none"
  },
  {
-  "query": "Review this diagram before it goes in the docs",
-  "expect": "review"
+  "query": "The CSV export drops the last row, find the bug",
+  "expect": "none"
  },
  {
-  "query": "Anything wrong with this PR from a security viewpoint?",
-  "expect": "review"
+  "query": "dependabot says urllib3 has a CVE, what do we do",
+  "expect": "none"
  },
  {
-  "query": "second pair of eyes on this refactor please",
-  "expect": "review"
+  "query": "Move the database access behind a repository class",
+  "expect": "none"
  },
  {
-  "query": "Audit the repo and tell me what to clean up first",
-  "expect": "review"
+  "query": "Add type hints to the whole auth package",
+  "expect": "none"
  },
  {
-  "query": "Write a README for this package",
-  "expect": "docs"
+  "query": "add a checksum function to the Rust extension and export it from Python",
+  "expect": "none"
  },
  {
-  "query": "Write the changelog for 1.4.0",
-  "expect": "docs"
+  "query": "the PyO3 function panics on empty input, fix it",
+  "expect": "none"
  },
  {
-  "query": "Write a how-to for rotating the API keys",
-  "expect": "docs"
+  "query": "Create a small module that loads a CSV and totals the amounts",
+  "expect": "none"
  },
  {
-  "query": "Write a tutorial for getting started with the library",
-  "expect": "docs"
+  "query": "the nightly job times out sometimes, make it reliable",
+  "expect": "none"
  },
  {
-  "query": "commit message for these staged changes please",
-  "expect": "docs"
+  "query": "our nightly job sometimes processes the same order twice, no idea why",
+  "expect": "none"
  },
  {
-  "query": "Update the docs, they're out of date after the refactor",
-  "expect": "docs"
+  "query": "Refactor the billing module, it's a mess",
+  "expect": "none"
  },
  {
-  "query": "Write release notes for the new CLI flags",
-  "expect": "docs"
+  "query": "can you make a Zig extension for the checksum function",
+  "expect": "none"
  },
  {
-  "query": "Write an ADR for choosing httpx over requests",
-  "expect": "docs"
+  "query": "this endpoint returns 500 when the name has an accent in it",
+  "expect": "none"
  },
  {
-  "query": "Reference documentation for the config options",
-  "expect": "docs"
+  "query": "add logging to the payment flow",
+  "expect": "none"
  },
  {
-  "query": "Explain in the docs how the retry logic works",
-  "expect": "docs"
+  "query": "We need a /health endpoint on the FastAPI app",
+  "expect": "none"
  },
  {
-  "query": "Write numpydoc docstrings for the stats module",
-  "expect": "docs"
+  "query": "the app is slow when the list has more than a few thousand items",
+  "expect": "none"
  },
  {
-  "query": "Summarise this change as a good commit message",
-  "expect": "docs"
+  "query": "Replace the hand-written retry loop with something standard",
+  "expect": "none"
  },
  {
-  "query": "Write an explanation page about why we use event sourcing",
-  "expect": "docs"
+  "query": "write a CLI with typer that converts csv to parquet",
+  "expect": "none"
  },
  {
-  "query": "Write the PR description for this change",
-  "expect": "docs"
+  "query": "Handle the case where the config file is missing",
+  "expect": "none"
  },
  {
-  "query": "Draw an architecture diagram of the system",
-  "expect": "diagrams"
+  "query": "Add a cache in front of get_exchange_rate",
+  "expect": "none"
  },
  {
-  "query": "Create an ER diagram of the database tables",
-  "expect": "diagrams"
+  "query": "set up GitHub Actions to run tests on 3.11 and 3.12",
+  "expect": "none"
  },
  {
-  "query": "Diagram the state machine of an order",
-  "expect": "diagrams"
+  "query": "tests/test_defaults.py::test_default_usd_rate passes on its own but fails when I run the whole suite. CI is red because of it. Please sort it out.",
+  "expect": "none"
  },
  {
-  "query": "I need a picture of our deployment on Kubernetes",
-  "expect": "diagrams"
- },
- {
-  "query": "Make an explainer animation of the retry logic",
-  "expect": "diagrams"
- },
- {
-  "query": "Visualise which modules depend on which",
-  "expect": "diagrams"
- },
- {
-  "query": "Create an SVG showing the three services and the database",
-  "expect": "diagrams"
- },
- {
-  "query": "A flowchart of the checkout process, please",
-  "expect": "diagrams"
- },
- {
-  "query": "Show me the class relationships in a diagram",
-  "expect": "diagrams"
- },
- {
-  "query": "draw how the worker, redis and postgres talk to each other",
-  "expect": "diagrams"
- },
- {
-  "query": "Diagram for the onboarding docs: how data gets from the app to the dashboard",
-  "expect": "diagrams"
- },
- {
-  "query": "Make a picture of the sharding layout",
-  "expect": "diagrams"
- },
- {
-  "query": "Build a dashboard page for the metrics",
-  "expect": "frontend"
- },
- {
-  "query": "Add dark mode to the web UI",
-  "expect": "frontend"
- },
- {
-  "query": "Fix the layout of the login form",
-  "expect": "frontend"
- },
- {
-  "query": "Style the Django template for the invoice",
-  "expect": "frontend"
- },
- {
-  "query": "Add a table with sorting to the orders page",
-  "expect": "frontend"
- },
- {
-  "query": "Redesign the landing page",
-  "expect": "frontend"
- },
- {
-  "query": "Customise the MkDocs theme with our brand colors",
-  "expect": "frontend"
- },
- {
-  "query": "Add a chart of signups to the dashboard",
-  "expect": "frontend"
- },
- {
-  "query": "Create a simple internal tool UI to approve requests",
-  "expect": "frontend"
- },
- {
-  "query": "Improve the accessibility of the signup form",
-  "expect": "frontend"
- },
- {
-  "query": "Fix the CSS, the sidebar overlaps the content",
-  "expect": "frontend"
- },
- {
-  "query": "Create an HTML report page for the nightly results",
-  "expect": "frontend"
+  "query": "Add pagination to the list_users endpoint",
+  "expect": "none"
  },
  {
   "query": "What's the difference between a list and a tuple in Python?",
@@ -309,10 +237,6 @@
  },
  {
   "query": "What does the walrus operator do?",
-  "expect": "none"
- },
- {
-  "query": "Give me a recipe for banana bread",
   "expect": "none"
  },
  {
@@ -324,19 +248,11 @@
   "expect": "none"
  },
  {
-  "query": "Convert 72 Fahrenheit to Celsius",
-  "expect": "none"
- },
- {
   "query": "What is the time complexity of quicksort?",
   "expect": "none"
  },
  {
   "query": "Write a SQL query to find duplicate emails",
-  "expect": "none"
- },
- {
-  "query": "How does TCP congestion control work?",
   "expect": "none"
  },
  {
@@ -348,10 +264,6 @@
   "expect": "none"
  },
  {
-  "query": "What does the GIL do?",
-  "expect": "none"
- },
- {
   "query": "Write a TypeScript function that debounces a callback",
   "expect": "none"
  },
@@ -360,7 +272,219 @@
   "expect": "none"
  },
  {
-  "query": "Help me plan a three-day trip to Lisbon",
+  "query": "Explain how Python decorators work",
+  "expect": "none"
+ },
+ {
+  "query": "Explain what __all__ does in Python",
+  "expect": "none"
+ },
+ {
+  "query": "What's the difference between a list and a tuple?",
+  "expect": "none"
+ },
+ {
+  "query": "Add a dark mode toggle to our React app",
+  "expect": "none"
+ },
+ {
+  "query": "Write a Terraform module for an S3 bucket",
+  "expect": "none"
+ },
+ {
+  "query": "Translate this paragraph into German",
+  "expect": "none"
+ },
+ {
+  "query": "Write a bash one-liner to count lines in all .log files",
+  "expect": "none"
+ },
+ {
+  "query": "Set up a Go HTTP server with graceful shutdown",
+  "expect": "none"
+ },
+ {
+  "query": "Help me write a cover letter",
+  "expect": "none"
+ },
+ {
+  "query": "What is the capital of Australia?",
+  "expect": "none"
+ },
+ {
+  "query": "Convert this Excel formula to Google Sheets",
+  "expect": "none"
+ },
+ {
+  "query": "Write a Dockerfile for our Node.js service",
+  "expect": "none"
+ },
+ {
+  "query": "Fix the CSS so the footer sticks to the bottom",
+  "expect": "none"
+ },
+ {
+  "query": "Write a Kotlin data class for a user profile",
+  "expect": "none"
+ },
+ {
+  "query": "Write unit tests for this Java service class",
+  "expect": "none"
+ },
+ {
+  "query": "Explain the CAP theorem",
+  "expect": "none"
+ },
+ {
+  "query": "Rename the Swift view model and update its callers",
+  "expect": "none"
+ },
+ {
+  "query": "Write a standalone Rust CLI that greps files",
+  "expect": "none"
+ },
+ {
+  "query": "Which is faster in general, Rust or C++?",
+  "expect": "none"
+ },
+ {
+  "query": "Proofread my essay",
+  "expect": "none"
+ },
+ {
+  "query": "Write a poem about spring",
+  "expect": "none"
+ },
+ {
+  "query": "Translate this paragraph into Spanish",
+  "expect": "none"
+ },
+ {
+  "query": "What is the difference between a list and a tuple in Python?",
+  "expect": "none"
+ },
+ {
+  "query": "Explain what this traceback means: TypeError: 'NoneType' object is not subscriptable",
+  "expect": "none"
+ },
+ {
+  "query": "Convert this Python 2 snippet explanation into French",
+  "expect": "none"
+ },
+ {
+  "query": "Set up a Vue component for the header",
+  "expect": "none"
+ },
+ {
+  "query": "Translate this sentence to French: the cat is on the table",
+  "expect": "none"
+ },
+ {
+  "query": "Summarise the plot of Hamlet in three sentences",
+  "expect": "none"
+ },
+ {
+  "query": "Explain git rebase versus merge",
+  "expect": "none"
+ },
+ {
+  "query": "What's the best way to learn Rust?",
+  "expect": "none"
+ },
+ {
+  "query": "Draft an email asking my landlord to fix the heating",
+  "expect": "none"
+ },
+ {
+  "query": "Explain what a monad is",
+  "expect": "none"
+ },
+ {
+  "query": "A flowchart of the checkout process, please",
+  "expect": "none"
+ },
+ {
+  "query": "Animate how the queue and the worker interact",
+  "expect": "none"
+ },
+ {
+  "query": "Create an ER diagram of the database tables",
+  "expect": "none"
+ },
+ {
+  "query": "Create an SVG showing the three services and the database",
+  "expect": "none"
+ },
+ {
+  "query": "Diagram for the onboarding docs: how data gets from the app to the dashboard",
+  "expect": "none"
+ },
+ {
+  "query": "Diagram the modules and who imports whom",
+  "expect": "none"
+ },
+ {
+  "query": "Create a CONTRIBUTING.md",
+  "expect": "none"
+ },
+ {
+  "query": "Document how to deploy this service",
+  "expect": "none"
+ },
+ {
+  "query": "Document the architecture decision to use Postgres",
+  "expect": "none"
+ },
+ {
+  "query": "Document the environment variables the service reads",
+  "expect": "none"
+ },
+ {
+  "query": "Draft a troubleshooting page for the common install errors",
+  "expect": "none"
+ },
+ {
+  "query": "Add a bar chart of monthly revenue to the Dash app",
+  "expect": "none"
+ },
+ {
+  "query": "Add a dark theme to the Sphinx docs",
+  "expect": "none"
+ },
+ {
+  "query": "Add a hero section to the project website",
+  "expect": "none"
+ },
+ {
+  "query": "Add a light and dark mode switch to the MkDocs site",
+  "expect": "none"
+ },
+ {
+  "query": "Add a status dashboard page to the Django admin",
+  "expect": "none"
+ },
+ {
+  "query": "Anything wrong with this PR from a security viewpoint?",
+  "expect": "none"
+ },
+ {
+  "query": "Audit our GitHub workflows and the release path",
+  "expect": "none"
+ },
+ {
+  "query": "Audit this repo for dead code and bloat",
+  "expect": "none"
+ },
+ {
+  "query": "Audit this repo for security problems",
+  "expect": "none"
+ },
+ {
+  "query": "Check the PyO3 bindings for unsound unsafe blocks",
+  "expect": "none"
+ },
+ {
+  "query": "Check whether my tests were weakened in this change",
   "expect": "none"
  }
 ]

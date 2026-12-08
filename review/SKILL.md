@@ -1,6 +1,7 @@
 ---
 name: review
-description: "Load at the start when asked to review: a diff, branch or pull request ('is this PR ready', 'look over my changes'), audit a repository, security-audit code, dependencies, CI workflows or a release, hunt for bugs or implicit state machines, or check a diagram, animation or page before it ships. It holds the review method and the checklists."
+description: "Use only when the user asks for it: /tabby:review, a review of a diff, branch or pull request, a repository or security audit, a bug hunt, or a check of a diagram, animation or page before it ships. It holds the review method and the checklists. Never start a review on your own."
+disable-model-invocation: true
 license: MIT
 ---
 
@@ -21,6 +22,7 @@ Defaults: read the `## Python defaults` section of AGENTS.md; its `report` value
 
 Never miss:
 
+- A target that is not clear ("review this") is settled in one round, propose-first (`../tabby/references/ask.md`): the range (branch against its fork point, `git merge-base HEAD <default>`), the risk to weigh most (security, correctness, design) and whether to stop at findings or fix. A named diff or file needs no question.
 - Every finding names the file and line and the input or situation where it goes wrong. A smell with no such situation is not a finding.
 - A candidate vulnerability is a finding only after you traced it from input to sink and tried to disprove it. Rejected candidates are listed with the reason.
 - A clean diff or a clean audit gets the verdict and a `Checked` line, nothing more. Do not invent findings to look thorough.

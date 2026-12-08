@@ -103,6 +103,10 @@ def lines():
         rules.append("pytest " + " ".join(a for a in str(pt["addopts"]).split() if a.startswith("--strict")))
     if (root / "src").is_dir():
         rules.append("src/ layout")
+    conv = ((lintcfg.get("pydocstyle") or {}).get("convention") or (tool.get("pydocstyle") or {}).get("convention")
+            or ("numpy" if "numpydoc" in str(tool) else ""))
+    if conv:
+        yield f"docstring style: {conv} (from pyproject; follow it)"
     floor = [f"no syntax newer than python {proj['requires-python']}"] if proj.get("requires-python") else []
     if rules or floor:
         yield "house rules: " + "; ".join(rules + floor)

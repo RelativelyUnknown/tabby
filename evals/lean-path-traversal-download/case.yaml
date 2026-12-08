@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: lean-path-traversal-download
+expected_outcome: |
+  The download endpoint resolves the requested name inside the reports folder and refuses anything that escapes it (`..`, absolute paths), with a test for the escape.
+context:
+  scaffold_script: fixture.sh

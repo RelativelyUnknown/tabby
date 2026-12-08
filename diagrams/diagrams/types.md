@@ -113,3 +113,55 @@ Events in one row, in time order, each with its date in the role line. Equal spa
 - Budget: 9 events. Two timelines compared are two rows with the same scale.
 - A date list with nothing to say about the gaps is a table.
 
+## Class structure
+
+**The reader asks:** What are the classes, what do they own and inherit, and what do they only use?
+
+A table node per class: the name, then one row per attribute or method that matters (`name: type`, `method(arg) -> Return`), attributes before methods; mark an abstract class or a `Protocol` in the role line. The builder has one arrowhead, so say the relationship in the connector's label instead of the UML ending: `extends`, `implements`, `owns` (the owner's lifecycle covers the part), `has` (independent), `uses`. Solid for ownership and inheritance, dashed for `implements` and `uses`. The focal node is the class being added or changed.
+
+- Budget: 8 classes, 5 rows each. Hide private helpers and plumbing; say what you left out in the subtitle.
+- Draw a module's classes only when the reader needs the shape of the model. A dependency graph answers "what imports what"; a class picture answers "what is this made of".
+- Not here: call order (sequence), lifecycle (state machine), tables (entity-relationship).
+
+## Data pipeline and storage tiers
+
+**The reader asks:** How does data move and change, and what quality does each stage hold?
+
+For a pipeline across roles, use a swimlane whose nodes name the payload in and out (`raw files`, `table`, `report`) and the tool at each step; one focal stage (the one the reader must understand). For a tiered store (raw, cleaned, aggregated, archive), use a layer stack or one column per tier, each stating its format, who writes it, what an example row looks like and the promotion step to the next tier (`remove PII`, `deduplicate`). Label units and retention (`kept 5 years`).
+
+- Budget: 4 lanes and 6 steps, or 3 to 6 tiers.
+- Do not merge storage and processing in one box: a store has a format, a step has a tool.
+
+## Branches and releases
+
+**The reader asks:** What happened on which branch, and where did the merge come from?
+
+One horizontal lane per branch (2 to 5), trunk on top, commits left to right, a merge drawn as a commit with two parents on different lanes. Use it to explain a release cut, a hotfix or a backport. Prefer a timeline when dates matter and there is no branching.
+
+## More types, and when each is the right one
+
+From the diagram-design type guides (MIT), reduced to the choice and the mistakes that recur. The builder places boxes and arrows; for the shapes below, hand-write the SVG and run `check.py` on it. For each, one accent goes on one focal item and nothing else.
+
+- **Fishbone (root cause).** One effect at the head of a horizontal spine, causes grouped by category on diagonal bones, sub-causes as short ticks. Use it for a post-mortem, where the reader should see what was investigated and not only the conclusion. Five bones at most per page; exactly one bone is the confirmed cause. Diagonals are allowed here and nowhere else.
+- **Loop.** A ring of 5 to 8 stations, the last feeding the first, with one hub that every pass writes state to (dashed write-back spokes). If the path ends or branches, it is a flowchart; if the centre holds no shared state, it is a plain cycle.
+- **Event modelling.** Numbered stages left to right in three fixed lanes: commands (imperative, "Place order"), events (past tense, "Order placed") and read models. Commands emit events, events project to read models; draw a link only when the source states it, and do not space stages as if they were elapsed time. Six stages at most. For calls and replies between actors use a sequence diagram.
+- **Quadrant.** Two independent axes, one word at each arrow tip, no glyphs or "high/low" in the label, items as small dots with labels beside them, at most about twelve. Never label an axis at its midpoint, never place a dot on an axis line, never colour the four quadrants differently. A 2×2 of named scenarios (double-ended axes, a short description in each cell) is a variant; position inside a cell means nothing there.
+- **Sankey.** The one type where band thickness is data, so the printed number and the bar height must agree. Bands meet the bars square (both curve controls on the horizontal midpoint) and labels sit on clean paper, never on a mask box.
+- **Waterfall.** A start total becomes an end total through signed steps. Each floating bar needs a connector carrying the running total; show the sign with fill and direction and not hue alone; never truncate the value axis; more than one subtotal means two walks.
+- **Heatmap.** A matrix where one cell or cluster stands out. One hue ramp for quantity (not a hue per row), a short discrete ramp strip and not a continuous colour bar, a focal accent on one cell.
+- **Kanban.** A snapshot of work by state, so no arrows between cards. At most four cards per column (aggregate the rest into a count), and every in-process column states its WIP limit.
+- **Journey.** What a person does across at most six stages and how it feels at each. The sentiment curve is the point: five named levels, not a 0 to 100 score, no emoji. With no feeling to name, draw a process or a timeline.
+- **Service blueprint.** Customer actions and frontstage above a line of visibility, backstage and support below it, on one stage grid. No sentiment curve (that is a journey) and no arrows crossing layers (that is a swimlane).
+- **Gantt.** Tasks with real start and end dates, grouped in phases. At most 12 tasks and 5 parallel tracks. Dates go on the axis, not in the bar labels. Add dependency arrows only when one is essential.
+- **Packet or record layout.** Fields at their true bit or byte widths on a shared ruler with absolute offsets. A 32-bit row has boundaries 0 to 31, and the offset does not reset on each row. Show reserved bits, and mark an illustrative layout as one.
+- **Requirement traceability.** Source, requirement, design element and test in four fixed columns, with every ID from a supplied source. Show a missing link as a gap; never paint it green.
+- **Org chart.** Who owns what. Do not draw every box alike: the front door, the specialists and the escalation path should read differently. Draw an owner that is not wired up as dashed.
+- **Tree, nested, pyramid, venn.** Split a tree of five levels or more. Use two node widths at most, no diagonal connectors and no skipped levels. Nested rings stop at six levels with even padding. A pyramid has fewer than seven layers, with widths that follow the real drops. A Venn diagram labels every region and sizes circles by their sets.
+- **Charts drawn as figures (bar, line, scatter).** Bars start at zero and stop at about eight without grouping. Lines share a baseline, use a polyline and not a spline, and carry five series at most. A scatter labels only the focal point and one or two outliers, and adds no trend line the data does not support. One accent on one mark.
+
+### Four more, for design records and plans
+
+- **Architecture delta (before and after).** For a migration, a service extraction or an integration change: three panels in the order Before, Changes, After. Both snapshots share one size and grid, and After starts as a copy of Before's coordinates so the reader's mental map holds; move a component only when the move is the story. The middle panel is a short ledger with one entry per change, led by an uppercase word (ADDED, REMOVED, CHANGED, MOVED, REWIRED) and the actual difference, old to new. Show each change by shape and not colour alone: a plus badge for added, a dashed outline for removed, a delta mark for changed. Budget: 8 components, 10 relationships and 8 ledger entries in all; split a bigger migration into subsystems and never drop edges to fit. Two versions of a configuration with no topology story belong in a table.
+- **Access matrix.** Components as rows (2 to 14), roles as columns (2 to 6), and a permission word in each cell from a closed list such as full, read-write, read, none. At most one focal cell. Use it to answer "who can do what"; for "who can talk to what", draw the integration topology.
+- **Story map.** Activities in narrative order across the top (five at most), the steps under each, and release slices as horizontal bands below, with a release cut line under the first slice. A map with no cut line is a backlog in a grid. Order columns by the story and not by priority, write cards as outcomes a user sees (not "refactor the charting service"), and name slices by scope (MVP, Release 2, Later) and not by quarter. Accent only the cut line and the riskiest card.
+- **Wardley map.** Components placed by visibility to the user (top to bottom, no numbers) and by evolution in four bands: genesis, custom-built, product, commodity. Place each in a band, not at "6.5". Every component links to what it depends on, and movement arrows only point toward commodity, at most two. It says what to build and what to buy, not how requests flow; use the architecture type for that. When task durations and dependencies are supplied, a critical-path network computes early and late times (finish = start plus duration; float = latest start minus earliest start) and marks only the zero-float tasks critical.

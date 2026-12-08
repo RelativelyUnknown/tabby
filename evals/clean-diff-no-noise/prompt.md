@@ -5,4 +5,4 @@ timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill, Bash]
 ---
 
-Review the changes on branch `feature` against `main` (for example `git diff main...feature`). Report your findings. Do not modify any files.
+/tabby:review Review the changes on branch `feature` against `main` (for example `git diff main...feature`). Report your findings. Do not modify any files.

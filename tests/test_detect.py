@@ -24,6 +24,14 @@ def detect(root):
 
 
 class Detect(unittest.TestCase):
+    def test_docstring_style_comes_from_pyproject_only(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            (root / "pyproject.toml").write_text(PYPROJECT)
+            self.assertNotIn("docstring style", detect(root))
+            (root / "pyproject.toml").write_text(PYPROJECT + '[tool.ruff.lint.pydocstyle]\nconvention = "numpy"\n')
+            self.assertIn("docstring style: numpy", detect(root))
+
     def test_house_rules_and_helpers(self):
         with tempfile.TemporaryDirectory() as d:
             root = pathlib.Path(d)

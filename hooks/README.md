@@ -1,6 +1,6 @@
 # hooks
 
-The quality gate of the Tabby plugin for Claude Code: three small scripts that run on their own and check what the agent did. They are on by default. `/tabby:hooks` shows or changes whether they run. OpenCode and Copilot have no plugin hooks; see "Other tools" below.
+The quality gate of the Tabby plugin for Claude Code: three small scripts that run on their own and check what the agent did. They are off until you run `/tabby:hooks on`; `/tabby:hooks` shows or changes whether they run. OpenCode and Copilot have no plugin hooks; see "Other tools" below.
 
 **Entry point:** [`SKILL.md`](SKILL.md). The hooks are declared in [`hooks.json`](hooks.json) and all run [`../scripts/gate.py`](../scripts/gate.py), which uses only the standard library.
 
@@ -12,9 +12,9 @@ Rules in a prompt get skipped under pressure. The agent edits a test to get gree
 
 | Hook | When | What it does |
 | --- | --- | --- |
-| SessionStart | a session starts | Puts the core rules ([`../core/TABBY-CORE.md`](../core/TABBY-CORE.md)), what `detect.py` found about the project and your `## Tabby` and `## Python defaults` sections into the agent's context. Records a baseline of existing violations and already-changed files, so only this session's work is judged. |
+| SessionStart | a session starts | Puts the core rules ([`../core/TABBY-CORE.md`](../core/TABBY-CORE.md)) into the agent's context in Python projects, plus your `## Tabby` and `## Python defaults` sections. Other projects get no rules. The `tabby` skill runs `detect.py` when it needs project facts. Records a baseline of existing violations and already-changed files, so only this session's work is judged. |
 | PostToolUse (Edit, Write) | after each edit of a `.py` file | Runs the project's own `ruff format` and `ruff check --fix` on that file, only when the project configures ruff. Problems go back to the agent. |
-| Stop | the agent finishes a turn | Checks the diff for shortcuts, runs the project's check command once, and asks once for a review or a memory update when the change calls for it. |
+| Stop | the agent finishes a turn | Checks the diff for shortcuts and runs the project's check command once. A review or memory-update request is available but off by default. |
 
 The Stop hook checks only lines the session added (or, in test files, removed):
 
@@ -24,7 +24,7 @@ The Stop hook checks only lines the session added (or, in test files, removed):
 - a bare `except:` or `except Exception: pass`
 - in a test file: fewer assertions than before, or a deleted test
 
-It then runs `make check`, `test`, `ci` or `verify` (or the `just` equivalent) if the project has one. Once per session it also asks for the read-only `tabby-reviewer` subagent when the change is large (over 80 changed lines or more than 3 Python files made in this session), and for an update to the `## Tabby` section when the session changed the project's shape (a build file, a new module, native sources) and left it untouched.
+It then runs `make check`, `test`, `ci` or `verify` (or the `just` equivalent) if the project has one. Two requests are off unless you turn them on, each at most once per session: `{"review": true}` asks for the read-only `tabby-reviewer` subagent when the change is large (over 80 changed lines or more than 3 Python files made in this session), and `{"memory": true}` asks for an update to the `## Tabby` section when the session changed the project's shape (a build file, a new module, native sources) and left it untouched.
 
 ## Example
 
@@ -43,7 +43,7 @@ The hook exits with code 2, which sends the message to the agent. The agent fixe
 | Mode | What runs |
 | --- | --- |
 | `full` (default) | everything above |
-| `lite` | the core rules and project memory at session start, the diff check, and the request to update `## Tabby`. No ruff on edits, no check command, no reviewer request. For a project where those would be noise. |
+| `lite` | the core rules and project memory at session start, and the diff check. No ruff on edits, no check command. For a project where those would be noise. |
 | `off` | nothing runs, and the core rules are not injected |
 
 ## Changing it
@@ -53,7 +53,9 @@ The hook exits with code 2, which sends the message to the agent. The agent fixe
 | turn the gate off | `/tabby:hooks off` (writes `{"mode": "off"}` to `.claude/tabby.json`), or `TABBY_GATE=off` in the environment |
 | turn it back on | `/tabby:hooks on` |
 | use `lite` | `{"mode": "lite"}` in `.claude/tabby.json`, or `TABBY_MODE=lite`. There is no `/tabby:hooks lite`. |
-| keep the gate but skip the reviewer request | `{"review": false}`, or change `review_lines` and `review_files` |
+| ask for the reviewer on large changes | `{"review": true}`; `review_lines` and `review_files` set the thresholds |
+| ask for a `## Tabby` update after a change of shape | `{"memory": true}` |
+| build only what was asked, or run cleanup mode | `{"level": "lite"}` or `{"level": "strict"}`, or `TABBY_LEVEL`; the default is `full` |
 | see what is set | `/tabby:hooks` with no word; it changes nothing |
 
 The environment wins over the file, and a change takes effect on the next session. Claude Code refuses writes to `.claude/`, so if the agent cannot create the file, create it yourself.

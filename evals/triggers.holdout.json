@@ -1,0 +1,246 @@
+[
+ {
+  "query": "Add idempotency to the charge endpoint",
+  "expect": "none"
+ },
+ {
+  "query": "Why is import time so slow? Find and fix",
+  "expect": "none"
+ },
+ {
+  "query": "the importer crashes when a row has no email",
+  "expect": "none"
+ },
+ {
+  "query": "build a small service that receives webhooks and queues them",
+  "expect": "none"
+ },
+ {
+  "query": "Write a function that merges overlapping time ranges",
+  "expect": "none"
+ },
+ {
+  "query": "Use the strategy pattern to remove this if/elif chain",
+  "expect": "none"
+ },
+ {
+  "query": "Replace requests with httpx in the client module",
+  "expect": "none"
+ },
+ {
+  "query": "our C extension leaks memory in parse(), find it",
+  "expect": "none"
+ },
+ {
+  "query": "CI is red on main since yesterday, the test_export job fails with a KeyError. Can you take a look?",
+  "expect": "none"
+ },
+ {
+  "query": "Wrap this C library with a Python extension",
+  "expect": "none"
+ },
+ {
+  "query": "Write a function that retries an HTTP call three times",
+  "expect": "none"
+ },
+ {
+  "query": "Add async support to the HTTP client wrapper",
+  "expect": "none"
+ },
+ {
+  "query": "Implement rate limiting for the public API",
+  "expect": "none"
+ },
+ {
+  "query": "turn this script into an installable CLI package",
+  "expect": "none"
+ },
+ {
+  "query": "the CLI exits 0 even when the upload fails",
+  "expect": "none"
+ },
+ {
+  "query": "the test_login test is flaky, figure out why",
+  "expect": "none"
+ },
+ {
+  "query": "after the last merge two tests started failing in test_billing.py, make them pass",
+  "expect": "none"
+ },
+ {
+  "query": "Add a CSV export option to the orders command",
+  "expect": "none"
+ },
+ {
+  "query": "Cache the result of this expensive lookup",
+  "expect": "none"
+ },
+ {
+  "query": "Make the report generation faster, it takes 40 seconds",
+  "expect": "none"
+ },
+ {
+  "query": "Add a --verbose flag to the CLI",
+  "expect": "none"
+ },
+ {
+  "query": "Rename this helper and update all its call sites",
+  "expect": "none"
+ },
+ {
+  "query": "Rewrite this slow inner loop in Rust and expose it with PyO3",
+  "expect": "none"
+ },
+ {
+  "query": "add type hints to src/pkg/io.py",
+  "expect": "none"
+ },
+ {
+  "query": "test_retry is flaky, it fails about one run in five",
+  "expect": "none"
+ },
+ {
+  "query": "Refactor parse_config to be simpler without changing behaviour",
+  "expect": "none"
+ },
+ {
+  "query": "write unit tests for parse_duration",
+  "expect": "none"
+ },
+ {
+  "query": "Add pytest fixtures for the database layer",
+  "expect": "none"
+ },
+ {
+  "query": "fix mypy errors in src/",
+  "expect": "none"
+ },
+ {
+  "query": "set up GitHub Actions to run our checks on pull requests",
+  "expect": "none"
+ },
+ {
+  "query": "Give me a recipe for banana bread",
+  "expect": "none"
+ },
+ {
+  "query": "Convert 72 Fahrenheit to Celsius",
+  "expect": "none"
+ },
+ {
+  "query": "How does TCP congestion control work?",
+  "expect": "none"
+ },
+ {
+  "query": "What does the GIL do?",
+  "expect": "none"
+ },
+ {
+  "query": "Help me plan a three-day trip to Lisbon",
+  "expect": "none"
+ },
+ {
+  "query": "Write a SQL query for the top 10 customers by revenue",
+  "expect": "none"
+ },
+ {
+  "query": "Fix the TypeScript error in src/components/Table.tsx",
+  "expect": "none"
+ },
+ {
+  "query": "Summarise this meeting transcript",
+  "expect": "none"
+ },
+ {
+  "query": "Create a Kubernetes deployment manifest for nginx",
+  "expect": "none"
+ },
+ {
+  "query": "Write a regex that matches a UK postcode",
+  "expect": "none"
+ },
+ {
+  "query": "Design a logo for my bakery",
+  "expect": "none"
+ },
+ {
+  "query": "Plan a three-day trip to Lisbon",
+  "expect": "none"
+ },
+ {
+  "query": "Add an index to the orders table in this Postgres migration file",
+  "expect": "none"
+ },
+ {
+  "query": "Draft a tweet announcing our launch",
+  "expect": "none"
+ },
+ {
+  "query": "Set up ESLint and Prettier for this repo",
+  "expect": "none"
+ },
+ {
+  "query": "Turn this list of recipes into a weekly meal plan",
+  "expect": "none"
+ },
+ {
+  "query": "Write a haiku about databases",
+  "expect": "none"
+ },
+ {
+  "query": "Explain how decorators work",
+  "expect": "none"
+ },
+ {
+  "query": "Write a haiku about Mondays",
+  "expect": "none"
+ },
+ {
+  "query": "Fix this JavaScript: const x = [1,2,3].map(n => n*2",
+  "expect": "none"
+ },
+ {
+  "query": "What does HTTP status 418 mean?",
+  "expect": "none"
+ },
+ {
+  "query": "Check this diagram I made before I put it in the README",
+  "expect": "none"
+ },
+ {
+  "query": "Design a README header image for this Python library",
+  "expect": "none"
+ },
+ {
+  "query": "Add docstrings to the public functions in client.py",
+  "expect": "none"
+ },
+ {
+  "query": "Document how to run the project locally",
+  "expect": "none"
+ },
+ {
+  "query": "Does the README still match the code?",
+  "expect": "none"
+ },
+ {
+  "query": "Add a chart of signups to the dashboard",
+  "expect": "none"
+ },
+ {
+  "query": "Add a landing page for the library to the docs site",
+  "expect": "none"
+ },
+ {
+  "query": "Add a table with sorting to the orders page",
+  "expect": "none"
+ },
+ {
+  "query": "Audit the repo and tell me what to clean up first",
+  "expect": "none"
+ },
+ {
+  "query": "Check my pull request for anything risky",
+  "expect": "none"
+ }
+]

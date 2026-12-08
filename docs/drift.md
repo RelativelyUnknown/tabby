@@ -4,7 +4,7 @@ Documentation drifts when code changes and the page that describes it is not in 
 
 ## After a code change
 
-Search the repository for each thing you renamed, removed or changed (`git grep -n "<old name>"`), including docs, the README, examples, `.env.example`, CI files and docstrings. Then check the places that describe behaviour without naming it:
+On a branch, scope the check to the branch: the changed files are `git diff --name-only $(git merge-base HEAD <default>)..HEAD`, and only docs that mention what they changed are in play. Search the repository for each thing you renamed, removed or changed (`git grep -n "<old name>"`), including docs, the README, examples, `.env.example`, CI files and docstrings. Then check the places that describe behaviour without naming it:
 
 | You changed | Check |
 | --- | --- |
@@ -14,6 +14,8 @@ Search the repository for each thing you renamed, removed or changed (`git grep 
 | An endpoint, status code or response field | the API reference or OpenAPI file, client examples |
 | A dependency, Python version or platform | README requirements, `pyproject.toml` classifiers, CI matrix |
 | An error message | the troubleshooting page that quotes it |
+
+Generated docs fail in known ways; check a draft for them: a repeated title or intro, a command, flag, parameter or UI name that is not in the code, a new page where an existing one fits, a page that opens with the product instead of the reader's task, and promises of future features. Each is a finding with the line.
 
 Update what your change made false, in the same change. Leave unrelated stale text alone and mention it.
 
