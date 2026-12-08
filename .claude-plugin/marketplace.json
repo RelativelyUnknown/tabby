@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "tabby",
-      "description": "Nine skills for Python projects: tabby (development, with Rust, C, C++ and Zig extensions), review, docs, diagrams and frontend, plus the commands interview, debt, voice and hooks, which run only when asked.",
+      "description": "Eleven skills for Python projects, each run only when you ask: tabby (development, with Rust, C, C++ and Zig extensions), review, docs, diagrams, frontend, prune, explain, debt, interview, voice and hooks.",
       "source": "./",
       "category": "development"
     }

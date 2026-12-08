@@ -53,7 +53,7 @@ Review, docs, diagrams and frontend work have their own skills; they run when th
 
 ## Project memory
 
-**With a `## Tabby` section** (the interview's answers; core rule 12). The hooks print it at session start; elsewhere, read it before the first edit.
+**With a `## Tabby` section** (the interview's answers; core rule 12). With the hooks on they print it at session start; otherwise read it before the first edit.
 
 1. Before designing, name in one line the entries that shape the task. If it has a `reviewed:` hash and this is new work (a feature, refactor or release), run `references/memory-check.md`. Follow `kind:`, `always:`, `ask-first:`, `never:` and `decided:`; respect `out-of-scope:`.
 2. For each `growth:` item, ask what today's choice does to it: a key, data shape, module boundary or build setup it would have to undo is the wrong choice. Build the seam, not the feature (`references/growth.md`; "When an item becomes real" when the task builds one). An `open:` item the task needs: ask it now.

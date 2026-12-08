@@ -2,14 +2,14 @@
 
 Tabby's own text, code and pictures are MIT-licensed (see `LICENSE`). It was written after reading a lot of other people's work and using a lot of other people's tools, and this page says what came from where.
 
-There are five kinds of debt, ordered by how much each one binds us:
+The material comes in four kinds, ordered by how much each one binds us:
 
 1. **Files shipped with the package.** Two fonts and an icon set. Their licences travel with them, in the folders named below.
 2. **Text adapted from another project.** One source, wshobson/agents. Its copyright line is repeated here, and the MIT licence requires that notice to stay with any copy of the adapted pages.
 3. **Bundled data and verbatim copies.** Tables and text files taken from other projects, each with its licence beside it (sections 6 and 7).
 4. **Ideas only.** Everything else. Each idea was restated in Tabby's own words for Python (and Rust, C, C++ and Zig behind it); no text, example, image or code was copied. The sources are listed as credit, not because a licence asks for it.
 
-Section 5 lists the tools used to build and check the package. None of them is a dependency of Tabby or ships in it.
+Section 5 is not a kind of material: it lists the tools used to build and check the package. None of them is a dependency of Tabby or ships in it.
 
 ## At a glance
 
