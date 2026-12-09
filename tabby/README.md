@@ -32,7 +32,7 @@ The main skill of the Tabby plugin. It loads at the start of any Python code tas
 | `dependencies/` | adds or chooses a package, touches CI or Docker | choosing dependencies, [dependency hygiene](development/dependencies/dependency-hygiene.md), uv workflows |
 | `performance/` | is slow | profiling |
 | `application/` | is an HTTP service, worker or scheduler | service smells, HTTP design, FastAPI and Django, async, settings, logging, database, deployment, retries and timeouts |
-| `library/` | is a library others import, or Rust, C, C++ or Zig behind Python | public API, [public surface budget](development/library/shared/public-surface-budget.md), packaging, release, and one page per native language, porting a function and building wheels |
+| `library/` | is a library others import, or Rust, C, C++ or Zig behind Python | public API, [public surface budget](development/library/shared/public-api-design.md), packaging, release, and one page per native language, porting a function and building wheels |
 | `assets/` | needs a template | `Makefile`, `ci.yml`, `pyproject.toml`, `release.yml`, `tox.ini`, native build files |
 
 Other pieces:

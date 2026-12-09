@@ -51,7 +51,7 @@ It misses `from shop import web` (the module it sees is `shop`); the import-lint
 ## Other rules worth a check
 
 - A package that must stay light (a library core, a CLI start-up path) imports nothing outside the standard library: the same test with an allow-list instead of a ban list.
-- The public API did not change by accident: [public-surface-budget.md](../library/shared/public-surface-budget.md).
+- The public API did not change by accident: [public-api-design.md](../library/shared/public-api-design.md).
 - A function or file over a size you chose when you drew the boundary (a test that counts lines is crude but enough to start the conversation).
 
 ## When one fails

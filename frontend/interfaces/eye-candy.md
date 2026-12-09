@@ -11,7 +11,7 @@ Eye candy is visual pleasure that belongs to the subject: a moment of scale, dep
 5. **Depth.** Two elevation levels at most. Shadows tinted toward the ground colour, low in opacity, one light direction. No glass, no glow.
 6. **Colour.** One accent and one second tone. One full-bleed colour block or inverted band per page, with contrast checked.
 7. **Imagery.** The product's own art, screenshots or output, cropped off an edge. No stock photos, no abstract blobs. Every image has alt text.
-8. **Motion.** Transform and opacity only, 150 to 400 ms. Reveal on scroll once, and loop nothing but a muted diagram. Every animation has a `prefers-reduced-motion` fallback.
+8. **Motion.** Transform and opacity only, with durations from `motion-rules.md`. Reveal on scroll once, and loop nothing but a muted diagram. Every animation has a `prefers-reduced-motion` fallback.
 9. **Texture.** Grain only on large surfaces and only for tactile subjects. A gradient is never filler.
 10. **Type.** One display moment with tight tracking. Never gradient text.
 11. **Micro-feedback.** Every control has hover, pressed and focus states; actions such as copy confirm.

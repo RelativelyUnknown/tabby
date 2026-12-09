@@ -80,7 +80,7 @@ When the user wants a report a tool can read (CI, a ticket import, a diff betwee
 
 ## Report shape
 
-Short means no filler, never a missing fact. Verdict first, in one line. Then one entry per finding: `file:line`, the path from entry to sink in at most two sentences, the fix in one. No preamble, no restating the task, no announcing what you will do, no closing recap or offer, and no mention of this guide or of checks you skipped. Say each thing once; related observations go in one trailing line. Leave out clean code, stubs, style and "no tests"; a hardening note is one line each at the end. Coverage is three lines: read, ran, not checked. Never cut `not`, `never`, `no`, `only`, numbers, paths, function names or a quoted error; use full sentences for a warning about something irreversible. With `report: terse`, give only the verdict and one line per finding.
+Short means no filler, never a missing fact. Verdict first, in one line. Then one entry per finding: `file:line`, the path from entry to sink in at most two sentences, the fix in one. No preamble, no restating the task, no announcing what you will do, no closing recap or offer, and no mention of this guide; checks you skipped are named once, in the coverage lines. Say each thing once; related observations go in one trailing line. Leave out clean code, stubs, style and "no tests"; a hardening note is one line each at the end. Coverage is three lines: read, ran, not checked. Never cut `not`, `never`, `no`, `only`, numbers, paths, function names or a quoted error; use full sentences for a warning about something irreversible. With `report: terse`, give only the verdict and one line per finding.
 
 ### An independent check before you report
 

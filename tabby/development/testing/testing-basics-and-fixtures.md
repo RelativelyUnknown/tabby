@@ -4,7 +4,7 @@ Tests are the spec. They change only when the spec changes, and every test must 
 
 A test is evidence about behaviour. Ask of any test: if the behaviour broke, would this notice, and does the expected value come from the spec rather than from the code under test? A test that cannot fail, or that was bent to pass, is not evidence; the rules below protect that.
 
-## Never-miss rules (every rigor level)
+## Never-miss rules
 
 1. **Never edit, delete, skip or xfail an existing test to get green.** Never weaken an assertion (`is not None` for `== expected`, wider tolerance, looser regex). If a test contradicts the spec, the docstring or the task, stop treating it as yours to fix: leave it untouched, finish the rest of the work, and report the test, the line it contradicts and the change you propose.
 2. **A bug fix starts red.** Write the test first, run it, confirm it fails for the right reason (quote the failure), then fix the code, then run the full suite. A test you never saw fail proves nothing.
@@ -16,7 +16,7 @@ A test is evidence about behaviour. Ask of any test: if the behaviour broke, wou
 
 **Redesign exception.** Only when the task explicitly asks for a redesign, read the redesign section of [test-rigor-property-and-release.md](test-rigor-property-and-release.md) first; otherwise rule 1 holds.
 
-## Writing tests (every `rigor` level)
+## Writing tests
 
 - Put a new test where the project's tests already live and match their naming: existing `tests/test_orders.py` or a flat `tests/` means the new test goes there, not in a new subfolder. With no convention, mirror the package: `src/pkg/billing/invoice.py` pairs with `tests/billing/test_invoice.py`. With the `src` layout, test the importable (installed) package, not the source tree.
 - One behavior per test; the name states it: `test_expired_token_raises_auth_error`.
@@ -26,11 +26,9 @@ A test is evidence about behaviour. Ask of any test: if the behaviour broke, wou
 - Assert on outputs and behavior, not on a mock having been called.
 - Reproducing a failure: smallest input first; keep the failing input as a permanent parametrized case.
 
-## Rigor levels (`rigor`, default `full`)
+## How much rigor
 
-- `lite`: The rules above. Nothing else is required.
-- `full`: Everything in "Full" below, and read [test-mocking.md](test-mocking.md).
-- `ultra`: `full`, plus read [test-rigor-property-and-release.md](test-rigor-property-and-release.md) (property-based tests, mutation testing, release gates) and apply it; for pure decision, money or parsing logic also [proof-based-testing.md](proof-based-testing.md) (laws as if-and-only-if, solver search, mutation audit). Their examples use `uv`; with another runner, use its equivalents.
+Choose by what a wrong answer costs, and say what you chose. The rules above always apply. Beyond them: the "Full" section below and [test-mocking.md](test-mocking.md) suit most code that others rely on; code that decides money, permissions or parsing, or a release gate, earns more: [test-rigor-property-and-release.md](test-rigor-property-and-release.md) (property tests, mutation testing, release gates) and [proof-based-testing.md](proof-based-testing.md) (laws, solver search, mutation audit). A throwaway script earns less. Their examples use `uv`; with another runner, use its equivalents. A `rigor:` value the project sets is a default for these choices, not a switch.
 
 ## Full
 

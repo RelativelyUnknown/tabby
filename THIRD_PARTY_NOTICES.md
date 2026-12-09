@@ -126,7 +126,7 @@ Written from general knowledge of these ideas and from the tools' own documentat
 | Architectural fitness functions | Neal Ford, Rebecca Parsons and Patrick Kua, *Building Evolutionary Architectures* | `architecture-fitness-functions.md` |
 | Parse, don't validate; making illegal states unrepresentable | Alexis King; Yaron Minsky | `parse-dont-validate.md` |
 | Sans-I/O protocol cores | the sans-io project; the h11, wsproto and h2 libraries as examples | `sans-io-core.md` |
-| Hyrum's law | Hyrum Wright | `tabby/development/library/shared/public-surface-budget.md` |
+| Hyrum's law | Hyrum Wright | `tabby/development/library/shared/public-api-design.md` |
 | Expand and contract (parallel change) | Joshua Kerievsky; common database-migration practice | `workflow/deprecation-and-migration.md` |
 | Walking skeleton and tracer bullet | Alistair Cockburn; Andrew Hunt and David Thomas | `workflow/specs-and-slices.md` |
 | Chesterton's fence | G. K. Chesterton | `workflow/refactoring.md` |
@@ -150,7 +150,7 @@ Not dependencies and not shipped. They were run here to make and verify the page
 | mutmut (3.8.1) | BSD-3-Clause | the mutation audit in `proof-based-testing.md` |
 | import-linter (2.16) | BSD-2-Clause | the layering contracts in `architecture-fitness-functions.md` |
 | deptry (0.25.1) and vulture (2.16) | MIT | the dependency and dead-code checks in `dependency-hygiene.md` |
-| griffe (2.4.1) | ISC | the public-API comparison in `public-surface-budget.md` |
+| griffe (2.4.1) | ISC | the public-API comparison in `public-api-design.md` |
 
 Versions are the ones the quoted output came from. The GitHub Actions behaviour, Semgrep's file-size skipping and Python 3.14 `pdb` attach were not run and are marked as such on their pages.
 

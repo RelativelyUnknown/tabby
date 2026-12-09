@@ -10,7 +10,7 @@ Boxes grouped by what they share: a process, a host, a repository, a trust bound
 
 - Builder: nodes in one or two rows, one zone per group, `main` connectors for the request path, `secondary` for the rest, `optional` for retry and build-time links. Example: `assets/diagram/examples/service-request.json`.
 - One part feeding several (a router, a queue to its consumers): put the targets in a column and use the `z` route with `slot` ([../connectors-and-icons.md](connectors-and-icons.md)); example `assets/diagram/examples/fan-out.json`.
-- Budget: 9 nodes, 12 connections, one or two focal nodes (the part the reader came to understand).
+- Budget (here and below, a starting point: a picture past it is usually two pictures, so ask what the reader needs, not whether it fits): 9 nodes, 12 connections, one or two focal nodes (the part the reader came to understand).
 - Name the node by what it is (`Queue`) and its role by what it runs (`redis list`). Ports and paths go in mono (`"mono": true`).
 - Every part and arrow must be real: one you cannot point to in the code is marked as assumed or left out.
 - Past 9 nodes: an overview with one zone per subsystem, then one picture per subsystem.
@@ -140,9 +140,11 @@ One horizontal lane per branch (2 to 5), trunk on top, commits left to right, a 
 
 ## More types, and when each is the right one
 
+These are the types that recur, not a closed set: for a question none of them fits, design the picture from what the reader must see, and keep the same rules (one focal item, labels on clean ground, nothing invented).
+
 From the diagram-design type guides (MIT), reduced to the choice and the mistakes that recur. The builder places boxes and arrows; for the shapes below, hand-write the SVG and run `check.py` on it. For each, one accent goes on one focal item and nothing else.
 
-- **Fishbone (root cause).** One effect at the head of a horizontal spine, causes grouped by category on diagonal bones, sub-causes as short ticks. Use it for a post-mortem, where the reader should see what was investigated and not only the conclusion. Five bones at most per page; exactly one bone is the confirmed cause. Diagonals are allowed here and nowhere else.
+- **Fishbone (root cause).** One effect at the head of a horizontal spine, causes grouped by category on bones drawn with right-angle elbows (`check.py` fails diagonal segments), sub-causes as short ticks. Use it for a post-mortem, where the reader should see what was investigated and not only the conclusion. Five bones at most per page; exactly one bone is the confirmed cause. Diagonals are allowed here and nowhere else.
 - **Loop.** A ring of 5 to 8 stations, the last feeding the first, with one hub that every pass writes state to (dashed write-back spokes). If the path ends or branches, it is a flowchart; if the centre holds no shared state, it is a plain cycle.
 - **Event modelling.** Numbered stages left to right in three fixed lanes: commands (imperative, "Place order"), events (past tense, "Order placed") and read models. Commands emit events, events project to read models; draw a link only when the source states it, and do not space stages as if they were elapsed time. Six stages at most. For calls and replies between actors use a sequence diagram.
 - **Quadrant.** Two independent axes, one word at each arrow tip, no glyphs or "high/low" in the label, items as small dots with labels beside them, at most about twelve. Never label an axis at its midpoint, never place a dot on an axis line, never colour the four quadrants differently. A 2×2 of named scenarios (double-ended axes, a short description in each cell) is a variant; position inside a cell means nothing there.
