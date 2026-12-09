@@ -158,7 +158,7 @@ Tabby does the task first and never interviews you before it. Project memory liv
 
 ## Measured effect
 
-Same agent, with and without Tabby, on Claude Haiku 5.5 (`claude plugin eval`, 112 cases, run before 0.4 on the older set; the eval set has since been rewritten and now has 90 cases; this chart is the older run, a newer one is below it, regex and model-judged graders, 3 runs per case, November 2026).
+Same agent, with and without Tabby, on Claude Haiku 5.5 (`claude plugin eval`, regex and model-judged graders, 3 runs per case, November 2026). **This chart is from before 0.4**: it used the older rule set and a 112-case suite that has since been rewritten, so it does not measure the rules in this version. The suite now has 87 cases, and a full run on it has not been repeated since the 0.4 rewrite.
 
 <p align="center">
   <picture>
@@ -167,7 +167,7 @@ Same agent, with and without Tabby, on Claude Haiku 5.5 (`claude plugin eval`, 1
   </picture>
 </p>
 
-34 cases improve by 0.10 or more, 6 get worse and 72 stay within 0.10. On the current 90 cases (Haiku 5.5, 3 runs, hooks off and `/tabby:` prompts, assembled from one full run plus reruns of nine cases after grader fixes) the mean is 0.868 with Tabby and 0.743 without; 34 cases are better, 6 worse and 50 tied, at about 78% more turns and 79% more cost. A run with Tabby takes about 25% more turns and costs about 59% more, because of the core rules, the end-of-turn checks and the reviewer subagent.
+In that run 34 cases improved by 0.10 or more, 6 got worse and 72 stayed within 0.10. A four-case rerun on the 0.4 set (3 runs per arm, after grader fixes) gave 0.83 with Tabby and 0.70 without; four cases is a sample, not a measurement. Runs with Tabby take more turns and cost more, because of the core rules and the checks.
 
 The score does not capture everything. What the code itself looked like, on 10 cases checked in detail:
 
@@ -185,7 +185,7 @@ A second, hands-on check is in [`experiments/io-uring-comparison/`](experiments/
 <details>
 <summary><strong>Re-run it yourself</strong></summary>
 
-How to re-run the evals, read the summary and run the ablation arms is in [TESTING.md](TESTING.md). Check the eval environment first: the sandbox needs pytest and the fixtures' packages installed, or every score measures that handicap. All 114 cases (the measurement above used the first 112), grouped by what they check, are in the [case catalogue](TESTING.md#case-catalogue).
+How to re-run the evals, read the summary and run the ablation arms is in [TESTING.md](TESTING.md). Check the eval environment first: the sandbox needs pytest and the fixtures' packages installed, or every score measures that handicap. All cases, grouped by what they check, are in the [case catalogue](TESTING.md#case-catalogue).
 
 </details>
 
