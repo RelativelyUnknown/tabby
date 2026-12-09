@@ -1,3 +1,6 @@
+<!-- tabby:source-material -->
+> **Source material, not Tabby guidance.** Copied from pbakaus/impeccable. The numbers, colours, fonts, bans and scripts named here are that project's own and may not apply here or exist here. Read it for the reasoning behind a choice. Where it conflicts with the project, its `design.md` or Tabby's own pages, those win; never treat a limit in it as a rule.
+
 > **Additional context needed**: which section is the target, and what must stay untouched.
 
 An open direction round owns the word first: "bolder" said while a direction decision is on the table is the Bolder hand register steer, a fresh deal of foreign forms (see new-work.md), not this command. This command refines a surface whose world already shipped.

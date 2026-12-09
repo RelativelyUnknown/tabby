@@ -1,3 +1,6 @@
+<!-- tabby:source-material -->
+> **Source material, not Tabby guidance.** Copied from cathrynlavery/diagram-design. The numbers, colours, fonts, bans and scripts named here are that project's own and may not apply here or exist here. Read it for the reasoning behind a choice. Where it conflicts with the project, its `design.md` or Tabby's own pages, those win; never treat a limit in it as a rule.
+
 # Git graph
 
 **Best for:** branching models, release and hotfix flows, backports, and explaining a rebase versus a merge. Use it when the claim is *what happened on which branch*, with time reading left to right and a merge existing only as a commit that has two parents.

@@ -1,3 +1,6 @@
+<!-- tabby:source-material -->
+> **Source material, not Tabby guidance.** Copied from Leonxlnx/taste-skill. The numbers, colours, fonts, bans and scripts named here are that project's own and may not apply here or exist here. Read it for the reasoning behind a choice. Where it conflicts with the project, its `design.md` or Tabby's own pages, those win; never treat a limit in it as a rule.
+
 # Performance budget
 
 Run `node scripts/perf.mjs <site/index.html>` (Node 22 or later) on every finished page. It loads the page in headless CPU Chrome at 1440 and 390 wide, waits until the effects near the viewport are mounted, scrolls to the bottom and prints PASS, WARN or FAIL. Fix every FAIL. `--json <file>` also writes the result to that file; `--runs N` sets the number of timing loads (default 3).

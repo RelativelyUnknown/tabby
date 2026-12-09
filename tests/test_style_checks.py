@@ -120,6 +120,33 @@ class Tells(unittest.TestCase):
         for gone in ("built the same way", "flat page", "uses accent"):
             self.assertNotIn(gone, out)
 
+    def test_linked_stylesheet_counts_toward_the_page(self):
+        d = pathlib.Path(tempfile.mkdtemp())
+        (d / "s.css").write_text(".c{box-shadow:0 2px 8px #0003;transition:opacity .2s}")
+        page = '<!doctype html><html lang=en><head><title>t</title><meta name=description content=d><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href="/static/s.css"></head><body><main><h1>a</h1><svg aria-hidden=true></svg><section>x</section></main></body></html>'
+        (d / "p.html").write_text(page)
+        _, out = run(TELLS, str(d))
+        self.assertNotIn("flat page", out)
+        (d / "s.css").write_text(".c{color:red}")
+        _, out = run(TELLS, str(d))
+        self.assertIn("flat page", out)
+
+    def test_accessibility_basics_ported_from_axe_and_html_validate_warn(self):
+        d = pathlib.Path(tempfile.mkdtemp())
+        bad = ('<!doctype html><html lang=en><head><title>t</title><meta name=description content=d><meta name=viewport content="width=device-width,user-scalable=no"></head>'
+               '<body><section><h1>a</h1><h1>b</h1><input type=text placeholder=Email><div onclick="go()">Go</div><a href="/x">click here</a><button></button>'
+               '<p id=x></p><p id=x></p><style>.s{font-size:10px;animation:a 1s}</style></section></body></html>')
+        (d / "bad.html").write_text(bad)
+        _, out = run(TELLS, str(d / "bad.html"))
+        for want in ("no <main>", "<h1> elements", "blocks pinch zoom", "no <label for>", "used as a button", "click here", "empty <button>", "duplicate id", "under 12px"):
+            self.assertIn(want, out)
+        good = ('<!doctype html><html lang=en><head><title>t</title><meta name=description content=d><meta name=viewport content="width=device-width,initial-scale=1"></head>'
+                '<body><main><h1>a</h1><label for=e>Email</label><input id=e type=email><button type=submit>Send</button></main></body></html>')
+        (d / "good.html").write_text(good)
+        _, out = run(TELLS, str(d / "good.html"))
+        for gone in ("no <main>", "<h1> elements", "pinch zoom", "no <label for>", "used as a button", "empty <button>", "duplicate id"):
+            self.assertNotIn(gone, out)
+
 
 class Prose(unittest.TestCase):
     def doc(self, text):

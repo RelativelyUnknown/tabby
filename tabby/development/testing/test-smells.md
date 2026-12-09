@@ -18,4 +18,6 @@ Same format as [code-smells.md](../code/code-smells.md): the smell, `→`, the f
 - A property or contract that only forbids ("never allow X") → add the if-and-only-if: what must be allowed; a function that refuses everything must fail it ([proof-based-testing.md](proof-based-testing.md))
 - A law, `@invariant` or `@ensure` loosened, an `assume()` added or a strategy narrowed to get green → fix the code; a law that contradicts the spec goes to the user
 - "Proved" or "verified" said of a Hypothesis or CrossHair run → "searched, no counterexample in budget N"
+- A rejection test that asserts only the status code (403, 404, 409, 422) → also assert the reason: the error code or message, and that nothing changed (the row is not written, the number is not held); a wrong rejection for the wrong reason must fail it
+- A claim that only one of two callers can win (a hold, a stock count, a unique name) with no test that races them → start two requests together (threads or `asyncio.gather`) and assert exactly one succeeds and the state is consistent
 - Tests of trivial getters, the language or a library, added to raise coverage → delete them

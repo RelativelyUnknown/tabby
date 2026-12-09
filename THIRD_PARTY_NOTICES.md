@@ -168,7 +168,7 @@ Not bundled: MoMAColors, the other ui-ux-pro-max tables (styles, icons, motion p
 
 ## 7. Verbatim copies
 
-Unmodified text files, read on demand and never loaded by a task. Each folder holds its source's licence. Entry files are renamed `ORIGINAL-SKILL.md` so no tool mistakes them for skills of this plugin. Images, scripts and asset kits are not copied.
+Text files with a one-line source-material banner added, and with pages that only run the source's own tooling removed (see each folder's README), read on demand and never loaded by a task. Each folder holds its source's licence. Entry files are renamed `ORIGINAL-SKILL.md` so no tool mistakes them for skills of this plugin. Images, scripts and asset kits are not copied.
 
 | Source | Licence | Where | Files |
 | --- | --- | --- | --- |

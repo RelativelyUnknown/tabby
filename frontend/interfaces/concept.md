@@ -8,7 +8,10 @@ Infer from the project (logo colours, README tone, existing templates, the UI st
 
 - How do readers use it: scan for a number, or read and compare? (sets density)
 - Data shape: a few figures, or tables? (sets type and layout)
+- **How much should the page itself show off?** A forced choice, with a recommendation from the subject and audience: (a) get out of the way (a tax form, an admin tool, a clinic: people want to finish and leave), (b) a few memorable moments (most products), (c) the layout is the point (a studio, an event, a launch). Many real subjects want (a), and a quiet page is right for them: never push a boring subject toward spectacle. When the answer is (b) or (c), propose one layout idea drawn from the subject's own artefact (a route for a filing, a ticket stub for an event, a ledger for accounts) and let the user accept, change or drop it. A user who says "make it fun" gets that question, not a guess.
 - Character as a forced choice (playful, calm, serious, bold, refined, abstract or geometric; see step 2), recommending one from the subject, and one thing that would feel wrong. Never assume playful or warm.
+
+When the project also has a backend, include the **unspoken needs** step from `../../tabby/references/unspoken-needs.md` in the same message: the things this product needs that nobody has said, each with a reason, for the user to strike.
 
 ## 2. Character first, then three directions
 

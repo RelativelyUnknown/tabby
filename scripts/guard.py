@@ -3,6 +3,8 @@
 
     git diff HEAD -U0 | python3 guard.py        prints one line per violation, exits 1 if there are any
 
+A tripwire for the common, literal forms of these shortcuts, not a definition of them: a paraphrase of a shortcut passes it, and a pass proves nothing about the work. The rules themselves are in the core rules; the check is only a backstop.
+
 Flags only lines the diff adds (or, for tests, removes):
 - a suppression (`# type: ignore`, `# noqa`) without a reason after ` -- `
 - `Any`, `cast(` in non-test code

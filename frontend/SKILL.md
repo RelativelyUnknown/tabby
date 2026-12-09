@@ -18,6 +18,8 @@ Required steps, in order, for any page a person will see (a dashboard or interna
 3. **Plan with moments:** `interfaces/design-plan.md`, including its Moments line: two to four devices from `interfaces/eye-candy.md`, each with the fact about the subject it serves. A dashboard or tool screen uses the "Operate screens" section there. A plan with no moments is not finished.
 4. **Build** with the project's tools, then `node assets/interfaces/ui-check.mjs` and `python3 scripts/tells_check.py`. A flat-page warning is fixed (add a moment) or waived with a reason.
 5. **Look** at 390, 768 and 1280 px and critique once.
+6. **Write the copy from the project's facts**, not from habit: read `../tabby/references/copy-that-sounds-human.md` and the AI-patterns section of `../docs/voice-and-style.md` first, list three real things the product does and write about one, then run `python3 ../docs/scripts/prose_check.py --copy <page or template>` (for a page whose text is built in JavaScript, save its rendered `innerText` to a file and check that). Fix the signals it lists or say why one stays. Slogans that fit any product are the failure.
+7. **Test it** (`interfaces/browser-tests.md`): the main path, axe on each distinct page, keyboard and reduced motion, in the project's own suite. Skip a kind only with a reason in the report.
 
 `concept.md`, `design-plan.md` and `eye-candy.md` do not count toward the two-page limit below.
 
@@ -40,4 +42,4 @@ A diagram or an explainer animation is the `diagrams` skill, not this one; it re
 
 ## Full sources
 
-`reference-library/` holds verbatim copies of the taste-skill, Hallmark and impeccable pages Tabby's own pages were distilled from (see its README). Open one file only when the task needs more than `interfaces/` gives, and say which.
+`reference-library/` holds copies of the taste-skill, Hallmark and impeccable pages Tabby's own pages were distilled from (see its README). They are source material, not guidance: no theme, shape or direction is picked from them. Open one file only for the reasoning behind a choice `interfaces/` does not explain, and say which.

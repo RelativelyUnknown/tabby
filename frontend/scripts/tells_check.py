@@ -3,15 +3,17 @@
 
     python3 tells_check.py <file or folder> [...]      a design.md in the list has its `colors:` front matter checked too
 
-FAIL (exit 2): text pairs under 4.5:1 in a `:root` token block, gradient text, `outline: none` with no `:focus-visible` rule.
+FAIL (exit 2), only for what is mechanical and harms a reader: text pairs under 4.5:1 in a `:root` token block, `outline: none` with no `:focus-visible` rule.
 WARN: 100vh heights or 100vw widths, drawn window dots, middle-dot or arrow template punctuation, a form with no action stopped in JavaScript, pure #000 or #fff outside the tokens, an <svg> with no aria-hidden or label, animation with no reduced-motion rule, autoplay video without muted, an emoji as an icon, a skipped heading level, a page with no lang, title or meta description, justified text without hyphens, two sticky top-0 elements, tabindex above 0, an empty form action, an <img> without alt, width or height, three or more tables, three sections built the same way, a flat page with no depth, an embedded diagram whose accent differs from the page's, repeated equal three-column grids, a whole page with no image, SVG or icon, or with no transition or animation, `transition: all`, Inter as the only family, caps tracked eyebrows, one radius on everything, 01/02/03 numbering.
-A warning is a decision to defend in the brief, not a ban. Judgment (hierarchy, fit, voice) is not here; look at the page.
+A page is read together with the local stylesheets and scripts it links, so a page whose styling lives in a .css file is not called flat for want of a shadow it has in that file.
+Also WARN, ported from axe, html-validate and stylelint-a11y: a form control with no label, a button or link with no name, a page with no <main> or more than one <h1>, a viewport meta that blocks zoom, duplicate ids, a div or span used as a button, link text like "click here", font sizes under 12px, text-size units that stop zoom, targets under 24px.
+Every WARN is a tripwire for a habit that often reads as generated, not a rule and not a goal: passing one proves nothing, and the way to clear it is to decide about the page, never to add the token (a shadow, an svg, a transition) that silences it. A warning is a decision to defend in the brief, not a ban. Judgment (hierarchy, fit, voice) is not here; look at the page.
 """
 import pathlib
 import re
 import sys
 
-EXT = {".html", ".htm", ".css", ".j2", ".jinja", ".jinja2", ".svelte", ".vue", ".md"}
+EXT = {".html", ".htm", ".css", ".js", ".mjs", ".j2", ".jinja", ".jinja2", ".svelte", ".vue", ".md"}
 TEXT = ("ink", "text", "fg", "label", "muted")
 SURFACE = ("surface", "bg", "background", "zone", "paper")
 
@@ -61,9 +63,31 @@ def contrast_findings(tokens, where):
     return found
 
 
-def check(path):
-    text = path.read_text(errors="ignore")
+def linked_text(path, text, scanned):
+    """The page text plus the local stylesheets and module scripts it links, so a page-level check sees the whole page."""
+    extra = []
+    for href in re.findall(r"<link\b[^>]*\brel\s*=\s*[\"']?stylesheet[\"']?[^>]*\bhref\s*=\s*[\"']([^\"']+)[\"']|<link\b[^>]*\bhref\s*=\s*[\"']([^\"']+\.css)[\"']|<script\b[^>]*\bsrc\s*=\s*[\"']([^\"']+\.m?js)[\"']", text, re.I):
+        ref = next((h for h in href if h), "")
+        if not ref or ref.startswith(("http:", "https:", "//", "data:")):
+            continue
+        ref = ref.split("?")[0].split("#")[0].lstrip("/")
+        hit = next((q for q in scanned if str(q).replace("\\", "/").endswith(ref)), None)
+        if hit is None and (path.parent / ref).is_file():
+            hit = path.parent / ref
+        if hit is None:  # served from a mount the folder layout does not show: a single file of that name
+            same = [q for q in scanned if q.name == pathlib.PurePosixPath(ref).name]
+            hit = same[0] if len(same) == 1 else None
+        if hit is not None and hit != path and hit.suffix in (".css", ".js", ".mjs"):
+            extra.append(hit.read_text(errors="ignore"))
+    return text + "\n" + "\n".join(extra)
+
+
+def check(path, scanned=()):
+    own = path.read_text(errors="ignore")
+    text = linked_text(path, own, scanned) if path.suffix in (".html", ".htm", ".j2", ".jinja", ".jinja2") else own
     f = []
+    if path.suffix in (".js", ".mjs"):
+        return f  # read through the page that links it
     if path.suffix == ".md":
         if path.name.lower() == "design.md":
             f += contrast_findings(design_md_tokens(text), str(path))
@@ -72,7 +96,7 @@ def check(path):
         for block in token_blocks(text):
             f += contrast_findings(block, f"{path}")
     if re.search(r"background-clip\s*:\s*text", text):
-        f.append(("FAIL", str(path), "gradient text (background-clip: text): emphasis is weight or size"))
+        f.append(("WARN", str(path), "gradient text (background-clip: text): emphasis is usually weight or size; keep it only if the subject earns it"))
     if re.search(r"outline\s*:\s*(none|0)\b", text) and ":focus-visible" not in text:
         f.append(("FAIL", str(path), "outline removed and no :focus-visible rule: keyboard focus is invisible"))
     if re.search(r"<body\b", text) and re.search(r"<(main|section|header)\b", text):  # a whole page, not a fragment
@@ -137,7 +161,7 @@ def check(path):
     if any(b - a_ > 1 for a_, b in zip(levels, levels[1:])):
         f.append(("WARN", str(path), "a heading level is skipped (h2 to h4): screen readers navigate by level"))
     if re.search(r"<body\b", text) and re.search(r"<(main|section|header)\b", text):
-        miss = [n for n, ok in (("lang on <html>", re.search(r"<html\b[^>]*\blang\s*=", text, re.I)), ("<title>", re.search(r"<title\b", text, re.I)), ("a meta description", re.search(r"<meta\b[^>]*name\s*=\s*[\"']description", text, re.I))) if not ok]
+        miss = [n for n, ok in (("lang on <html>", re.search(r"<html\b[^>]*\blang\s*=", text, re.I)), ("<title>", re.search(r"<title\b", text, re.I)), ("a meta description", re.search(r"<meta\b[^>]*name\s*=\s*[\"']?description", text, re.I))) if not ok]
         if miss:
             f.append(("WARN", str(path), "page without " + ", ".join(miss)))
     if re.search(r"text-align\s*:\s*justify", text) and "hyphens" not in text:
@@ -148,6 +172,45 @@ def check(path):
         f.append(("WARN", str(path), "tabindex above 0: tab order should be reading order"))
     if re.search(r"<form\b[^>]*\baction\s*=\s*[\"'](?:#)?[\"']", text, re.I):
         f.append(("WARN", str(path), "a form with action=\"#\" or an empty action sends nowhere"))
+    if re.search(r"<body\b", text) and re.search(r"<(main|section|header)\b", text):
+        if not re.search(r"<main\b|role\s*=\s*[\"']main", text, re.I):
+            f.append(("WARN", str(path), "no <main> landmark: skip links and screen readers need one"))
+        h1s = len(re.findall(r"<h1\b", own, re.I))
+        if h1s > 1:
+            f.append(("WARN", str(path), f"{h1s} <h1> elements: a page has one, naming what it is"))
+        vp = re.search(r"<meta\b[^>]*name\s*=\s*[\"']?viewport[\"']?[^>]*>", text, re.I)
+        if not vp:
+            f.append(("WARN", str(path), "no viewport meta: a phone shows the desktop layout"))
+        elif re.search(r"user-scalable\s*=\s*(?:no|0)|maximum-scale\s*=\s*1(?:\.0)?\b", vp.group(0), re.I):
+            f.append(("WARN", str(path), "viewport meta blocks pinch zoom (user-scalable=no or maximum-scale=1)"))
+        ids = re.findall(r"(?<![\w-])id\s*=\s*[\"']?([^\s\"'>{}$]+)", own)
+        dup = sorted({i for i in ids if ids.count(i) > 1})
+        if dup:
+            f.append(("WARN", str(path), "duplicate id " + ", ".join(dup[:3]) + ": labels and skip links hit the wrong element"))
+    labelled = set(re.findall(r"<label\b[^>]*\bfor\s*=\s*[\"']?([^\s\"'>]+)", text, re.I))
+    unlabelled = 0
+    for m in re.finditer(r"<(input|select|textarea)\b([^>]*)>", text, re.I):
+        attrs = m.group(2)
+        if re.search(r"type\s*=\s*[\"']?(?:hidden|submit|button|reset|image)", attrs, re.I) or re.search(r"aria-label(?:ledby)?\s*=|\btitle\s*=", attrs, re.I):
+            continue
+        fid = re.search(r"(?<![\w-])id\s*=\s*[\"']?([^\s\"'>]+)", attrs)
+        before = text[max(0, m.start() - 200):m.start()]
+        if (fid and fid.group(1) in labelled) or (re.search(r"<label\b[^>]*>(?:(?!</label>).)*$", before, re.S | re.I)):
+            continue
+        unlabelled += 1
+    if unlabelled:
+        f.append(("WARN", str(path), f"{unlabelled} form control(s) with no <label for>, wrapping label or aria-label: a placeholder is not a label"))
+    if re.search(r"<(?:div|span)\b[^>]*(?:\bonclick\s*=|role\s*=\s*[\"']button)", text, re.I):
+        f.append(("WARN", str(path), "a div or span used as a button: use <button> (keyboard, focus and role come with it)"))
+    if re.search(r"<a\b[^>]*>\s*(?:click here|here|read more|learn more|more)\s*</a>", text, re.I):
+        f.append(("WARN", str(path), "link text that says nothing out of context (\"click here\", \"read more\"): name the destination"))
+    if [b for b in re.findall(r"<button\b([^>]*)>\s*</button>", text, re.I) if not re.search(r"aria-label|title\s*=", b, re.I)]:
+        f.append(("WARN", str(path), "an empty <button> with no aria-label: a screen reader announces just \"button\""))
+    small = [float(s) for s in re.findall(r"font-size\s*:\s*([\d.]+)px", text) if float(s) < 12]
+    if small:
+        f.append(("WARN", str(path), f"{len(small)} font size(s) under 12px: hard to read, and a phone makes it worse (stylelint-a11y font-size-is-readable)"))
+    if re.search(r"(?:\bwidth|\bheight)\s*:\s*(?:1[0-9]|2[0-3])px\s*;[^}]*(?:cursor\s*:\s*pointer|button)|button[^{]*\{[^}]*(?:\bwidth|\bheight)\s*:\s*(?:1[0-9]|2[0-3])px", text):
+        f.append(("WARN", str(path), "a tap target under 24px (WCAG 2.5.8): 44px is the comfortable size"))
     if len(re.findall(r">\s*0[1-9]\s*<", text)) >= 3:
         f.append(("WARN", str(path), "01/02/03 numbering where order carries no meaning"))
     return f
@@ -158,7 +221,7 @@ def main(argv):
     for a in argv or ["."]:
         p = pathlib.Path(a)
         files += [q for q in ([p] if p.is_file() else p.rglob("*")) if q.suffix in EXT and "node_modules" not in q.parts and ".git" not in q.parts]
-    findings = [x for p in sorted(files) for x in check(p)]
+    findings = [x for p in sorted(files) for x in check(p, files)]
     families = set()
     for p in files:
         for m in re.findall(r"font-family\s*:\s*([^;}]+)", p.read_text(errors="ignore")):

@@ -21,6 +21,8 @@ A Python project's screens: a server-rendered web app, a data app, a docs site, 
 9. **Refuse the known defaults** in [refuse.md](refuse.md) unless the brief earns one, and give a landing, product or showcase page the moments in [eye-candy.md](eye-candy.md) so it is not flat.
 10. **Check, then look.** `node assets/interfaces/ui-check.mjs <url or file>` measures what a machine can (it needs Playwright Chromium; ask before installing). A finding is fixed, or waived with a reason of at least 12 characters in `.tabby-ui-waivers.json`. Then look at the page at 390 px and at 1280 px, in light and dark, with the keyboard: the checker does not see hierarchy, fit or voice.
 
+11. **Keep it checked.** A page people will use gets a browser test in the project's own suite: the main path, axe on each page, keyboard and reduced motion ([browser-tests.md](browser-tests.md)). Copy is written from the project's facts and run through `docs/scripts/prose_check.py` (step 0a and `../../tabby/references/copy-that-sounds-human.md`).
+
 Run `python3 scripts/tells_check.py <templates and css>` (from the `frontend` skill's folder) for the default tells and token contrast, then do the critique pass in [design-plan.md](design-plan.md).
 
 Say in the report what the checker measured, what you looked at, and anything not checked.

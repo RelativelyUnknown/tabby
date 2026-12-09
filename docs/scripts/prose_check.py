@@ -6,7 +6,7 @@
 It strips fenced and inline code, then reports: filler and hedge words, "not X but Y" and "it's not just" turns, bold-lead bullets,
 title-case headings, "there is/are", "click here" and "see below" link text, skipped heading levels, sentences over 30 words, table overuse (three or more tables on a page, one- or two-row tables, tables over 40% of a page; a single table is never reported), marketing copy tells ("so you stop X" benefit stacks, "everything" and "always" claims, lists of three beside them or two to a line), and words against a budget. The marketing-copy rules run on an .html, .jinja, .jsx or .vue file (read as its visible text) or with --copy; --reference skips the mostly-table check for a reference page. One signal alone is weak: the summary line counts
 signals per 1,000 words, and a passage with two or more signals on nearby lines is listed as a cluster. It reports; it does not
-rewrite. Exit 1 only with --strict and findings. Thresholds are unvalidated; tune them on the project's own pages.
+rewrite. Every signal is a tripwire for prose that often reads as generated, not a banned word: clear one by changing the sentence (say the concrete thing), never by swapping the flagged word for a neighbour, and a page with no signals is not thereby good. Exit 1 only with --strict and findings. Thresholds are unvalidated; tune them on the project's own pages.
 """
 import re
 import sys

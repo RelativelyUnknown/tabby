@@ -8,4 +8,5 @@ Used by the frontend, docs, diagrams, review and interview skills when a request
 4. **Forced choices beat open questions** for taste: pairs ("dense or airy?"), a pick between three named options, "what would feel wrong?". Open questions are for facts only the user has.
 5. **Restate in five lines or fewer, then wait for a yes** before building or drafting. The restatement is the artifact: save it where the next task finds it (`design.md`, the doc's brief, the `## Tabby` section).
 6. **No one to ask** (headless run, a task that must finish): take the recommended answers, mark each `(assumed)`, and say so in the result.
-7. **Skip the whole step** when the brief is specific, the change is small, or the user said to go ahead.
+7. **New builds: add the unspoken needs** (`unspoken-needs.md`): up to five things this product needs that nobody said, each with its reason, for the user to strike.
+8. **Skip the whole step** when the brief is specific, the change is small, or the user said to go ahead.

@@ -30,7 +30,7 @@ Finds the cause before the fix. Reuses before it writes. Keeps the diff small. N
 
 ## Why Tabby
 
-A capable model writes working Python most of the time. The cost shows up in review: a test quietly loosened, a `# type: ignore` where a fix belonged, a helper that already existed, a 400-line diff for a 20-line change. Tabby is a short set of rules the agent always follows, plus the reference pages for the area you are touching.
+A capable model writes working Python most of the time. The cost shows up in review: a test quietly loosened, a `# type: ignore` where a fix belonged, a helper that already existed, a 400-line diff for a 20-line change. Tabby is a short set of core rules, written as principles and reasons the agent applies to the situation in front of it (see [`PRINCIPLES.md`](PRINCIPLES.md)), plus reference pages it reads for the decision it is making. Nothing runs until you ask: each skill is called by name.
 
 | Without Tabby | With Tabby |
 | --- | --- |
@@ -84,7 +84,7 @@ Install Tabby only from `RelativelyUnknown/tabby` on GitHub.
 
 | | Claude Code | OpenCode | GitHub Copilot |
 | --- | --- | --- | --- |
-| Skills load when the request matches | yes | yes | yes |
+| Skills run only when you call them | yes | yes | yes |
 | Run the interview | `/tabby:interview` | `@interview` | `/interview` |
 | Set the reply voice | `/tabby:voice terse\|explain\|auto` | | |
 | Project memory file | `CLAUDE.md` containing `@AGENTS.md` | `AGENTS.md` | `AGENTS.md` or `.github/copilot-instructions.md` |
@@ -111,8 +111,8 @@ python3 tools/eval/summarise.py results
 
 ## How it works
 
-- **Core rules are always on.** In Claude Code a hook injects [`core/TABBY-CORE.md`](core/TABBY-CORE.md) at session start; elsewhere you paste it into `AGENTS.md`.
-- **Skills load when the request matches** and read only the reference pages for the area the task touches, so a task reads a few hundred lines, not the whole library.
+- **Core rules apply when a skill runs.** Each skill reads [`core/TABBY-CORE.md`](core/TABBY-CORE.md) once at the start. With the hooks turned on (`/tabby:hooks on`) a hook injects it at session start; elsewhere you can paste it into `AGENTS.md`.
+- **A skill reads the pages the decision in front of it needs** and says which, so a task reads a few hundred lines, not the whole library.
 - **Hooks check afterwards** (Claude Code): ruff on edited files, a diff check for loosened tests and silenced checkers, the project's check command once. See [`hooks/`](hooks/).
 - **Project memory is optional.** `/tabby:interview` saves what the code cannot say (users, growth, limits) to `AGENTS.md`, and later tasks decide from it. See [`interview/`](interview/).
 

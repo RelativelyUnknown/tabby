@@ -28,6 +28,8 @@ Needs: Node 22 for the builders; Playwright Chromium to render and to check moti
 
 Defaults come from `## Tabby` or `## Python defaults` in AGENTS.md. Ask only what is still unknown, and for a vague request ("draw our architecture") propose first: the one thing the picture says, who reads it and the type, as in `../tabby/references/ask.md`; restate in a line and go. A screen, dashboard, template or docs site is the `frontend` skill, not this one.
 
+Paths named in this skill (`diagrams/`, `animation/`, `assets/`) are inside the plugin. Write the user's files in the project's own folders (its `docs/`, its README), never inside the plugin directory.
+
 ## Full sources
 
-`reference-library/diagram-design/` holds the full guide for about 70 diagram types, verbatim (see its README). Open the one for the type being drawn when `diagrams/types.md` is not enough, and say which.
+`reference-library/diagram-design/` holds the source guides for about 60 diagram types (see its README). They are source material with another look and their own size limits, not guidance: Tabby's `diagrams/style.md` wins. Open the one for the type being drawn only for its reasoning (what the diagram is for, what misleads), and say which.
