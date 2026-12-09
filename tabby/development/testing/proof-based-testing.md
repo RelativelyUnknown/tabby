@@ -13,7 +13,7 @@ Use it for pure code whose wrong answer is expensive: authorisation and eligibil
 5. **Mutation-audit the core.** Every survivor in logic is a law that is too weak or a missing law ([test-rigor-property-and-release.md](test-rigor-property-and-release.md), mutation section). Strengthen the law, never the code.
 6. **Report with a label** (last section).
 
-Never loosen an existing law, contract, `@invariant` or oracle to get green (core rule 1). A law that contradicts the new requirement goes to the user with the line it contradicts.
+Never loosen an existing law, contract, `@invariant` or oracle to get green (core rule 2). A law that contradicts the new requirement goes to the user with the line it contradicts.
 
 ## Solver search: CrossHair
 

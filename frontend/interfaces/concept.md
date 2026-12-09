@@ -1,47 +1,38 @@
 # Find the concept
 
-Run this before [design-plan.md](design-plan.md) when the request is vague ("make a dashboard", "a page for our tool"). Skip it when the brief already says who, what and the mood, or when the project has a `design.md`: follow that. The asking rules are in `../../tabby/references/ask.md`.
+Run this before [design-plan.md](design-plan.md) when the request leaves the look open ("a page for our tool"). Skip it when the brief already says who, what and the mood, or when the project has a `design.md`: follow that. How to ask is in `../../tabby/references/ask.md`; the method below is what works in an interview, not a script.
 
-## 1. Propose, then ask at most three questions
+## 1. Interview, do not interrogate
 
-Infer from the project (logo colours, README tone, existing templates, the UI stack) and state subject, audience and the one job in a line each. Then ask only what is still open, each with a recommended answer:
+The aim is a shared picture of subject, audience, the one job and the feeling the page should give, reached with the fewest questions.
+
+- **Explore first.** Read what the project already says (logo colours, README tone, existing templates, the UI stack, the data it shows). A question the repo answers wastes the user's attention.
+- **Assert the likeliest reading and let the user correct it.** "This looks like an internal tool for ops people who scan tables all day; shout if not" gets a faster, truer answer than "who is your audience?".
+- **Ask only what would change the result, a few at a time,** each with your recommended answer and the reason you lean that way. After the answers, ask again only if something material is still open.
+- **Do not name a visual direction before the user has answered.** A named direction anchors the answer and the page converges on it. Ask about the subject and the feeling; propose directions after.
+- **Ask what would make it feel wrong.** The failure the user can name ("too playful for a tax tool", "looks like every dashboard") shapes the look more than a list of adjectives.
+
+Questions worth asking, as examples of the kind (pick the ones this subject leaves open, add the ones it raises that are not here):
 
 - How do readers use it: scan for a number, or read and compare? (sets density)
-- Data shape: a few figures, or tables? (sets type and layout)
-- **How much should the page itself show off?** A forced choice, with a recommendation from the subject and audience: (a) get out of the way (a tax form, an admin tool, a clinic: people want to finish and leave), (b) a few memorable moments (most products), (c) the layout is the point (a studio, an event, a launch). Many real subjects want (a), and a quiet page is right for them: never push a boring subject toward spectacle. When the answer is (b) or (c), propose one layout idea drawn from the subject's own artefact (a route for a filing, a ticket stub for an event, a ledger for accounts) and let the user accept, change or drop it. A user who says "make it fun" gets that question, not a guess.
-- Character as a forced choice (playful, calm, serious, bold, refined, abstract or geometric; see step 2), recommending one from the subject, and one thing that would feel wrong. Never assume playful or warm.
+- What does the data look like: a few figures, or tables? (sets type and layout)
+- **How much should the page itself show off?** Get out of the way (a form people want to finish and leave), a few memorable moments, or the layout is the point. Recommend from the subject and audience. Many real subjects want the quiet end, and a quiet page is right for them: never push a boring subject toward spectacle. When the user wants more, propose one layout idea drawn from the subject's own artefact (a route for a filing, a ticket stub for an event, a ledger for accounts) and let them accept, change or drop it. A user who says "make it fun" gets this question, not a guess.
 
-When the project also has a backend, include the **unspoken needs** step from `../../tabby/references/unspoken-needs.md` in the same message: the things this product needs that nobody has said, each with a reason, for the user to strike.
+When the project also has a backend, include the **unspoken needs** step from `../../tabby/references/unspoken-needs.md` in the same message: things this product needs that nobody has said, each with its reason, for the user to strike.
 
-## 2. Character first, then three directions
+## 2. Character first, then directions
 
-Decide the **character** before any colour or type, because it sets both. Pick from the subject, and say why in one line:
+Decide the **temperament** the visitor should feel before any colour or type, because it sets both. Say it in your own words, derived from the subject, and say what it means for form: contrast, density, corner shape, motion, how much colour. Words people use for this include playful, calm, serious, bold, refined, abstract or geometric; they are examples, not a closed set, and a subject can sit between them. A temperament you cannot justify from the subject is a habit, and the habit to watch for is drifting toward friendly and warm whatever the subject. Colour follows `../../tabby/references/color-and-character.md` and `scripts/palette.py`.
 
-- **Playful:** toys, games, children, food for fun, social apps. Rounded forms, saturated colour, bouncy motion. Most products are not this; playful is the habit to avoid, not the default.
-- **Calm:** health, home, reading, wellbeing. Soft contrast between neighbours, low chroma, slow motion.
-- **Serious:** finance, legal, infrastructure, security, B2B. Restraint, high contrast, tight type, one cool accent.
-- **Bold:** campaigns, events, sport, a product launch. Large type, two or three loud colours, hard edges.
-- **Quiet and refined:** luxury, craft, architecture, cultural work. Few elements, generous space, a muted palette, fine type.
-- **Abstract or geometric:** studios, research labs, music, art, deep tech. Form carries the idea: shapes, grids, fields of colour, little or no photography.
+Then propose a few directions that fit, in one message: a name, a one-line preview of palette, type pair and radius, your recommendation and the reason from the subject. The user answers by name, "recommended", or "none of these". Directions are examples of how a coherent system is built, to adapt or discard; if every project picks one of these it becomes the next default. Values marked (s) come from a published system; the rest are unsourced starting points.
 
-Then pick three directions that fit that character and the subject, in one message: name, a one-line preview of palette, type pair and radius, and your recommendation with a reason from the subject. The user answers by name, "recommended", or "none of these". These are starting points to adapt; if every project picks one of them it becomes the next default. Values marked (s) come from a published design system; the rest are this package's own starting points, unsourced. Colour is chosen with `../../tabby/references/color-and-character.md` and `scripts/palette.py`.
+Sourced systems worth studying for how a whole is made:
 
-- **Dense ops tool** (serious): 14 px base, 14/18 body, spacing 2, 4, 8, 12, 16, 24, 32 px (s: IBM Carbon productive set); radius 3/6/12 px, borders 1/2/4 px (s: GitHub Primer); neutral ground, one signal colour. Inter or system-ui, IBM Plex Mono or JetBrains Mono for IDs and figures. For admin, monitoring, logs.
-- **Editorial** (refined): 15 px root, line-height 2rem, 55% text column, background `#fffff8`, ink `#111`, dark `#151515` / `#ddd` (s: Tufte CSS); serif display over a text sans, hairline rules, no shadows. Source Serif 4 or Newsreader over Public Sans or DM Sans; ET Book is MIT. For reports and long reading.
-- **Public-service plain** (serious): scale 19/25 body, 16/20 small, 24/30, 27/30, 36/40, 48/50 px; 5 px spacing steps; blue `#1d70b8`, ink `#0b0c0c`, grey `#f3f3f3`, focus `#ffdd00` (s: GOV.UK Design System; take the values, not the identity or its typeface). System-ui or Public Sans. For forms and services many people must use.
-- **Swiss** (bold or serious): grotesque sans, strict grid, flush left ragged right, white and black plus one red, no radius (qualitative). Space Grotesk or Inter. For docs and data reports.
-- **Geometric / constructivist** (abstract, bold): a visible modular grid; circles, half circles, squares and strong diagonals; flat primaries or a limited trio on off-white or near-black; type set large and tight, uppercase sparingly. Space Grotesk, Archivo or DM Sans. Draw art with `scripts/compose.py bauhaus`. For studios, events, research groups.
-- **Colour field / abstract** (abstract, refined): large soft rectangles or washes of two to four close values, a thin rule, small type, much empty space (after colour-field painting; unsourced). Newsreader or Fraunces over a quiet sans. `compose.py fields`. For galleries, music, craft.
-- **Blueprint / technical** (serious, abstract): dark navy or white ground, thin 1 px lines, a measurement grid, mono labels, one cyan or amber signal (unsourced). IBM Plex Mono with Plex Sans. For hardware, engineering, developer tools.
-- **Art deco luxe** (refined): near-black with a metallic gold, symmetric ornament built from lines and fans, tall condensed capitals. Poiret One or Josefin Sans for display (OFL). For hotels, spirits, jewellery.
-- **Quiet minimal** (calm, refined): a warm white, one muted colour, ink, very generous space, one small image per screen, slow fades. DM Sans or Public Sans. For consumer tools and craft.
-- **Soft minimal** (calm): 12 to 16 px radius, low shadows, rounded sans, generous space; watch contrast (unsourced). DM Sans or Public Sans.
-- **Neo-brutalist** (bold, playful): 2 to 5 px black borders, hard shadows of 4 or 6 px with zero blur, flat saturated fills; poor for dense data. Space Grotesk, JetBrains Mono.
-- **Playful toy** (playful): rounded shapes, saturated primaries on a light ground, thick outlines, bouncy easing on hover only. A friendly rounded display face (Baloo 2, Fredoka; OFL). For children and games; do not use it because a subject is "friendly".
-- **Retro terminal** (serious, bold): mono throughout, dark ground, green or amber, no images (unsourced). JetBrains Mono or IBM Plex Mono.
-- **Warm paper** (calm): cream, ink, serif body, muted accent; a listed AI default, so it needs a reason from the brief. Fraunces or Source Serif 4.
+- **Dense ops tool** (s: IBM Carbon, GitHub Primer): 14 px base, spacing 2, 4, 8, 12, 16, 24, 32 px, radius 3/6/12 px, neutral ground, one signal colour, a mono face for IDs and figures. For admin, monitoring, logs.
+- **Editorial** (s: Tufte CSS): 15 px root, line-height 2rem, a 55% text column, near-white ground `#fffff8`, ink `#111`; serif display over a text sans, hairline rules, no shadows. For reports and long reading.
+- **Public-service plain** (s: GOV.UK Design System): 19/25 body, 5 px spacing steps, blue `#1d70b8`, ink `#0b0c0c`, focus `#ffdd00`. Take the values, not the identity or its typeface. For forms and services many people must use.
 
-Check a font's licence page before bundling; system stacks need no bundling. Self-host with Fontsource, not a runtime CDN call.
+Other families exist (Swiss grid, constructivist geometry, colour field, blueprint, art deco, quiet minimal, neo-brutalist, retro terminal, warm paper). Describe one the way these are described, from the subject, when it fits; `scripts/deal.py` has working values for several. Check a font's licence page before bundling; system stacks need no bundling. Self-host with Fontsource, not a runtime CDN call.
 
 ## 3. Write the concept down
 
@@ -75,4 +66,4 @@ Key names below were checked against each project's docs.
 
 ## 5. Variants
 
-After the concept is confirmed, offer to vary one axis (palette, density or type) and keep the rest fixed. Do not generate three full pages.
+After the concept is confirmed, offer to vary one axis (palette, density or type) and keep the rest fixed, so the user can compare; several full pages cost more than they show.

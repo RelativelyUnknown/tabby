@@ -9,9 +9,9 @@ Read this when the request is to build something new (an app, a service, a site 
 3. The user strikes or adds. Struck items are recorded under "Not included" in the plan or `design.md`, so the next session does not add them back. With no one to ask, include the recommended ones and mark each `(assumed)`.
 4. Each kept item gets a test or a check, named in the plan: the plan is not done while an item has no way to fail.
 
-## Candidates, by what the product is
+## Worked examples, by what the product is
 
-Pick from these only when the row describes the product.
+These rows show how to reason from a product to its needs; they are not a checklist. Ask of any product who owns the data, what is shared or scarce, what could hurt someone if it is wrong, and what happens at the edges (time, scale, failure), then add the needs this product has that are not here. Use a row only when it describes the product.
 
 | The product has | Likely unspoken needs |
 |---|---|

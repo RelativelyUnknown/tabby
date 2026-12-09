@@ -4,7 +4,7 @@ Read this when you add or change code that needs tests, before writing any. A te
 
 ## The list
 
-Five lines at most, in this shape, one per kind that earns its place. Say what each one would show, what it costs, and mark your recommendation:
+A short list, in this shape, one line per kind that earns its place. Say what each one would show, what it costs, and mark your recommendation:
 
 ```
 Test plan for `shortest_route()` and its endpoint:
@@ -19,6 +19,8 @@ Write the cheap, standard kinds (unit, endpoint) without asking and say so. Ask 
 
 ## Choose the kinds from what was built
 
+The rows are worked examples of the reasoning, not a complete list: ask of any code what could be wrong with it and which kind of test would show that, and add the kinds this code needs that are not here (a CLI, a migration, a plugin hook, a notebook).
+
 | What you built | Tests that fit |
 |---|---|
 | A new algorithm, parser, scorer, or rule set (sort, route, merge, price, eligibility, scheduling) | **Proof-driven** ([proof-based-testing.md](proof-based-testing.md)): write the spec as laws that must hold for every input (output is a permutation and ordered; encode then decode returns the input; the fast version equals a slow obvious one; reorder the input and the answer is unchanged), hunt counterexamples with Hypothesis and CrossHair, then mutation-audit the laws. Plus a few hand-worked unit examples as documentation |
@@ -31,7 +33,7 @@ Write the cheap, standard kinds (unit, endpoint) without asking and say so. Ask 
 | A data pipeline or numeric code | Shape and dtype checks on a tiny fixture, a roundtrip or invariance property, a tolerance stated and justified |
 | Concurrency, queues or caches | A test that forces the interleaving (two threads, `asyncio.gather`, a barrier), never a sleep |
 
-Pick by risk: where a wrong answer costs more, go further down the list. A trivial getter gets none.
+Pick by risk: where a wrong answer costs more, go further. A trivial getter gets none.
 
 ## "Prove it works": what a test can and cannot establish
 

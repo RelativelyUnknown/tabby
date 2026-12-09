@@ -25,5 +25,5 @@ Write the fix, then repeat the loop of step 1 at the same count with zero failur
 ## Never
 
 - Add `@pytest.mark.flaky`, `retries=`, `sleep()` or a longer timeout as the fix. The one case for a retry is a call to a real external service in an integration test, marked as such, with the cause written next to it.
-- Skip or xfail the test to get green ([core rule 1](../../SKILL.md)). A test you cannot fix goes to the user, named, with the failure rate and the causes you ruled out.
+- Skip or xfail the test to get green ([core rule 2](../../SKILL.md)). A test you cannot fix goes to the user, named, with the failure rate and the causes you ruled out.
 - Quarantine without a date and an owner: a skipped test that nobody reads is deleted coverage.

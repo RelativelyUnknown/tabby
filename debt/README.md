@@ -15,7 +15,7 @@ Tabby's rule is that a deliberate limit is written down where it lives, in one c
 rows = [r for r in rows if r["id"] == key]  # shortcut: linear scan, move to an index past 10k rows
 ```
 
-The agent adds these comments as it works (core rule 7 in [`../core/TABBY-CORE.md`](../core/TABBY-CORE.md)), and the reviewer checks that each one names both parts ([`../review/changes/self-review.md`](../review/changes/self-review.md)). `debt` is the other half: it collects every marker into one table, so the list is read in one sitting instead of rediscovered by accident.
+The agent adds these comments as it works (core rule 6 in [`../core/TABBY-CORE.md`](../core/TABBY-CORE.md)), and the reviewer checks that each one names both parts ([`../review/changes/self-review.md`](../review/changes/self-review.md)). `debt` is the other half: it collects every marker into one table, so the list is read in one sitting instead of rediscovered by accident.
 
 ## What it does
 
