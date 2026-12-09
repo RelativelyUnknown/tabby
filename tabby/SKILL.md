@@ -11,6 +11,8 @@ The core rules (`../core/TABBY-CORE.md`) apply to every task: read that file onc
 
 Asking: a vague request gets a propose-first round (`references/ask.md`), never an interrogation.
 
+A change that also touches pages, templates or static files: read `../frontend/interfaces/index.md` and follow it for that part (name it in the report; at most two pages from another skill per task).
+
 ## Detection
 
 Skip it when the request already names the project, its tools or the file. Otherwise run `python3 scripts/detect.py` from this skill's folder (use its full path) once: runner, Python target, test, format, lint and type tools, check command, CI and native parts, from files only. If it fails, read the repo.

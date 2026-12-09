@@ -7,6 +7,8 @@ license: MIT
 
 # Review and audit
 
+**Shared with the other Tabby skills.** Read `../core/TABBY-CORE.md` once at the start (skip it if it is already in this session); it is what the review checks against. A diff that touches a page: `../frontend/interfaces/index.md`; one that touches docs: `../docs/SKILL.md`. At most two of these per task; name them in the report.
+
 Defaults: read the `## Python defaults` section of AGENTS.md; its `report` value sets the format. Paths below are relative to this skill's folder; `../tabby/` is the tabby skill (the rules and smells files that a review checks against).
 
 - A diff, branch or pull request someone asks you to review: read `changes/self-review.md` and follow it.

@@ -7,6 +7,8 @@ license: MIT
 
 # Writing documentation
 
+**Shared with the other Tabby skills.** Read `../core/TABBY-CORE.md` once at the start (skip it if it is already in this session). Docs about code follow the repository's own rules: a docstring or example is checked against the code it describes. A page with a diagram uses `../diagrams/SKILL.md`; a page for a UI uses `../frontend/interfaces/index.md`. At most two of these per task; name them in the report.
+
 Documentation lets a reader do or understand something without asking the author. Every sentence either moves the reader toward that or goes.
 
 Read this first for any documentation task, then the one leaf for the page, or two at most (paths are relative to this skill's folder):

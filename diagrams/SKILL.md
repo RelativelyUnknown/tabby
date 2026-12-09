@@ -7,6 +7,8 @@ license: MIT
 
 # Diagrams and explainer animations
 
+**Shared with the other Tabby skills.** Read `../core/TABBY-CORE.md` once at the start (skip it if it is already in this session). A diagram that goes on a page takes that page's look (`diagrams/style.md`, and `../frontend/interfaces/index.md` for the page). At most one other skill per task; name it in the report.
+
 Say one thing per picture. Delete a node or a line when the picture still works without it. Write the first valid file early, then check and look.
 
 - **A diagram:** read `diagrams/quickstart.md` and follow it.

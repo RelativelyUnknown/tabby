@@ -7,6 +7,8 @@ license: MIT
 
 # Interfaces
 
+**Shared with the other Tabby skills.** Read `../core/TABBY-CORE.md` once at the start (skip it if it is already in this session). When the project also has a backend, the same job includes its tests and security: read `../tabby/development/testing/test-quality-scorecard.md` before writing tests (see each new test fail once, and assert the reason, not only the status) and `../tabby/development/application/apis/shared/api-security-owasp.md` for the HTTP layer. A picture on the page: `../diagrams/diagrams/style.md`. A README or user text: `../docs/SKILL.md`. At most two of these per task; name them in the report.
+
 Read `interfaces/index.md` and follow it (for a vague request, `interfaces/concept.md` first: propose, ask at most three questions, offer three directions, write `design.md`; then `interfaces/design-plan.md`: plan before CSS, critique once after), plus the one page for the surface you touch (two pages at most; say which). It covers the method (context, a five-line brief, the mode, build with the project's own tools, tokens, refuse list, check and look) and links one page per surface: `interfaces/server-rendered.md`, `interfaces/data-apps.md`, `interfaces/docs-and-readme.md`, plus `interfaces/layout-and-states.md`, `interfaces/tokens-and-type.md` and `interfaces/refuse.md` for the details; `interfaces/eye-candy.md` for the moments a page gets so it is not flat.
 
 Required steps, in order, for any page a person will see (a dashboard or internal tool included). Name in the report which of these you ran, with the file or command for each:

@@ -4,6 +4,7 @@
 
 ### Added (design, diagram and review checks and pages)
 
+- Each entry skill (`frontend`, `docs`, `diagrams`, `review`) reads the core rules once, and may read at most two pages from a sibling skill when the task needs them (for example `frontend` reads the test-quality and API-security pages when the project has a backend); `tabby` reads the frontend index when a change touches pages. The report names which were read.
 - Docstring style: Google by default; the `pyproject.toml` setting (`[tool.ruff.lint.pydocstyle] convention`) wins, then other docs config, then existing docstrings. `detect.py` prints a `docstring style:` line.
 - `frontend/interfaces/eye-candy.md`: 14 rules for what to put in a page so it is not flat, a table by subject and how to add each device. `tells_check.py` gains two warnings: a flat page, and three sections in a row built the same way.
 - Frontend: seven more `tells_check.py` warnings (skipped heading level, no lang, title or meta description, justified text without hyphens, two sticky top-0 elements, tabindex above 0, empty form action); pages on pretending pages, scroll-linked motion, motion character, forms and head details, onboarding and reuse.
