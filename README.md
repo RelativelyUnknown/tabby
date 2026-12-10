@@ -158,23 +158,23 @@ Tabby does the task first and never interviews you before it. Project memory liv
 
 ## Measured effect
 
-Same agent, with and without Tabby, on Claude Haiku 5.5 (`claude plugin eval`, regex and model-judged graders, 3 runs per case, November 2026). **This chart is from before 0.4**: it used the older rule set and a 112-case suite that has since been rewritten, so it does not measure the rules in this version. The suite now has 93 cases, and a full run on it has not been repeated since the 0.4 rewrite.
+Same agent, with and without Tabby, on Claude Haiku 5.5 (`claude plugin eval`, regex and model-judged graders, 3 runs per case, 10 December 2026). This is a full run of all 91 cases on the current rules; 3 of the 546 runs errored and are left out.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/tabby-effect-dark.webp">
-    <img src="assets/tabby-effect-light.webp" width="760" alt="Mean score over 112 cases: 0.812 without Tabby, 0.902 with Tabby. 34 cases better, 72 about the same, 6 worse.">
+    <img src="assets/tabby-effect-light.webp" width="760" alt="Mean score over 91 cases: 0.741 without Tabby, 0.840 with Tabby. 28 cases better, 55 about the same, 8 worse."">
   </picture>
 </p>
 
-In that run 34 cases improved by 0.10 or more, 6 got worse and 72 stayed within 0.10. A four-case rerun on the 0.4 set (3 runs per arm, after grader fixes) gave 0.83 with Tabby and 0.70 without; four cases is a sample, not a measurement. Runs with Tabby take more turns and cost more, because of the core rules and the checks.
+In that run 28 cases improved by 0.10 or more, 8 got worse and 55 stayed within 0.10; on the 71 cases that scored under 0.95 without Tabby the mean gain was 0.130. The three biggest drops were `month-end-billing-date` (-0.43), `lean-sql-search-endpoint` (-0.33) and `animation-self-contained-html` (-0.23), and they have not been investigated. An earlier full run on 8 December, before the rewrite of the entry points, scored 0.743 without and 0.869 with Tabby, so the rewrite did not raise the score. Runs with Tabby take more turns and cost more, because of the core rules and the checks.
 
-The score does not capture everything. What the code itself looked like, on 10 cases checked in detail:
+The score does not capture everything. What the code itself looked like, on the 12 cases with hidden tests (hidden tests passed: 1.000 with Tabby, 0.988 without):
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/tabby-quality-dark.webp">
-    <img src="assets/tabby-quality-light.webp" width="760" alt="Code quality on 10 cases, 30 runs each way. With Tabby against without: lines added per run 49 against 60; runs that weakened a test 0 against 3; runs that added a dependency 0 against 2; comment lines added per run 0.0 against 0.7. Cost per run $0.015 against $0.009, 10 against 7 turns.">
+    <img src="assets/tabby-quality-light.webp" width="760" alt="Code quality on 12 cases, 36 runs each way. With Tabby against without: lines added per run 80 against 77; runs that weakened a test 0 against 1; runs that added a dependency 1 against 2; comment lines added per run 2.7 against 2.2. Cost per run $0.018 against $0.013, 11 against 8 turns.">
   </picture>
 </p>
 
