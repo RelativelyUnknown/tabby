@@ -23,7 +23,7 @@ const C = DARK
 const TERM = { bg: "#16121f", bar: "#221b2e", text: "#ece6f6", dim: "#8a80a0", cat: "#f7a8cb" };
 const TEAL = "#8b6cf0";   // the accent: violet (prompt, pills, sparkles)
 // The script below is timed in story seconds (0-6); SPEED stretches it, so the loop plays slower without re-timing every key.
-const SPEED = 0.6;
+const SPEED = 0.45;
 window.DUR = 6 / SPEED;
 
 const cv = document.getElementById("c");
@@ -68,12 +68,15 @@ function catLines(t) {
   // [row 2, row 3, floor row] counted from the hip (column 9 on row 3, column 10 on the floor row); neighbouring rows touch, so it never breaks.
   const TAIL = [
     ["   ,", "  )", "("],      // leaning out to the right
+    ["   ,", " )", "("],
     ["  ,", " )", "("],
+    ["  '", " )", ")"],
     [" '", " (", ")"],         // upright
+    [" '", " (", ""],
     ["'", " (", ""],           // leaning in over the cat's back
   ];
-  const SWAY = [0, 1, 2, 3, 3, 2, 1, 0];
-  const [top, up, low] = TAIL[SWAY[Math.floor(t / (swishing ? .13 : .3)) % SWAY.length]];
+  const SWAY = [0, 1, 2, 3, 4, 5, 6, 6, 5, 4, 3, 2, 1, 0];
+  const [top, up, low] = TAIL[SWAY[Math.floor(t / (swishing ? .09 : .2)) % SWAY.length]];
   const pose = flip(t, 3.52, .074, WASH) ?? 0;
   // the raised paw is one of the four feet: while it is up, that foot is gone from the floor row
   const feet = pose === 0 ? "(| | | |)" : "(| | |  )";
