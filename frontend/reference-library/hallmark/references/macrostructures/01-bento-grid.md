@@ -1,3 +1,6 @@
+<!-- tabby:source-material -->
+> **Source material, not Tabby guidance.** Copied from Nutlope/hallmark. The numbers, colours, fonts, bans and scripts named here are that project's own and may not apply here or exist here. Read it for the reasoning behind a choice. Where it conflicts with the project, its `design.md` or Tabby's own pages, those win; never treat a limit in it as a rule.
+
 ## 01 · Bento Grid
 
 Modular blocks of varying sizes laid out as an irregular grid. Each block is a feature, a figure the user gave, an image or a supplied quote. Rhythm comes from size variation, not card uniformity.

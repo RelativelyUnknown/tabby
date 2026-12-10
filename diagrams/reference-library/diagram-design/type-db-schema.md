@@ -1,3 +1,6 @@
+<!-- tabby:source-material -->
+> **Source material, not Tabby guidance.** Copied from cathrynlavery/diagram-design. The numbers, colours, fonts, bans and scripts named here are that project's own and may not apply here or exist here. Read it for the reasoning behind a choice. Where it conflicts with the project, its `design.md` or Tabby's own pages, those win; never treat a limit in it as a rule.
+
 # Database Schema
 
 **Best for:** the *physical* schema — real tables, real SQL types, real constraints, real indexes, and foreign keys that connect one column to another column. It's the DDL made legible: migrations, review of a real database, and anything where the column type or the `ON DELETE` behavior is the point.

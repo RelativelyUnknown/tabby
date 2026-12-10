@@ -109,7 +109,7 @@ Each entry says what idea was taken and where it went. Licences are as the repos
 - **blader/humanizer** and **hardikpandya/stop-slop** (MIT), and Wikipedia's "Signs of AI writing" (CC BY-SA): the idea of a short pattern list used as an audit, with facts checked after the rewrite, in `docs/voice-and-style.md` and `docs/scripts/prose_check.py` (own code and list). **Vale** (MIT): the model for a prose linter; not a dependency. **PEP 257**: the docstring rule.
 - **GitHub spec-kit `clarify`** and **obra/superpowers brainstorming** (both believed MIT, licences not re-read), **mattpocock/skills** (MIT) and **Google Stitch**: the propose-first interview (at most three questions, a recommended answer each, restate and get a yes, variants of one axis) in `tabby/references/ask.md`, `frontend/interfaces/concept.md` and `docs/brief.md`. **Google's technical-writing course** (CC BY 4.0): the audience, outcome and scope-and-non-scope checklist behind the five document questions. **GitLab docs** (CC BY-SA 4.0), **MDN** (CC BY-SA): the rules on "there is/are", directional link text, heading levels and the list of generated-docs failures, paraphrased with no text copied. **MADR** and **Keep a Changelog** (MIT): page shapes, own wording.
 - The directions in `frontend/interfaces/concept.md`: numbers marked (s) are facts read from IBM Carbon, GitHub Primer, Tufte CSS (MIT) and the GOV.UK Design System (values only, not identity or its font); the rest are this package's own starting points, with no source catalogue. Font licences (OFL-1.1) were read from Fontsource pages; ET Book is MIT. **Impeccable** (Apache-2.0) `shape` and `init`, and **mattpocock/skills** `grilling` (rounds over the decisions whose prerequisites are settled, a recommended answer each): the shape of the interview in `tabby/references/ask.md`. **Orwell**, "Politics and the English Language": the consensus rules in `docs/voice-and-style.md`, paraphrased.
-- **Ponytail** (MIT, DietrichGebert/ponytail): the closing "skipped or unchecked" line in core rule 15, and the reuse ladder and never-cut list in rules 6 and 13.
+- **Ponytail** (MIT, DietrichGebert/ponytail): the closing "skipped or unchecked" line in core rule 14, and the reuse ladder and never-cut list in rules 5 and 11.
 
 ### Process ideas used for this package's own pages
 
@@ -126,7 +126,7 @@ Written from general knowledge of these ideas and from the tools' own documentat
 | Architectural fitness functions | Neal Ford, Rebecca Parsons and Patrick Kua, *Building Evolutionary Architectures* | `architecture-fitness-functions.md` |
 | Parse, don't validate; making illegal states unrepresentable | Alexis King; Yaron Minsky | `parse-dont-validate.md` |
 | Sans-I/O protocol cores | the sans-io project; the h11, wsproto and h2 libraries as examples | `sans-io-core.md` |
-| Hyrum's law | Hyrum Wright | `tabby/development/library/shared/public-surface-budget.md` |
+| Hyrum's law | Hyrum Wright | `tabby/development/library/shared/public-api-design.md` |
 | Expand and contract (parallel change) | Joshua Kerievsky; common database-migration practice | `workflow/deprecation-and-migration.md` |
 | Walking skeleton and tracer bullet | Alistair Cockburn; Andrew Hunt and David Thomas | `workflow/specs-and-slices.md` |
 | Chesterton's fence | G. K. Chesterton | `workflow/refactoring.md` |
@@ -150,7 +150,7 @@ Not dependencies and not shipped. They were run here to make and verify the page
 | mutmut (3.8.1) | BSD-3-Clause | the mutation audit in `proof-based-testing.md` |
 | import-linter (2.16) | BSD-2-Clause | the layering contracts in `architecture-fitness-functions.md` |
 | deptry (0.25.1) and vulture (2.16) | MIT | the dependency and dead-code checks in `dependency-hygiene.md` |
-| griffe (2.4.1) | ISC | the public-API comparison in `public-surface-budget.md` |
+| griffe (2.4.1) | ISC | the public-API comparison in `public-api-design.md` |
 
 Versions are the ones the quoted output came from. The GitHub Actions behaviour, Semgrep's file-size skipping and Python 3.14 `pdb` attach were not run and are marked as such on their pages.
 
@@ -168,7 +168,7 @@ Not bundled: MoMAColors, the other ui-ux-pro-max tables (styles, icons, motion p
 
 ## 7. Verbatim copies
 
-Unmodified text files, read on demand and never loaded by a task. Each folder holds its source's licence. Entry files are renamed `ORIGINAL-SKILL.md` so no tool mistakes them for skills of this plugin. Images, scripts and asset kits are not copied.
+Text files with a one-line source-material banner added, and with pages that only run the source's own tooling removed (see each folder's README), read on demand and never loaded by a task. Each folder holds its source's licence. Entry files are renamed `ORIGINAL-SKILL.md` so no tool mistakes them for skills of this plugin. Images, scripts and asset kits are not copied.
 
 | Source | Licence | Where | Files |
 | --- | --- | --- | --- |

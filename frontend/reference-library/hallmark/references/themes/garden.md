@@ -12,6 +12,10 @@ photo: natural con=6 sat=-6
 pictured: Field Guide, Stage hero
 ---
 
+<!-- tabby:source-material -->
+> **Source material, not Tabby guidance.** Copied from Nutlope/hallmark. The numbers, colours, fonts, bans and scripts named here are that project's own and may not apply here or exist here. Read it for the reasoning behind a choice. Where it conflicts with the project, its `design.md` or Tabby's own pages, those win; never treat a limit in it as a rule.
+
+
 # Garden
 
 A grower's voice: warm oat paper, a near-black green ink, Vollkorn heads and old-style figures over Hanken Grotesk, hairlines, soft moss and clay tints, the place photographed in daylight, one leaf-green signal. It feels honest and seasonal because every neutral leans green, the fruit keeps its real colour and nothing is boxed, glossy or grey. It is not a sage-and-slate wellness page and not a cream bookshop with a terracotta accent.

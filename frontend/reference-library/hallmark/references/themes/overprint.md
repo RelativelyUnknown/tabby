@@ -12,6 +12,10 @@ photo: mono con=30
 pictured: Marquee Hero, Poster hero
 ---
 
+<!-- tabby:source-material -->
+> **Source material, not Tabby guidance.** Copied from Nutlope/hallmark. The numbers, colours, fonts, bans and scripts named here are that project's own and may not apply here or exist here. Read it for the reasoning behind a choice. Where it conflicts with the project, its `design.md` or Tabby's own pages, those win; never treat a limit in it as a rule.
+
+
 # Overprint
 
 A two-colour screenprint on cheap stock: grey newsprint, near-black ink, wide heavy Anybody capitals over a plain Archivo body, and two transparent flat inks, teal and orange, that print a deep moss where they cross. Photographs print hard through one pass, as a bill prints them. All in register, flat and square: the noise is scale and two inks, never effects. It is not a retro poster pastiche, a misregistered print or a neon flyer.

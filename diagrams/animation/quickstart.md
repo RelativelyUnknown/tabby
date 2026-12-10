@@ -22,6 +22,6 @@ node assets/animation/animate.mjs spec.json docs/flow.html
 node assets/animation/check-motion.mjs docs/flow.html     # exit 0 required; needs Playwright
 ```
 
-   `check-motion.mjs` writes a contact sheet; open it. If Playwright is not available, do not install it: run `python3 assets/diagram/check.py` on `node assets/diagram/make.mjs spec.json out.svg` and say the motion was not checked.
+   `check-motion.mjs` writes a contact sheet; open it. If Playwright is not available, ask before installing it; when you cannot ask or the answer is no, run `python3 assets/diagram/check.py` on `node assets/diagram/make.mjs spec.json out.svg` and say the motion was not checked.
    If the shell cannot write into the project (a read-only sandbox: `EROFS`, "Read-only file system"), do not retry other paths, and keep every file inside the project (the Write tool is refused elsewhere, `$TMPDIR` and the home directory included). Pass the spec on stdin (`node assets/animation/animate.mjs /dev/stdin <<'EOF' ... EOF`), print the page to stdout (no output path), save it with the Write tool as `docs/flow.html`, and say the motion check could not run.
 5. **Report:** the thesis in a line, the file, the checker results. Video only if asked: [pipeline-and-formats.md](pipeline-and-formats.md).

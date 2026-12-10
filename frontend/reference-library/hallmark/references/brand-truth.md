@@ -1,3 +1,6 @@
+<!-- tabby:source-material -->
+> **Source material, not Tabby guidance.** Copied from Nutlope/hallmark. The numbers, colours, fonts, bans and scripts named here are that project's own and may not apply here or exist here. Read it for the reasoning behind a choice. Where it conflicts with the project, its `design.md` or Tabby's own pages, those win; never treat a limit in it as a rule.
+
 # Brand truth: never theme a real brand from memory
 
 Loaded when the prompt names a real company or brand to build for ("a page for Stripe's docs team", "our site, we're Arc", a company URL as the subject). It is narrow: capture the brand's actual colour and type facts before theming, because model-memory hex values are confidently wrong. **A brand colour recalled from training data is a named failure: memory hex = fail.**

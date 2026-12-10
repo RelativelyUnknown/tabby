@@ -16,7 +16,7 @@ One quiet system: neutral surfaces, one accent, one type family. The values are 
 
 ## Type
 
-- One family. Inter, or the project's. Mono only for code, identifiers and figures that must align.
+- One family: the project's own, or one chosen for the subject (`fonts.md`; a neutral sans is fine when someone chose it). Mono only for code, identifiers and figures that must align.
 - Body 16 px at line-height 1.5 (never below 14 px for anything a reader must read; the checker fails under 12). Headings 1.2. Scale by steps of about 1.2: 14, 16, 20, 24, 28, 36.
 - Measure 60 to 70 characters for running text (`max-width: 68ch`). Wider reads badly; the checker warns past about 90.
 - Sentence case. Weight (400, 600, 700) and size give emphasis, not colour, gradients or capitals. Tracking no tighter than -0.02em.

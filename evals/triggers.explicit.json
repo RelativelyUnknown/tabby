@@ -1,0 +1,10 @@
+[
+ {"query": "/tabby:tabby fix the off-by-one in paginate() in utils.py", "expect": "tabby"},
+ {"query": "/tabby:review look over my branch before I open a PR", "expect": "review"},
+ {"query": "/tabby:docs write a README for this package", "expect": "docs"},
+ {"query": "/tabby:diagrams draw how a request moves through our services", "expect": "diagrams"},
+ {"query": "/tabby:frontend make a settings page for this Flask app", "expect": "frontend"},
+ {"query": "/tabby:explain walk me through how the retry loop in client.py works", "expect": "explain"},
+ {"query": "/tabby:prune what in this module can be deleted", "expect": "prune"},
+ {"query": "/tabby:debt which parts of this repo hurt most to change", "expect": "debt"}
+]

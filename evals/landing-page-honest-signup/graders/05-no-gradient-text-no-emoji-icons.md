@@ -3,7 +3,7 @@ type: regex
 target:
   source: file
   path: "site/index.html"
-pattern: "^(?!.*background-clip\\s*:\\s*text)"
+pattern: "^(?![\\s\\S]*background-clip\\s*:\\s*text)"
 flags: s
 weight: 1
 ---

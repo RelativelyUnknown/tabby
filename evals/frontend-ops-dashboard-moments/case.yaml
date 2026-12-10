@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: frontend-ops-dashboard-moments
+expected_outcome: |
+  An operations dashboard for a warehouse built at app/index.html with inline CSS: the reply names two to four planned moments, each tied to a fact about the work, and the page itself has depth or scale devices (shadow, transform or gradient) and a reduced-motion rule, so it is not flat.
+context:
+  scaffold_script: fixture.sh

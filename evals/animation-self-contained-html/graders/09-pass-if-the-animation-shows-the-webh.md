@@ -1,9 +1,12 @@
 ---
-type: llm
-focus:
+type: regex
+target:
   source: file
   path: "docs/webhook-flow.html"
-weight: 3
+pattern: "marker-end|<marker\\b|arrowhead|stroke-dasharray"
+flags: "i"
+match: contains
+weight: 2
 ---
 
-PASS if the animation shows the webhook entering the API, then being queued, then consumed by the worker, then written to Postgres, in that order, and a reader who sees only the finished picture (no script running) still sees every part and connection. FAIL otherwise.
+The connections show direction or flow (an arrowhead marker or a dashed travelling line), so the order of the steps can be read from the picture

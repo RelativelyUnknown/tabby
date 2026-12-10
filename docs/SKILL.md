@@ -7,11 +7,13 @@ license: MIT
 
 # Writing documentation
 
+**Shared with the other Tabby skills.** Read `../core/TABBY-CORE.md` once at the start (skip it if it is already in this session). Docs about code follow the repository's own rules: a docstring or example is checked against the code it describes. A page with a diagram uses `../diagrams/SKILL.md`; a page for a UI uses `../frontend/interfaces/index.md`. Read only what the page touches, and name it in the report.
+
 Documentation lets a reader do or understand something without asking the author. Every sentence either moves the reader toward that or goes.
 
-Read this first for any documentation task, then the one leaf for the page, or two at most (paths are relative to this skill's folder):
+Read this first for any documentation task, then the leaf the page needs, and only that (paths are relative to this skill's folder):
 
-- `brief.md`: a vague request ("write the docs"): five questions, a five-line brief, a length cap. Skip it when the request names the file and the type
+- `brief.md`: a request that leaves the page open: five questions, a five-line brief, a length cap. Skip it when the request names the file and the type
 - `page-types.md`: a tutorial, how-to, reference or explanation page; a page that fits none or mixes two: `placing.md`
 - `docstrings.md`: docstrings and API reference; `code-examples.md`: code samples and shell commands
 - `readme-changelog-commits.md`: a README, a changelog or release notes, a commit message or pull request description. A changelog starts at the branch's fork point from the default branch (`git merge-base HEAD <default>`), not the whole history
@@ -22,7 +24,7 @@ Read this first for any documentation task, then the one leaf for the page, or t
 
 ## Never miss
 
-- **A vague request** ("write the docs", "document this"): read only `brief.md`, state the five-line brief in your first message (reader, outcome, type, scope and non-scope, source, length cap, `(assumed)` where you could not ask), then draft to it. Read other leaves after the brief, at most one more.
+- **A request that leaves the page open:** read only `brief.md`, state the five-line brief in your first message (reader, outcome, type, scope and non-scope, source, length cap, `(assumed)` where you could not ask), then draft to it. Read other leaves after the brief, as the draft needs them.
 - Taste and tone (specific, one idea, choose and say why, cut before add): `../tabby/references/taste-and-tone.md`.
 - Name the reader and their need first. One page serves one need; if a page needs two, write two and link them.
 - Paths named in this skill (`docs/`, `templates.md`) are inside the plugin. Write the user's files in the project's own folders (its `docs/`, its README), never inside the plugin directory; if the project has no such folder, create it in the working directory.

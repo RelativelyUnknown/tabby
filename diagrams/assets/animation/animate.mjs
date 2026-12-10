@@ -107,7 +107,7 @@ const PLAYER = String.raw`
   story.filter(function (s) { return s.badge; }).forEach(function (s) {
     if (badges[s.badge]) return; var g = node(s.badge), b = g && g.querySelector('rect'); if (!b) return;
     var grp = document.createElementNS(NS, 'g'), bg = document.createElementNS(NS, 'rect'), tx = document.createElementNS(NS, 'text');
-    bg.setAttribute('height', 22); bg.setAttribute('rx', 11); bg.setAttribute('fill', 'var(--accent)'); tx.setAttribute('class', 'on'); tx.setAttribute('font-size', 12); tx.setAttribute('font-weight', 650); tx.setAttribute('text-anchor', 'middle'); tx.setAttribute('y', 16);
+    bg.setAttribute('height', 22); bg.setAttribute('rx', Math.min(11, +(b.getAttribute('rx') || 11))); bg.setAttribute('fill', 'var(--accent)'); tx.setAttribute('class', 'on'); tx.setAttribute('font-size', 12); tx.setAttribute('font-weight', 650); tx.setAttribute('text-anchor', 'middle'); tx.setAttribute('y', 16);
     grp.appendChild(bg); grp.appendChild(tx); layer.appendChild(grp);
     badges[s.badge] = { grp: grp, bg: bg, tx: tx, x: +b.getAttribute('x') + +b.getAttribute('width') - 8, y: +b.getAttribute('y') - 11 };
   });
@@ -140,7 +140,7 @@ const PLAYER = String.raw`
     rings.forEach(function (R) {
       var p = clamp((t - R.s.t) / R.s.dur); R.r.style.opacity = 0; if (!(t >= R.s.t && p < 1) || !R.b) return;
       var g = 14 * outExpo(p), x = +R.b.getAttribute('x'), y = +R.b.getAttribute('y'), w = +R.b.getAttribute('width'), h = +R.b.getAttribute('height');
-      R.r.setAttribute('x', x - g); R.r.setAttribute('y', y - g); R.r.setAttribute('width', w + 2 * g); R.r.setAttribute('height', h + 2 * g); R.r.setAttribute('rx', 14 + g); R.r.style.opacity = (1 - p) * 0.55 * alpha;
+      R.r.setAttribute('x', x - g); R.r.setAttribute('y', y - g); R.r.setAttribute('width', w + 2 * g); R.r.setAttribute('height', h + 2 * g); R.r.setAttribute('rx', (+(R.b.getAttribute('rx')) || 0) + g); R.r.style.opacity = (1 - p) * 0.55 * alpha;
     });
     Object.keys(badges).forEach(function (id) {
       var B = badges[id], cur = null; story.forEach(function (s) { if (s.badge === id && t >= s.t) cur = s; });
@@ -188,7 +188,7 @@ body{font-family:var(--sans,Inter,system-ui,sans-serif);color:var(--ink,#14171F)
 main{max-width:${W}px;margin:0 auto}
 svg[data-diagram]{display:block;width:100%;height:auto;cursor:pointer}
 .ctl{display:flex;gap:8px;margin:12px 0 0 0}
-.ctl button{font:600 13px var(--sans);padding:6px 14px;border-radius:999px;border:1px solid var(--hair);background:var(--node);color:var(--ink);cursor:pointer}
+.ctl button{font:600 13px var(--sans);padding:6px 14px;border-radius:var(--r-btn,999px);border:var(--bd-btn,1px) solid var(--hair);background:var(--node);color:var(--ink);cursor:pointer}
 .ctl button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style></head>
 <body><main>

@@ -2,6 +2,8 @@
 
 Read once per project. Save the matching paths, comma-separated, as `kind:` in the `## Tabby` section of AGENTS.md. Paths are under `development/`; the core skill lists the leaves for each kind. A path with no folder is not built: use `code` and say so.
 
+The kinds below are common shapes; a project can be more than one, and the question is which pages apply to the work in front of you.
+
 - `[project]` with a build backend and `src/`; others import it: `library/shared`
 - `[project]` plus `Cargo.toml` (maturin), `ext_modules`, `CMakeLists.txt`, `meson.build` or `.pyx` files: `library/native`
 - FastAPI, Django REST, Flask JSON or similar HTTP service: `application/apis/http`
@@ -13,6 +15,8 @@ Read once per project. Save the matching paths, comma-separated, as `kind:` in t
 ## Which tools the project uses
 
 The project's tools win, whatever Tabby's own templates default to. A team on poetry stays on poetry, one on black stays on black, one on unittest keeps writing unittest. Read the stack from the repo before the first command, and put every command through the project's runner.
+
+The table is where each fact usually shows, not a closed list: what you need is the runner, the way tests and checks run, and the formatter, linter, type checker and Python target, from whichever file records them.
 
 | Fact | Where it shows |
 | --- | --- |

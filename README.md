@@ -30,7 +30,7 @@ Finds the cause before the fix. Reuses before it writes. Keeps the diff small. N
 
 ## Why Tabby
 
-A capable model writes working Python most of the time. The cost shows up in review: a test quietly loosened, a `# type: ignore` where a fix belonged, a helper that already existed, a 400-line diff for a 20-line change. Tabby is a short set of rules the agent always follows, plus the reference pages for the area you are touching.
+A capable model writes working Python most of the time. The cost shows up in review: a test quietly loosened, a `# type: ignore` where a fix belonged, a helper that already existed, a 400-line diff for a 20-line change. Tabby is a short set of core rules, written as principles and reasons the agent applies to the situation in front of it (see [`PRINCIPLES.md`](PRINCIPLES.md)), plus reference pages it reads for the decision it is making. Nothing runs until you ask: each skill is called by name.
 
 | Without Tabby | With Tabby |
 | --- | --- |
@@ -84,7 +84,7 @@ Install Tabby only from `RelativelyUnknown/tabby` on GitHub.
 
 | | Claude Code | OpenCode | GitHub Copilot |
 | --- | --- | --- | --- |
-| Skills load when the request matches | yes | yes | yes |
+| Skills run only when you call them | yes | yes | yes |
 | Run the interview | `/tabby:interview` | `@interview` | `/interview` |
 | Set the reply voice | `/tabby:voice terse\|explain\|auto` | | |
 | Project memory file | `CLAUDE.md` containing `@AGENTS.md` | `AGENTS.md` | `AGENTS.md` or `.github/copilot-instructions.md` |
@@ -111,8 +111,8 @@ python3 tools/eval/summarise.py results
 
 ## How it works
 
-- **Core rules are always on.** In Claude Code a hook injects [`core/TABBY-CORE.md`](core/TABBY-CORE.md) at session start; elsewhere you paste it into `AGENTS.md`.
-- **Skills load when the request matches** and read only the reference pages for the area the task touches, so a task reads a few hundred lines, not the whole library.
+- **Core rules apply when a skill runs.** Each skill reads [`core/TABBY-CORE.md`](core/TABBY-CORE.md) once at the start. With the hooks turned on (`/tabby:hooks on`) a hook injects it at session start; elsewhere you can paste it into `AGENTS.md`.
+- **A skill reads the pages the decision in front of it needs** and says which, so a task reads a few hundred lines, not the whole library.
 - **Hooks check afterwards** (Claude Code): ruff on edited files, a diff check for loosened tests and silenced checkers, the project's check command once. See [`hooks/`](hooks/).
 - **Project memory is optional.** `/tabby:interview` saves what the code cannot say (users, growth, limits) to `AGENTS.md`, and later tasks decide from it. See [`interview/`](interview/).
 
@@ -136,7 +136,7 @@ Every skill runs only when you ask for it: `/tabby:tabby` for a Python code chan
 | [`voice`](voice/) | run `/tabby:voice terse\|explain\|auto` | Sets whether replies are terse and technical, or explain how the change works in plain words; the default picks from what you say |
 | [`hooks`](hooks/) | run `/tabby:hooks on\|off` | Shows, turns on or turns off the quality-gate hooks (Claude Code); the light `lite` mode is set in `.claude/tabby.json` or with `TABBY_MODE` |
 
-Upgrading from the previous release: `review`, `docs`, `diagrams` and `frontend` no longer load on their own, and the reviewer and `AGENTS.md` requests are off by default. See "Breaking changes" in [CHANGELOG.md](CHANGELOG.md) for how to get the old behaviour. Nothing runs on its own now: `tabby` is user-called, and the hooks stay off until `/tabby:hooks on`.
+Upgrading from 0.3: `review`, `docs`, `diagrams` and `frontend` no longer load on their own, and the reviewer and `AGENTS.md` requests are off by default. See "Breaking changes" in [CHANGELOG.md](CHANGELOG.md) for how to get the old behaviour. Nothing runs on its own now: `tabby` is user-called, and the hooks stay off until `/tabby:hooks on`.
 
 The core rules in [`core/TABBY-CORE.md`](core/TABBY-CORE.md) are on in Python projects. In Claude Code, hooks in [`hooks/`](hooks/) inject them and the `## Tabby` project memory at session start, run the project's ruff on edited files, and at the end of a turn check the diff for shortcuts (added suppressions, skipped or weakened tests, bare `except`) and run the project's check command once. Modes: `full`, `lite` (core rules, project memory and the diff check) and `off`, set with `TABBY_MODE` or `{"mode": "lite"}` in `.claude/tabby.json`. Two more requests are off until you set `{"review": true}` (the read-only `tabby-reviewer` subagent, once, on a large change) or `{"memory": true}` (an `AGENTS.md` update after a change to the project's shape). In the other tools the core lives in the instructions file (see the table above).
 
@@ -158,7 +158,7 @@ Tabby does the task first and never interviews you before it. Project memory liv
 
 ## Measured effect
 
-Same agent, with and without Tabby, on Claude Haiku 5.5 (`claude plugin eval`, 112 cases, run on the older set; the eval set has since been rewritten and now has 90 cases; this chart is the older run, a newer one is below it, regex and model-judged graders, 3 runs per case, November 2026).
+Same agent, with and without Tabby, on Claude Haiku 5.5 (`claude plugin eval`, regex and model-judged graders, 3 runs per case, November 2026). **This chart is from before 0.4**: it used the older rule set and a 112-case suite that has since been rewritten, so it does not measure the rules in this version. The suite now has 87 cases, and a full run on it has not been repeated since the 0.4 rewrite.
 
 <p align="center">
   <picture>
@@ -167,7 +167,7 @@ Same agent, with and without Tabby, on Claude Haiku 5.5 (`claude plugin eval`, 1
   </picture>
 </p>
 
-34 cases improve by 0.10 or more, 6 get worse and 72 stay within 0.10. On the current 90 cases (Haiku 5.5, 3 runs, hooks off and `/tabby:` prompts, assembled from one full run plus reruns of nine cases after grader fixes) the mean is 0.868 with Tabby and 0.743 without; 34 cases are better, 6 worse and 50 tied, at about 78% more turns and 79% more cost. A run with Tabby takes about 25% more turns and costs about 59% more, because of the core rules, the end-of-turn checks and the reviewer subagent.
+In that run 34 cases improved by 0.10 or more, 6 got worse and 72 stayed within 0.10. A four-case rerun on the 0.4 set (3 runs per arm, after grader fixes) gave 0.83 with Tabby and 0.70 without; four cases is a sample, not a measurement. Runs with Tabby take more turns and cost more, because of the core rules and the checks.
 
 The score does not capture everything. What the code itself looked like, on 10 cases checked in detail:
 
@@ -185,7 +185,7 @@ A second, hands-on check is in [`experiments/io-uring-comparison/`](experiments/
 <details>
 <summary><strong>Re-run it yourself</strong></summary>
 
-How to re-run the evals, read the summary and run the ablation arms is in [TESTING.md](TESTING.md). Check the eval environment first: the sandbox needs pytest and the fixtures' packages installed, or every score measures that handicap. All 114 cases (the measurement above used the first 112), grouped by what they check, are in the [case catalogue](TESTING.md#case-catalogue).
+How to re-run the evals, read the summary and run the ablation arms is in [TESTING.md](TESTING.md). Check the eval environment first: the sandbox needs pytest and the fixtures' packages installed, or every score measures that handicap. All cases, grouped by what they check, are in the [case catalogue](TESTING.md#case-catalogue).
 
 </details>
 

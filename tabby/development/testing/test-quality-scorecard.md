@@ -40,6 +40,14 @@ List what can go wrong, each as one line from the code and its spec, then mark w
 
 Rows marked `nothing` are the untested risks: write the test, or report the row. Sources for rows: each `if` and exit in the function, each input an outside source can send ([foreseeable-failures.md](../code/foreseeable-failures.md)), each line of the spec, each earlier bug. A coverage percentage cannot show this; it counts lines that ran.
 
+## Offer, do not run unasked
+
+When you finish writing or rating tests, ask once whether the person wants any of these, with what each shows and what it costs. Do not run them unasked, and do not ask again if the answer is no:
+
+- **Coverage** (`pytest --cov`): which lines the suite runs. Cheap, and it says nothing about whether the assertions can fail.
+- **Mutation testing** (mutmut or cosmic-ray): changes the code (flips a comparison, a constant, a branch) and checks that a test fails. Slower, and the one that finds assertions that never bite. Run it on the module that decides things, not the whole project.
+- **Proof-driven tests** ([proof-based-testing.md](proof-based-testing.md); the test plan in [test-plan.md](test-plan.md) offers them for algorithms and decision logic when the code is written).
+
 ## Reporting
 
 One line per file or change: `tests: 6; break-it check 8 of 9 caught, survivor line 2 (amount boundary), test_trivial never red; risk map: 2 rows uncovered (amount 1, negative amount)`. A test you rated under 4 and left is named with the reason.

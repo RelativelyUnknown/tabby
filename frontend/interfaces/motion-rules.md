@@ -59,7 +59,7 @@ Source for the rows: mblode's `ui-animation` skill; its licence was not checked,
 
 ## Recipes for stateful controls
 
-From the Hallmark microinteractions guide (MIT), fitted to server-rendered pages. Durations: 120 ms for a press or colour change, 220 ms for hover, tooltip and menu, 300 ms for a modal, drawer or accordion; arrivals ease out, exits ease in and take 60 to 75% of the entrance.
+From the Hallmark microinteractions guide (MIT), fitted to server-rendered pages. Durations come from the table above (the one home for them; other pages quote ranges only as examples); arrivals ease out, exits ease in and take 60 to 75% of the entrance.
 
 - **Silent success.** When the user can see the result, no toast. Toasts are for failures and for effects the page cannot show: one corner, 4 to 6 s on screen, paused on hover and focus, an error toast carries one retry.
 - **Optimistic with rollback.** Update the screen at once, send the request, and on failure put it back and offer a retry. On a server-rendered page without JavaScript this is a redirect to the same page with the error, keeping the input.

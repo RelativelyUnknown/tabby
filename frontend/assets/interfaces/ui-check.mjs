@@ -11,9 +11,10 @@
 //       heading-order (not exactly one h1, or a skipped level)    focus-visible (Tab lands on something with no visible focus)
 //       img-alt   form-label   document (lang or title missing)   tiny-text (under 12 px)
 //       reduced-motion (an infinite animation still runs under prefers-reduced-motion)   page-error
-//       refuse-gradient-text   refuse-hard-shadow (blur 0, offset 4 px or more)   refuse-side-stripe (a 3 px+ border on one side only)
-//       refuse-glow (a coloured zero-offset shadow of 16 px or more)
 // WARN: measure (lines over about 90 characters)   tap-comfort (under 44 px)   refuse-glass (backdrop blur on 3+ elements)
+//       Taste tells, never a failure: refuse-gradient-text   refuse-hard-shadow (blur 0, offset 4 px or more)
+//       refuse-side-stripe (a 3 px+ border on one side only)   refuse-glow (a coloured zero-offset shadow of 16 px or more).
+//       They mark a habit that often reads as generated; a page may earn one. Decide and say why in the brief, do not nudge the number.
 //
 // Waivers (a finding judged false): a JSON list [{ "rule": "tap-size", "target": "a.skip", "reason": "at least 12 characters" }].
 // A waiver covers findings whose rule matches and whose target text contains "target" (3+ characters). It prints as WAIVED.
@@ -73,7 +74,7 @@ function inPage(vp) {
     const fg = rgba(s.color), bg = bgOf(el);
     if (fg && bg) { const f = fg[3] < 1 ? over(fg, bg) : fg, r = ratio(f, bg), need = large ? 3 : 4.5; if (r < need) add('FAIL', 'contrast', el, `${r.toFixed(2)}:1, needs ${need}:1`); }
     if (['P', 'LI', 'DD', 'BLOCKQUOTE'].includes(el.tagName) && n.nodeValue.length > 120) { const cpl = el.getBoundingClientRect().width / (fs * 0.5); if (cpl > 95) add('WARN', 'measure', el, `about ${Math.round(cpl)} characters per line`); }
-    if ((s.backgroundClip === 'text' || s.webkitBackgroundClip === 'text') && s.backgroundImage.includes('gradient')) add('FAIL', 'refuse-gradient-text', el, 'text filled with a gradient');
+    if ((s.backgroundClip === 'text' || s.webkitBackgroundClip === 'text') && s.backgroundImage.includes('gradient')) add('WARN', 'refuse-gradient-text', el, 'text filled with a gradient');
   }
   // interactive
   const interactive = [...document.querySelectorAll('a[href],button,input:not([type=hidden]),select,textarea,[role=button],[tabindex]:not([tabindex="-1"])')].filter(vis);
@@ -98,12 +99,12 @@ function inPage(vp) {
     if (!vis(el)) continue; const s = getComputedStyle(el);
     if ((s.backdropFilter || s.webkitBackdropFilter || '').includes('blur')) glass++;
     const bl = parseFloat(s.borderLeftWidth), br = parseFloat(s.borderRightWidth), bt = parseFloat(s.borderTopWidth), bb = parseFloat(s.borderBottomWidth);
-    if ((bl >= 3 && br <= 1 && bt <= 1 && bb <= 1 && s.borderLeftStyle !== 'none') || (br >= 3 && bl <= 1 && bt <= 1 && bb <= 1 && s.borderRightStyle !== 'none')) add('FAIL', 'refuse-side-stripe', el, 'a thick border on one side only');
+    if ((bl >= 3 && br <= 1 && bt <= 1 && bb <= 1 && s.borderLeftStyle !== 'none') || (br >= 3 && bl <= 1 && bt <= 1 && bb <= 1 && s.borderRightStyle !== 'none')) add('WARN', 'refuse-side-stripe', el, 'a thick border on one side only');
     if (s.boxShadow && s.boxShadow !== 'none') for (const part of s.boxShadow.split(/,(?![^(]*\))/)) {
       if (/inset/.test(part)) continue; const nums = (part.replace(/rgba?\([^)]*\)/, '').match(/-?[\d.]+px/g) || []).map(parseFloat), col = rgba((part.match(/rgba?\([^)]*\)/) || [''])[0]);
       const [x = 0, y = 0, blur = 0] = nums;
-      if (blur === 0 && (Math.abs(x) >= 4 || Math.abs(y) >= 4)) add('FAIL', 'refuse-hard-shadow', el, `hard offset shadow ${x}px ${y}px`);
-      if (x === 0 && y === 0 && blur >= 16 && col && col[3] > 0.15 && !(col[0] === col[1] && col[1] === col[2] && col[0] < 40)) add('FAIL', 'refuse-glow', el, `coloured glow, ${blur}px`);
+      if (blur === 0 && (Math.abs(x) >= 4 || Math.abs(y) >= 4)) add('WARN', 'refuse-hard-shadow', el, `hard offset shadow ${x}px ${y}px`);
+      if (x === 0 && y === 0 && blur >= 16 && col && col[3] > 0.15 && !(col[0] === col[1] && col[1] === col[2] && col[0] < 40)) add('WARN', 'refuse-glow', el, `coloured glow, ${blur}px`);
     }
   }
   if (glass >= 3) add('WARN', 'refuse-glass', root, `${glass} elements use backdrop blur`);

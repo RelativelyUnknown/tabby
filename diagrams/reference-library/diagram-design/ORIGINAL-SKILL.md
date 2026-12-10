@@ -6,6 +6,10 @@ metadata:
   version: "2.6"
 ---
 
+<!-- tabby:source-material -->
+> **Source material, not Tabby guidance.** Copied from cathrynlavery/diagram-design. The numbers, colours, fonts, bans and scripts named here are that project's own and may not apply here or exist here. Read it for the reasoning behind a choice. Where it conflicts with the project, its `design.md` or Tabby's own pages, those win; never treat a limit in it as a rule.
+
+
 # Diagram Design
 
 Create diagrams as self-contained HTML files with inline SVG and an editorial design system.

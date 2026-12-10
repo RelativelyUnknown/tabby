@@ -13,17 +13,13 @@ Use it for pure code whose wrong answer is expensive: authorisation and eligibil
 5. **Mutation-audit the core.** Every survivor in logic is a law that is too weak or a missing law ([test-rigor-property-and-release.md](test-rigor-property-and-release.md), mutation section). Strengthen the law, never the code.
 6. **Report with a label** (last section).
 
-Never loosen an existing law, contract, `@invariant` or oracle to get green (core rule 1). A law that contradicts the new requirement goes to the user with the line it contradicts.
+Never loosen an existing law, contract, `@invariant` or oracle to get green (core rule 2). A law that contradicts the new requirement goes to the user with the line it contradicts.
 
 ## Solver search: CrossHair
 
 CrossHair runs the function on symbolic values and asks an SMT solver for inputs that reach each branch, so it finds the one-in-a-million branch that random generation walks past.
 
-On a function with `if pct == 77: return price + 1` (a planted bug) and a Hypothesis bounds property:
-
-- Plain Hypothesis found it in 8 of 15 runs; the default profile is a coin flip for a single-value branch.
-- `pytest --hypothesis-profile=crosshair` found it and shrank to `discount(0, 77)`.
-- `crosshair check` on the module reported the same input from the `icontract` postcondition.
+A branch taken by one input in a huge domain (a single magic value) is a coin flip for random generation; the solver reaches it by construction. Run `pytest --hypothesis-profile=crosshair` for the property tests and `crosshair check` on a module with contracts, and expect the same counterexample from both when a branch is planted.
 
 Setup (dev dependencies; a new dependency follows the ladder and `ask-first:`):
 

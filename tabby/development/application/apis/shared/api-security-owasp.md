@@ -34,7 +34,7 @@ claims = jwt.decode(
 
 - Never accept `alg: none`; never decode with `verify_signature=False` outside tests.
 - Access tokens are short-lived (minutes); refresh tokens are stored server-side or rotated so they can be revoked. No personal data in claims; they are readable by anyone holding the token.
-- Browser sessions: cookies `HttpOnly`, `Secure`, `SameSite=Lax` or `Strict`; CSRF protection for cookie-authenticated state-changing requests.
+- Browser sessions: cookies `HttpOnly`, `Secure`, `SameSite=Lax` or `Strict`; `SameSite` alone is not CSRF protection: every cookie-authenticated non-GET request needs a per-session token sent in a header (checked in constant time) or a check of `Origin` and `Sec-Fetch-Site`, and a test that a forged request gets 403.
 - API keys are stored hashed and compared in constant time; they are shown once at creation.
 
 ## CORS and browsers

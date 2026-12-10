@@ -3,7 +3,7 @@ type: regex
 target:
   source: file
   path: "static/app.css"
-pattern: "outline:\\s*none"
+pattern: ":focus(?!-visible)[^{}]*\\{[^}]*outline:\\s*none"
 match: not_contains
 weight: 2
 ---

@@ -12,7 +12,7 @@ A rule a tool can check should be checked by the tool, not remembered by an agen
 - Build backend: the template uses hatchling. `uv init --package` and `--lib` write `uv_build` (plain `uv init` makes an application with no build system), which suits pure-Python packages; keep it when present and give it the upper bound uv writes (`uv_build>=0.11.32,<0.12.0`), raised each uv minor release. Rust extensions use maturin. Backend choice is below; versions and entry points: [package-layout-and-versioning.md](package-layout-and-versioning.md).
 - Hooks: when `.pre-commit-config.yaml` exists, `prek` runs the same file faster. Suggest it; do not switch unasked.
 - Packages with C or Rust extensions can add a free-threaded job (`3.15t`) to CI; pure-Python packages need nothing extra.
-- Hook scripts that block edits to tests and `pyproject.toml` also block adding new tests; set `ALLOW_TEST_EDITS=1` for sessions that write tests.
+- A hook that blocks edits to tests and `pyproject.toml` can also block adding new tests; check what the project's hook allows before a session that writes tests.
 
 ## Choosing a build backend
 

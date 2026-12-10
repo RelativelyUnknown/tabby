@@ -42,16 +42,16 @@ The hook exits with code 2, which sends the message to the agent. The agent fixe
 
 | Mode | What runs |
 | --- | --- |
-| `full` (default) | everything above |
+| `full` | everything above |
 | `lite` | the core rules and project memory at session start, and the diff check. No ruff on edits, no check command. For a project where those would be noise. |
-| `off` | nothing runs, and the core rules are not injected |
+| `off` (default) | nothing runs, and the core rules are not injected |
 
 ## Changing it
 
 | To | Do |
 | --- | --- |
 | turn the gate off | `/tabby:hooks off` (writes `{"mode": "off"}` to `.claude/tabby.json`), or `TABBY_GATE=off` in the environment |
-| turn it back on | `/tabby:hooks on` |
+| turn it on | `/tabby:hooks on` (writes `{"mode": "full"}`) |
 | use `lite` | `{"mode": "lite"}` in `.claude/tabby.json`, or `TABBY_MODE=lite`. There is no `/tabby:hooks lite`. |
 | ask for the reviewer on large changes | `{"review": true}`; `review_lines` and `review_files` set the thresholds |
 | ask for a `## Tabby` update after a change of shape | `{"memory": true}` |

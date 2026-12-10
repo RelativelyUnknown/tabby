@@ -1,5 +1,7 @@
 # Worked examples: the shortcuts to avoid
 
+These show one pattern each, not a list of the shortcuts there are: the habit is getting past a check without doing what the check is for, and it takes forms not shown here.
+
 Each pair is a shortcut an agent takes to get past a checker or finish quickly, and the version to write instead. The rule behind each is in [code-smells.md](code-smells.md) or [minimalism-reuse-names.md](minimalism-reuse-names.md) (which also holds the reuse ladder).
 
 Contents: suppression · weakened test · swallowed error · reuse · over-building · defensive code · typing · Pydantic version
