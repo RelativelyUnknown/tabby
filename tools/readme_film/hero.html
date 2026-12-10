@@ -69,12 +69,10 @@ function catLines(t) {
   const TAIL = [
     ["", "~,", ""],
     ["", "/", ""],
-    [" /", "/", ""],
-    [" |", "/", ""],
-    [" ,'", "/", ""],
-    [" (", "/", ""],
+    [" ,", "/", ""],
+    [" '", "/", ""],
   ];
-  const PING = [0, 1, 2, 3, 4, 5, 4, 3, 2, 1], REST = [0, 0, 0, 1, 1, 0, 0, 0, 1, 0];
+  const PING = [0, 1, 2, 3, 2, 1], REST = [0, 0, 0, 1, 1, 0, 0, 0, 1, 0];
   const k = swishing ? PING[Math.floor(t / .08) % PING.length] : REST[Math.floor(t / .3) % REST.length];
   const [top, up, low] = TAIL[k];
   const pose = flip(t, 3.52, .074, WASH) ?? 0;
