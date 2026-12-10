@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: diagram-uml-sequence
+expected_outcome: |
+  A UML sequence diagram of checkout() saved as docs/checkout-sequence.svg, built with the builder (lifelines, filled sync heads, dashed returns, an alt fragment for the paid and declined paths), checked, with what was not verified said.
+context:
+  scaffold_script: fixture.sh

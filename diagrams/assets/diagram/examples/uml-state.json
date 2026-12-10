@@ -1,0 +1,89 @@
+{
+ "type": "state",
+ "id": "st",
+ "title": "Order lifecycle",
+ "desc": "An order is created, paid, shipped and closed; an unpaid order can be cancelled.",
+ "nodes": [
+  {
+   "id": "i",
+   "shape": "initial",
+   "x": 40,
+   "y": 212
+  },
+  {
+   "id": "c",
+   "name": "Created",
+   "shape": "state",
+   "x": 120,
+   "y": 196
+  },
+  {
+   "id": "p",
+   "name": "Paid",
+   "shape": "state",
+   "x": 420,
+   "y": 188,
+   "activities": [
+    "entry / reserve stock"
+   ]
+  },
+  {
+   "id": "s",
+   "name": "Shipped",
+   "shape": "state",
+   "x": 720,
+   "y": 196
+  },
+  {
+   "id": "f",
+   "shape": "final",
+   "x": 920,
+   "y": 208
+  },
+  {
+   "id": "x",
+   "name": "Cancelled",
+   "shape": "state",
+   "x": 420,
+   "y": 340
+  }
+ ],
+ "edges": [
+  {
+   "from": "i",
+   "to": "c",
+   "uml": "transition"
+  },
+  {
+   "from": "c",
+   "to": "p",
+   "uml": "transition",
+   "label": "pay / charge()"
+  },
+  {
+   "from": "p",
+   "to": "s",
+   "uml": "transition",
+   "label": "ship"
+  },
+  {
+   "from": "s",
+   "to": "f",
+   "uml": "transition",
+   "label": "deliver"
+  },
+  {
+   "from": "c",
+   "to": "x",
+   "uml": "transition",
+   "route": "vh",
+   "label": "cancel"
+  },
+  {
+   "from": "x",
+   "to": "f",
+   "uml": "transition",
+   "route": "hv"
+  }
+ ]
+}
