@@ -13,7 +13,7 @@
 <body><canvas id="c"></canvas>
 <script>
 // Results of the last full paired run (see TESTING.md).
-const RESULTS = { without: 0.812, with: 0.902, gainHeadroom: 0.141, headroomCases: 74, better: 34, same: 72, worse: 6, cases: 112 };
+const RESULTS = { without: 0.743, with: 0.869, gainHeadroom: 0.166, headroomCases: 68, better: 33, same: 47, worse: 6, cases: 86 };
 
 const Q = new URLSearchParams(location.search);
 const DARK = Q.get("theme") === "dark";
@@ -59,7 +59,7 @@ window.render = (t) => {
 
   g.fillStyle = C.ink; g.font = F(700, 28); g.fillText("Measured effect", 36, 54);
   g.fillStyle = C.muted; g.font = F(500, 16);
-  g.fillText(`${r.cases} cases, 3 runs each, Claude Haiku 5.5, the same agent with and without Tabby`, 36, 80);
+  g.fillText(`${r.cases} cases, 3 runs each, Claude Haiku 5.5, with and without Tabby (8 Dec run)`, 36, 80);
 
   bar(104, "Without", r.without, C.off, .15, t);
   bar(146, "With Tabby", r.with, PINK, .45, t);

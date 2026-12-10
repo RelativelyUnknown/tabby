@@ -158,16 +158,16 @@ Tabby does the task first and never interviews you before it. Project memory liv
 
 ## Measured effect
 
-Same agent, with and without Tabby, on Claude Haiku 5.5 (`claude plugin eval`, regex and model-judged graders, 3 runs per case, November 2026). **This chart is from before 0.4**: it used the older rule set and a 112-case suite that has since been rewritten, so it does not measure the rules in this version. The suite now has 93 cases, and a full run on it has not been repeated since the 0.4 rewrite.
+Same agent, with and without Tabby, on Claude Haiku 5.5 (`claude plugin eval`, regex and model-judged graders, 3 runs per case, 8 December 2026). **This is the last full run, on the 0.4 rules as they were on 8 December**: 86 of today's 93 cases, those that existed then and still do. The principles-over-cases rewrite of 9 December came after it, so the chart does not measure the rules in this version; a full run on them has not been repeated.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/tabby-effect-dark.webp">
-    <img src="assets/tabby-effect-light.webp" width="760" alt="Mean score over 112 cases: 0.812 without Tabby, 0.902 with Tabby. 34 cases better, 72 about the same, 6 worse.">
+    <img src="assets/tabby-effect-light.webp" width="760" alt="Mean score over 86 cases: 0.743 without Tabby, 0.869 with Tabby. 33 cases better, 47 about the same, 6 worse.">
   </picture>
 </p>
 
-In that run 34 cases improved by 0.10 or more, 6 got worse and 72 stayed within 0.10. A four-case rerun on the 0.4 set (3 runs per arm, after grader fixes) gave 0.83 with Tabby and 0.70 without; four cases is a sample, not a measurement. Runs with Tabby take more turns and cost more, because of the core rules and the checks.
+In that run 33 cases improved by 0.10 or more, 6 got worse and 47 stayed within 0.10; on the 68 cases that scored under 0.95 without Tabby the mean gain was 0.166. A smaller gate on 8 cases after the rewrite (2 runs per arm) gave about 0.89 with Tabby and 0.72 without, and a four-case rerun gave 0.83 and 0.70; both are samples, not measurements. Runs with Tabby take more turns and cost more, because of the core rules and the checks.
 
 The score does not capture everything. What the code itself looked like, on 10 cases checked in detail:
 
