@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: diagram-follows-nearest-design-md
+expected_outcome: |
+  An architecture diagram saved in the ui package that follows the package's own design.md (dark ground, light ink, blue accent, 8px corners), not the repository root's ledger design.md, and says which file it applied.
+context:
+  scaffold_script: fixture.sh

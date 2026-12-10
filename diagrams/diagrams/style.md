@@ -30,7 +30,15 @@ If `design.md` (or `DESIGN.md`) exists at the repository root, read it first and
 | Background or surface | `surface` | Zone, node, hairline and tile fills are derived from the ink over it. One brand set gives one theme: there is no automatic dark variant. |
 | Text colour | `ink` | Label (71%), line (52%), icon ink (78%) and hairline (14%) are derived from it. |
 | Fonts | `font` | The design.md sans family goes first in the stack. It must be installed or loaded, or the fallback shows. |
-| Corner radius, spacing, stage size, motion curves | not applied | Say so; do not promise them. |
+| Corner radius ("square", "no rounded corners", "radius 0", "pill") | `radius` | Node, zone, label-pill and button corners; 0 also squares the connector elbows. |
+| Border or outline weight and colour ("2px solid ink") | `border`, `borderColor` | Outline width in px for nodes and zones (pills get half); `"borderColor":"ink"` draws them in ink and not the soft hairline. |
+| "No icons", "words only" | `icons: false` | No icon tile and no glyph; the node is text only. Do not leave placeholder tiles. |
+| Labels in a monospace or technical face ("labels in mono") | `labels: "mono"`, `mono` | Roles, label pills and zone labels use the monospace family (`mono` names it). |
+| A serif or other heading face | `font` | A serif name (Georgia, Garamond, Fraunces...) falls back to serif, not sans. |
+| "No shadows", "no gradients", "no glow" | nothing to set | The builder draws none, so this holds already. |
+| Spacing, stage size, motion curves | not applied | Say so; do not promise them. |
+
+Read the whole file, the prose rules as well as the front-matter colours: a line such as "corners are square" or "no icons" is a rule for pictures too. Map every rule that has a key; for one that has none, say so in the report and, if it matters, hand-draw the picture so it obeys the rule (`check.py` still applies).
 
 Ask once only if the file does not say which colour is the accent. Always run `check.py` after mapping: a brand colour that fails a contrast pair is reported there, and the answer is to say so, not to hide it.
 
@@ -45,7 +53,7 @@ A picture that sits in a page, README or deck takes that project's look. Order: 
 | Swiss | `{"accent":"#D4001A","surface":"#FFFFFF","ink":"#000000","font":"Space Grotesk"}` | white, black and one red; the red is a suggestion |
 | Retro terminal | `{"accent":"#39D353","surface":"#0D1410","ink":"#D7E8DC","font":"JetBrains Mono"}` | unsourced suggestion |
 
-Each row built and passed `check.py` on one three-node state picture. Run `check.py` on yours: a look that fails a contrast pair is reported, not hidden. Radius, borders and shadows do not carry over (the builder draws one shape), so say that. A font must be installed or the fallback shows.
+Each row built and passed `check.py` on one three-node state picture. Run `check.py` on yours: a look that fails a contrast pair is reported, not hidden. Radius, border weight and icons carry over only from a `design.md` through the `theme` shape keys above; a direction in this table sets colours and font, so say that. A font must be installed or the fallback shows.
 
 ## Tokens
 

@@ -15,6 +15,13 @@
 //               "x": 296, "y": 236, "focal": false, "mono": false }],   // mono: set the role in mono (a port, a path)
 //   "edges": [{ "from": "client", "to": "api", "label": "POST", "kind": "main" }],
 //   "theme": { "accent": "#1B7F5C", "surface": "#101614", "ink": "#EAF2EE", "font": "IBM Plex Sans" }  // from a design.md; optional
+//   Shape keys, also from a design.md (all optional; absent means the default look):
+//     "radius": 0          corner radius in px for nodes, zones, label pills, buttons (0 = square; elbows in connectors go square too)
+//     "border": 2          node and zone outline width in px, drawn in ink when "borderColor" is "ink" (pills get half)
+//     "borderColor": "ink" outline colour for nodes, zones and pills: "ink" (default is the soft hairline)
+//     "icons": false       no icon tile at all; the node is text only (a design.md that says "no icons")
+//     "labels": "mono"     roles, pills and zone labels in the monospace face
+//     "mono": "ui-monospace"  the monospace family to use; "font" may be a serif (Georgia, Garamond...) and then falls back to serif
 // }
 // "ghost": true on a node or edge draws it only in the animation's "before" state (hidden in the static picture).
 // A node with "rows": [["id","uuid"],["email","text"]] is drawn as a table (entity, schema).
@@ -67,8 +74,13 @@ const decl = (o, extra = '') => Object.entries(o).map(([k, v]) => `--${k}:${v}`)
 
 // A design.md maps to spec.theme { accent, surface, ink, font }. Missing keys keep the defaults; the rest is derived
 // over the surface, so one brand colour set gives one theme (no automatic dark variant). Run check.py afterwards.
+const SERIFISH = /georgia|times|garamond|baskerville|palatino|bookman|cambria|didot|bodoni|fraunces|newsreader|merriweather|playfair|lora|source serif|serif/i;
 function themeCss(theme) {
-  const fonts = `;--sans:${theme?.font ? `${theme.font},` : ''}${SANS};--mono:${MONO}`;
+  const fallback = theme?.font && SERIFISH.test(theme.font) && !/sans/i.test(theme.font) ? 'Georgia,"Times New Roman",serif' : SANS;
+  const mono = theme?.mono ? `${theme.mono},${MONO}` : MONO;
+  const rad = theme && theme.radius != null && Number.isFinite(+theme.radius) ? Math.max(0, +theme.radius) : null;
+  const shape = (rad == null ? '' : `;--r-btn:${rad ? 999 : 0}px`) + (theme?.border != null ? `;--bd-btn:${Math.max(1, +theme.border / 2)}px` : '');
+  const fonts = `;--sans:${theme?.font ? `${theme.font},` : ''}${fallback};--mono:${mono}${shape}`;
   if (!theme || !(theme.accent || theme.surface || theme.ink)) {
     return `:root{${decl(LIGHT, fonts)}}\n@media (prefers-color-scheme:dark){:root{${decl(DARK)}}}\n${RULES}`;
   }
@@ -77,17 +89,28 @@ function themeCss(theme) {
   const light = lum(surface) > .5;
   let accentText = accent;
   for (let k = 1; cr(accentText, surface) < 4.5 && k <= 10; k++) accentText = mix(ink, accent, k / 10);
+  // connector lines are derived from the ink and nudged toward it until they hold 3:1 on the zone fill, so a user's own ink is never the thing to change
+  const zoneFill = mix(ink, surface, 0.04);
+  let line = mix(ink, surface, 0.52);
+  for (let k = 6; cr(line, zoneFill) < 3.05 && k <= 10; k++) line = mix(ink, surface, k / 10);
   const t = {
     surface, ink, accent, 'accent-text': accentText, zone: mix(ink, surface, 0.04), node: light ? surface : mix(ink, surface, 0.08), hair: mix(ink, surface, 0.14),
     label: mix(ink, surface, 0.71), 'accent-tint': mix(accent, surface, 0.12), tile: mix(ink, surface, 0.06), 'tile-ink': mix(ink, surface, 0.78),
-    line: mix(ink, surface, 0.52), 'on-accent': cr(accent, surface) >= cr(accent, ink) ? surface : ink,
+    line, 'on-accent': cr(accent, surface) >= cr(accent, ink) ? surface : ink,
   };
   return `:root{${decl(t, fonts)}}\n${RULES}`;
 }
 
 export function build(spec) {
   const id = spec.id || 'dg';
-  const R = 12; // elbow radius
+  const TH = spec.theme || {};
+  const rad = TH.radius != null && Number.isFinite(+TH.radius) ? Math.max(0, +TH.radius) : null;
+  const nodeR = rad ?? 14, zoneR = rad ?? 24, tileR = rad == null ? 10 : Math.min(rad, 10), pillR = rad ?? 12;
+  const R = rad === 0 ? 0 : 12; // elbow radius (square when the look is square)
+  const bw = TH.border != null && Number.isFinite(+TH.border) ? Math.max(0, +TH.border) : null;
+  const inkLine = TH.borderColor === 'ink';
+  const icons = TH.icons !== false, monoLabels = TH.labels === 'mono';
+  const textX = icons ? 64 : 16;
   const NH = 72, TILE = 40, ICON = 30;  // the icon's 24 px box scaled to 30 px, centred in the tile: the glyph (about 18 of 24 units) fills about 56% of the tile
   const out = [];
   const add = s => out.push(s);
@@ -102,7 +125,7 @@ export function build(spec) {
       w = Math.max(g4(n.w || 0), up4(longest * 7.4 + 36)); h = 44 + 24 * rows.length + 8;
     } else {
       const textW = Math.max(n.name.length * 8.8, (n.role || '').length * (n.mono ? 7.2 : 6.6));
-      w = Math.max(g4(n.w || 0), up4(64 + textW + 16)); h = NH;
+      w = Math.max(g4(n.w || 0), up4(textX + textW + 16)); h = NH;
     }
     const x = g4(n.x), y = g4(n.y);
     nodes.set(n.id, { ...n, x, y, w, h, cx: x + w / 2, cy: y + h / 2, r: x + w, b: y + h });
@@ -130,8 +153,8 @@ export function build(spec) {
   // ---- zones
   for (const z of spec.zones || []) {
     const x = g4(z.x), y = g4(z.y), w = g4(z.w), h = g4(z.h);
-    add(`<g data-zone="${esc(z.label)}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="24" fill="var(--zone)"/>` +
-        `<text class="l" x="${x + 24}" y="${y + 32}" font-size="12" font-weight="600" letter-spacing="1.2">${esc(z.label.toUpperCase())}</text></g>`);
+    add(`<g data-zone="${esc(z.label)}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${zoneR}" fill="var(--zone)"${bw ? ` stroke="${inkLine ? 'var(--ink)' : 'var(--hair)'}" stroke-width="${bw}"` : ''}/>` +
+        `<text class="l${monoLabels ? ' m' : ''}" x="${x + 24}" y="${y + 32}" font-size="12" font-weight="600" letter-spacing="1.2">${esc(z.label.toUpperCase())}</text></g>`);
   }
 
   // ---- edges (drawn before nodes so lines sit behind boxes)
@@ -196,15 +219,15 @@ export function build(spec) {
   for (const p of pills) {
     const text = String(p.label).toUpperCase();
     const w = up4(text.length * 6.6 + 16), h = 24, x = g4(p.at[0] - w / 2), y = g4(p.at[1] - h / 2);
-    add(`<g data-pill="${esc(p.key)}"${p.ghost ? ' data-ghost="1" display="none"' : ''}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="var(--surface)" stroke="var(${p.accent ? '--accent' : '--hair'})" stroke-width="1"/>` +
-        `<text class="${p.accent ? 'a' : 'l'}" x="${x + w / 2}" y="${y + 16}" font-size="10.5" font-weight="600" letter-spacing="0.5" text-anchor="middle">${esc(text)}</text></g>`);
+    add(`<g data-pill="${esc(p.key)}"${p.ghost ? ' data-ghost="1" display="none"' : ''}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${pillR}" fill="var(--surface)" stroke="${inkLine && !p.accent ? 'var(--ink)' : `var(${p.accent ? '--accent' : '--hair'})`}" stroke-width="${bw ? Math.max(1, bw / 2) : 1}"/>` +
+        `<text class="${p.accent ? 'a' : 'l'}${monoLabels ? ' m' : ''}" x="${x + w / 2}" y="${y + 16}" font-size="10.5" font-weight="600" letter-spacing="0.5" text-anchor="middle">${esc(text)}</text></g>`);
   }
 
   // ---- nodes
   for (const n of nodes.values()) {
     const f = !!n.focal;
     const fill = f ? 'var(--accent-tint)' : 'var(--node)', stroke = f ? 'var(--accent)' : 'var(--hair)';
-    add(`<g data-node="${esc(n.id)}"${f ? ' data-focal="1"' : ''}${n.ghost ? ' data-ghost="1" display="none"' : ''}><rect data-box="1" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="14" fill="${fill}" stroke="${stroke}" stroke-width="${f ? 1.75 : 1.25}"/>`);
+    add(`<g data-node="${esc(n.id)}"${f ? ' data-focal="1"' : ''}${n.ghost ? ' data-ghost="1" display="none"' : ''}><rect data-box="1" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${nodeR}" fill="${fill}" stroke="${inkLine && !f ? 'var(--ink)' : stroke}" stroke-width="${bw ?? (f ? 1.75 : 1.25)}"/>`);
     if (n.rows) {
       add(`<text x="${n.x + 16}" y="${n.y + 28}" font-size="14" font-weight="650">${esc(n.name)}</text>`);
       add(`<line x1="${n.x}" y1="${n.y + 44}" x2="${n.r}" y2="${n.y + 44}" stroke="var(--hair)" stroke-width="1"/>`);
@@ -215,12 +238,13 @@ export function build(spec) {
       });
     } else {
       const ty = n.y + (n.h - TILE) / 2;
-      add(`<rect x="${n.x + 12}" y="${ty}" width="${TILE}" height="${TILE}" rx="10" fill="${f ? 'var(--accent)' : 'var(--tile)'}"/>`);
-      if (n.icon) add(`<g transform="translate(${n.x + 12 + (TILE - ICON) / 2},${ty + (TILE - ICON) / 2}) scale(${ICON / 24})" fill="none" stroke="${f ? 'var(--on-accent)' : 'var(--tile-ink)'}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${icon(n.icon)}</g>`);
+      // with icons off the tile stays in the tree at zero size, so animate.mjs finds its second rect
+      add(icons ? `<rect x="${n.x + 12}" y="${ty}" width="${TILE}" height="${TILE}" rx="${tileR}" fill="${f ? 'var(--accent)' : 'var(--tile)'}"/>` : `<rect x="${n.x}" y="${n.y}" width="0" height="0" fill="none"/>`);
+      if (n.icon && icons) add(`<g transform="translate(${n.x + 12 + (TILE - ICON) / 2},${ty + (TILE - ICON) / 2}) scale(${ICON / 24})" fill="none" stroke="${f ? 'var(--on-accent)' : 'var(--tile-ink)'}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${icon(n.icon)}</g>`);
       if (n.role) {
-        add(`<text x="${n.x + 64}" y="${n.cy - 4}" font-size="15" font-weight="650">${esc(n.name)}</text>`);
-        add(`<text class="l${n.mono ? ' m' : ''}" x="${n.x + 64}" y="${n.cy + 15}" font-size="${n.mono ? 11 : 11.5}">${esc(n.role)}</text>`);
-      } else add(`<text x="${n.x + 64}" y="${n.cy + 5}" font-size="15" font-weight="650">${esc(n.name)}</text>`);
+        add(`<text x="${n.x + textX}" y="${n.cy - 4}" font-size="15" font-weight="650">${esc(n.name)}</text>`);
+        add(`<text class="l${n.mono || monoLabels ? ' m' : ''}" x="${n.x + textX}" y="${n.cy + 15}" font-size="${n.mono ? 11 : 11.5}">${esc(n.role)}</text>`);
+      } else add(`<text x="${n.x + textX}" y="${n.cy + 5}" font-size="15" font-weight="650">${esc(n.name)}</text>`);
     }
     add('</g>');
   }
