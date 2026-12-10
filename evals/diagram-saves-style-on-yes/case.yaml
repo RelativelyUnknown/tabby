@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: diagram-saves-style-on-yes
+expected_outcome: |
+  The same state machine, and because the user said yes to saving the style, a design.md that records square corners and no icons.
+context:
+  scaffold_script: fixture.sh

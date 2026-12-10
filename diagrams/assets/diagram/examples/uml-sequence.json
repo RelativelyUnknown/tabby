@@ -1,0 +1,6 @@
+{"type":"sequence","id":"s1","title":"Placing an order","desc":"A customer places an order; the API charges the card and replies.",
+"participants":[{"id":"u","name":"Customer","kind":"actor"},{"id":"api","name":"OrderApi"},{"id":"pay","name":"PaymentGateway"}],
+"messages":[{"from":"u","to":"api","label":"place(order)"},
+{"from":"api","to":"pay","label":"charge(card)"},
+{"op":"alt","guard":"approved","rows":[{"from":"pay","to":"api","label":"ok","kind":"return"},{"from":"api","to":"api","label":"save()"}],"else":[{"guard":"declined","rows":[{"from":"pay","to":"api","label":"error","kind":"return"}]}]},
+{"from":"api","to":"u","label":"receipt","kind":"return"}]}

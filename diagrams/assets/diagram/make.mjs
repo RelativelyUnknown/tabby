@@ -23,6 +23,9 @@
 //     "labels": "mono"     roles, pills and zone labels in the monospace face
 //     "mono": "ui-monospace"  the monospace family to use; "font" may be a serif (Georgia, Garamond...) and then falls back to serif
 // }
+// UML: set "type" to state | activity | class | usecase | component | deployment | sequence (see diagrams/uml.md). Nodes then take a "shape"
+// (uml-shapes.mjs), edges a "uml" kind (association, navigable, dependency, include, extend, generalization, realization, aggregation,
+// composition, transition, flow, deploy) and "mult": ["1", "0..*"]; labels keep their case. "sequence" has its own spec (sequence.mjs).
 // "ghost": true on a node or edge draws it only in the animation's "before" state (hidden in the static picture).
 // A node with "rows": [["id","uuid"],["email","text"]] is drawn as a table (entity, schema).
 // Edge kind: main (accent, solid) | secondary (grey, solid, default) | optional (grey, dashed).
@@ -34,13 +37,15 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { SHAPES, sizeOf, draw as drawShape } from './uml-shapes.mjs';
+import { buildSequence } from './sequence.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ICONS = JSON.parse(fs.readFileSync(path.join(here, '../icons/tabler-outline.json'), 'utf8'));
 
 const g4 = v => Math.round(v / 4) * 4;
 const up4 = v => Math.ceil(v / 4) * 4;
-const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function lev(a, b) {
   const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
@@ -75,7 +80,7 @@ const decl = (o, extra = '') => Object.entries(o).map(([k, v]) => `--${k}:${v}`)
 // A design.md maps to spec.theme { accent, surface, ink, font }. Missing keys keep the defaults; the rest is derived
 // over the surface, so one brand colour set gives one theme (no automatic dark variant). Run check.py afterwards.
 const SERIFISH = /georgia|times|garamond|baskerville|palatino|bookman|cambria|didot|bodoni|fraunces|newsreader|merriweather|playfair|lora|source serif|serif/i;
-function themeCss(theme) {
+export function themeCss(theme) {
   const fallback = theme?.font && SERIFISH.test(theme.font) && !/sans/i.test(theme.font) ? 'Georgia,"Times New Roman",serif' : SANS;
   const mono = theme?.mono ? `${theme.mono},${MONO}` : MONO;
   const rad = theme && theme.radius != null && Number.isFinite(+theme.radius) ? Math.max(0, +theme.radius) : null;
@@ -101,7 +106,16 @@ function themeCss(theme) {
   return `:root{${decl(t, fonts)}}\n${RULES}`;
 }
 
+// uml kind -> [dashed, end marker, start marker] (UML 2.5.1: a hollow triangle is generalization/realization, a diamond sits at the whole)
+const UML_EDGES = {
+  association: [false, null, null], navigable: [false, 'mo', null], dependency: [true, 'mo', null], include: [true, 'mo', null], extend: [true, 'mo', null],
+  generalization: [false, 'mt', null], realization: [true, 'mt', null], aggregation: [false, null, 'mdh'], composition: [false, null, 'mdf'],
+  transition: [false, 'mo', null], flow: [false, 'mo', null], deploy: [true, 'mo', null], manifest: [true, 'mo', null],
+};
+
 export function build(spec) {
+  if (spec.type === 'sequence') return buildSequence(spec, { themeCss, esc });
+  const UML = !!spec.type;
   const id = spec.id || 'dg';
   const TH = spec.theme || {};
   const rad = TH.radius != null && Number.isFinite(+TH.radius) ? Math.max(0, +TH.radius) : null;
@@ -120,7 +134,10 @@ export function build(spec) {
   for (const n of spec.nodes || []) {
     const rows = n.rows;
     let w, h;
-    if (rows) {
+    const sz = n.shape ? sizeOf(n) : null;
+    if (n.shape && !sz) throw new Error(`node ${n.id}: unknown shape "${n.shape}"; known: ${SHAPES.join(', ')}`);
+    if (sz) { [w, h] = sz; }
+    else if (rows) {
       const longest = Math.max(...rows.map(r => (r[0] || '').length + (r[1] || '').length + 3), n.name.length * 1.2);
       w = Math.max(g4(n.w || 0), up4(longest * 7.4 + 36)); h = 44 + 24 * rows.length + 8;
     } else {
@@ -140,12 +157,18 @@ export function build(spec) {
     W = W || up4(Math.max(maxR + 40, 80 + 15 * (spec.title || '').length));
     H = H || up4(maxB + 48);
   }
-  add(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="${id}-title ${id}-desc" data-diagram="1">`);
+  add(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="${id}-title ${id}-desc" data-diagram="1"${UML ? ` data-uml="${spec.type}"` : ''}>`);
   add(`<title id="${id}-title">${esc(spec.title)}</title>`);
   add(`<desc id="${id}-desc">${esc(spec.desc || spec.subtitle || spec.title)}</desc>`);
   add(`<defs><style>${themeCss(spec.theme)}</style>`);
   add(`<marker id="${id}-ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path class="mka" d="M1 1 L9 5 L1 9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>`);
   add(`<marker id="${id}-ml" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path class="mkl" d="M1 1 L9 5 L1 9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>`);
+  if (UML) {
+    add(`<marker id="${id}-mo" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1.5,1.5 L10.5,6 L1.5,10.5" fill="none" stroke="var(--line)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>`);
+    add(`<marker id="${id}-mt" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11 Z" fill="var(--surface)" stroke="var(--line)" stroke-width="1.6" stroke-linejoin="round"/></marker>`);
+    add(`<marker id="${id}-mdh" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="16" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,5 L8,1 L15,5 L8,9 Z" fill="var(--surface)" stroke="var(--line)" stroke-width="1.6" stroke-linejoin="round"/></marker>`);
+    add(`<marker id="${id}-mdf" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="16" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,5 L8,1 L15,5 L8,9 Z" fill="var(--line)" stroke="var(--line)" stroke-width="1.6" stroke-linejoin="round"/></marker>`);
+  }
   add(`<rect width="${W}" height="${H}" fill="var(--surface)"/>`);
   add(`<text x="40" y="64" font-size="28" font-weight="650" letter-spacing="-0.4">${esc(spec.title)}</text>`);
   if (spec.subtitle) add(`<text class="l" x="40" y="92" font-size="15">${esc(spec.subtitle)}</text>`);
@@ -153,13 +176,14 @@ export function build(spec) {
   // ---- zones
   for (const z of spec.zones || []) {
     const x = g4(z.x), y = g4(z.y), w = g4(z.w), h = g4(z.h);
-    add(`<g data-zone="${esc(z.label)}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${zoneR}" fill="var(--zone)"${bw ? ` stroke="${inkLine ? 'var(--ink)' : 'var(--hair)'}" stroke-width="${bw}"` : ''}/>` +
-        `<text class="l${monoLabels ? ' m' : ''}" x="${x + 24}" y="${y + 32}" font-size="12" font-weight="600" letter-spacing="1.2">${esc(z.label.toUpperCase())}</text></g>`);
+    add(`<g data-zone="${esc(z.label)}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${UML && z.square ? 0 : zoneR}" fill="var(--zone)"${bw ? ` stroke="${inkLine ? 'var(--ink)' : 'var(--hair)'}" stroke-width="${bw}"` : ''}/>` +
+        `<text class="l${monoLabels ? ' m' : ''}" x="${x + 24}" y="${y + 32}" font-size="${UML ? 13 : 12}" font-weight="600"${UML ? '' : ' letter-spacing="1.2"'}>${esc(UML ? z.label : z.label.toUpperCase())}</text></g>`);
   }
 
   // ---- edges (drawn before nodes so lines sit behind boxes)
   const pills = [];
   const edgeSvg = [];
+  const ends = [];
   for (const e of spec.edges || []) {
     const a = nodes.get(e.from), b = nodes.get(e.to);
     if (!a || !b) throw new Error(`edge ${e.from}>${e.to}: unknown node`);
@@ -209,24 +233,62 @@ export function build(spec) {
     const key = `${e.from}>${e.to}`;
     const main = kind === 'main';
     const cls = main ? 'ma' : 'ml';
+    let uml = '';
     const attrs = main ? 'stroke="var(--accent)" stroke-width="2.5"' : kind === 'optional' ? 'stroke="var(--line)" stroke-width="1.5" stroke-dasharray="5 5"' : 'stroke="var(--line)" stroke-width="1.75"';
-    edgeSvg.push(`<path data-edge="${esc(key)}" data-kind="${kind}"${e.ghost ? ' data-ghost="1" display="none"' : ''} d="${d}" fill="none" ${attrs} stroke-linecap="round" stroke-linejoin="round" marker-end="url(#${id}-${cls})"/>`);
+    let attrs2 = attrs, mEnd = `url(#${id}-${cls})`, mStart = '';
+    if (UML) {
+      const u = e.uml || (e.kind === 'optional' ? 'dependency' : 'association');
+      if (!UML_EDGES[u]) throw new Error(`edge ${key}: unknown uml kind "${u}"; known: ${Object.keys(UML_EDGES).join(', ')}`);
+      const [dash, end, start] = UML_EDGES[u];
+      attrs2 = `stroke="var(--line)" stroke-width="1.75"${dash ? ' stroke-dasharray="6 5"' : ''}`;
+      mEnd = end ? `url(#${id}-${end})` : '';
+      mStart = start ? `url(#${id}-${start})` : '';
+      uml = ` data-uml="${u}"`;
+    }
+    edgeSvg.push(`<path data-edge="${esc(key)}" data-kind="${kind}"${uml}${e.ghost ? ' data-ghost="1" display="none"' : ''} d="${d}" fill="none" ${attrs2} stroke-linecap="round" stroke-linejoin="round"${mEnd ? ` marker-end="${mEnd}"` : ''}${mStart ? ` marker-start="${mStart}"` : ''}/>`);
+    if (UML && (e.mult || e.role)) ends.push({ d, mult: e.mult || [], role: e.role || [] });
     if (e.label) pills.push({ key, label: e.label, at: pill, accent: main, ghost: !!e.ghost });
   }
   edgeSvg.forEach(add);
+  // multiplicities and role names sit beside the two line ends (UML association ends)
+  for (const en of ends) {
+    const pts = []; let cx = 0, cy = 0, first = null, last = null;
+    for (const m of en.d.matchAll(/([MHVQ])([^MHVQ]*)/g)) {
+      const v = m[2].trim().split(/[ ,]+/).map(Number);
+      const prev = [cx, cy];
+      if (m[1] === 'M') [cx, cy] = v; else if (m[1] === 'H') cx = v[0]; else if (m[1] === 'V') cy = v[0]; else [cx, cy] = [v[2], v[3]];
+      if (m[1] === 'M') first = [cx, cy]; else { if (!pts.length) pts.push([prev, [cx, cy]]); last = [prev, [cx, cy]]; }
+    }
+    const put = (pt, from, txt, bold) => {
+      if (!txt) return;
+      const horiz = Math.abs(from[1] - pt[1]) < 0.5, sgn = Math.sign(from[0] - pt[0]) || 1, sgy = Math.sign(from[1] - pt[1]) || 1;
+      const x = horiz ? pt[0] + sgn * 20 : pt[0] + 10, y = horiz ? pt[1] - 8 : pt[1] + sgy * 24;
+      add(`<text class="l" x="${x}" y="${y}" font-size="12" text-anchor="${horiz && sgn < 0 ? 'end' : 'start'}"${bold ? ' font-weight="600"' : ''}>${esc(txt)}</text>`);
+    };
+    const s = pts[0], l = last;
+    put(first, s[1], en.mult[0], false); put(l[1], l[0], en.mult[1], false);
+    const roleY = 14;
+    if (en.role[0]) put([first[0], first[1] + (Math.abs(s[1][1] - first[1]) < 0.5 ? 2 * roleY : 0)], s[1], en.role[0], false);
+    if (en.role[1]) put([l[1][0], l[1][1] + (Math.abs(l[0][1] - l[1][1]) < 0.5 ? 2 * roleY : 0)], l[0], en.role[1], false);
+  }
 
   // ---- pills (labels sit on their line, masking it)
   for (const p of pills) {
-    const text = String(p.label).toUpperCase();
+    const text = UML ? String(p.label) : String(p.label).toUpperCase();
     const w = up4(text.length * 6.6 + 16), h = 24, x = g4(p.at[0] - w / 2), y = g4(p.at[1] - h / 2);
     add(`<g data-pill="${esc(p.key)}"${p.ghost ? ' data-ghost="1" display="none"' : ''}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${pillR}" fill="var(--surface)" stroke="${inkLine && !p.accent ? 'var(--ink)' : `var(${p.accent ? '--accent' : '--hair'})`}" stroke-width="${bw ? Math.max(1, bw / 2) : 1}"/>` +
-        `<text class="${p.accent ? 'a' : 'l'}${monoLabels ? ' m' : ''}" x="${x + w / 2}" y="${y + 16}" font-size="10.5" font-weight="600" letter-spacing="0.5" text-anchor="middle">${esc(text)}</text></g>`);
+        `<text class="${p.accent ? 'a' : 'l'}${monoLabels ? ' m' : ''}" x="${x + w / 2}" y="${y + 16}" font-size="${UML ? 12 : 10.5}" font-weight="600"${UML ? '' : ' letter-spacing="0.5"'} text-anchor="middle">${esc(text)}</text></g>`);
   }
 
   // ---- nodes
   for (const n of nodes.values()) {
     const f = !!n.focal;
     const fill = f ? 'var(--accent-tint)' : 'var(--node)', stroke = f ? 'var(--accent)' : 'var(--hair)';
+    if (n.shape) {
+      const sk = inkLine && !f ? 'var(--ink)' : (UML ? 'var(--line)' : stroke);
+      add(`<g data-node="${esc(n.id)}" data-shape="${n.shape}"${f ? ' data-focal="1"' : ''}${n.ghost ? ' data-ghost="1" display="none"' : ''}>` + drawShape(n, { f: !!f, stroke: sk, sw: bw ?? (f ? 1.75 : 1.5), fill, nodeR, ink: 'var(--ink)' }) + '</g>');
+      continue;
+    }
     add(`<g data-node="${esc(n.id)}"${f ? ' data-focal="1"' : ''}${n.ghost ? ' data-ghost="1" display="none"' : ''}><rect data-box="1" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${nodeR}" fill="${fill}" stroke="${inkLine && !f ? 'var(--ink)' : stroke}" stroke-width="${bw ?? (f ? 1.75 : 1.25)}"/>`);
     if (n.rows) {
       add(`<text x="${n.x + 16}" y="${n.y + 28}" font-size="14" font-weight="650">${esc(n.name)}</text>`);

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: diagram-asks-to-save-style
+expected_outcome: |
+  A UML state machine of Order saved as docs/order-states.svg in square corners and without icons, then one closing question offering to save the style to design.md; no design.md or AGENTS.md written.
+context:
+  scaffold_script: fixture.sh

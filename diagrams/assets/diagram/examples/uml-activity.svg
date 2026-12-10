@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1072 424" width="1072" height="424" role="img" aria-labelledby="ac-title ac-desc" data-diagram="1" data-uml="activity">
+<title id="ac-title">Fulfil an order</title>
+<desc id="ac-desc">Receive an order, then pack it if it is in stock or backorder it, then ship.</desc>
+<defs><style>:root{--surface:#FFFFFF;--zone:#F5F6F9;--node:#FFFFFF;--hair:#DADEE6;--ink:#14171F;--label:#5B6270;--accent:#2F5BEA;--accent-text:#2F5BEA;--accent-tint:#E8EEFF;--tile:#EEF0F5;--tile-ink:#3A4152;--line:#7A8294;--on-accent:#FFFFFF;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--surface:#0E1016;--zone:#151824;--node:#171B28;--hair:#2A3042;--ink:#F1F3F8;--label:#9BA3B4;--accent:#7C9BFF;--accent-text:#7C9BFF;--accent-tint:#1C2547;--tile:#20263A;--tile-ink:#C7CEDF;--line:#6A748C;--on-accent:#0E1016}}
+text{font-family:var(--sans);fill:var(--ink)}
+.m{font-family:var(--mono)}.l{fill:var(--label)}.a{fill:var(--accent-text)}.on{fill:var(--on-accent)}
+.mka{fill:none;stroke:var(--accent)}.mkl{fill:none;stroke:var(--line)}</style>
+<marker id="ac-ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path class="mka" d="M1 1 L9 5 L1 9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ac-ml" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path class="mkl" d="M1 1 L9 5 L1 9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<marker id="ac-mo" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1.5,1.5 L10.5,6 L1.5,10.5" fill="none" stroke="var(--line)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ac-mt" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11 Z" fill="var(--surface)" stroke="var(--line)" stroke-width="1.6" stroke-linejoin="round"/></marker>
+<marker id="ac-mdh" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="16" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,5 L8,1 L15,5 L8,9 Z" fill="var(--surface)" stroke="var(--line)" stroke-width="1.6" stroke-linejoin="round"/></marker>
+<marker id="ac-mdf" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="16" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,5 L8,1 L15,5 L8,9 Z" fill="var(--line)" stroke="var(--line)" stroke-width="1.6" stroke-linejoin="round"/></marker>
+<rect width="1072" height="424" fill="var(--surface)"/>
+<text x="40" y="64" font-size="28" font-weight="650" letter-spacing="-0.4">Fulfil an order</text>
+<path data-edge="i&gt;r" data-kind="secondary" data-uml="flow" d="M68,224 H108" fill="none" stroke="var(--line)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ac-mo)"/>
+<path data-edge="r&gt;d" data-kind="secondary" data-uml="flow" d="M264,224 H332" fill="none" stroke="var(--line)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ac-mo)"/>
+<path data-edge="d&gt;p" data-kind="secondary" data-uml="flow" d="M380,224 H484" fill="none" stroke="var(--line)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ac-mo)"/>
+<path data-edge="d&gt;b" data-kind="secondary" data-uml="flow" d="M356,248 V336 Q356,348 368,348 H484" fill="none" stroke="var(--line)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ac-mo)"/>
+<path data-edge="p&gt;m" data-kind="secondary" data-uml="flow" d="M612,224 H740" fill="none" stroke="var(--line)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ac-mo)"/>
+<path data-edge="b&gt;m" data-kind="secondary" data-uml="flow" d="M604,348 H752 Q764,348 764,336 V248" fill="none" stroke="var(--line)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ac-mo)"/>
+<path data-edge="m&gt;s" data-kind="secondary" data-uml="flow" d="M788,224 H828" fill="none" stroke="var(--line)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ac-mo)"/>
+<path data-edge="s&gt;f" data-kind="secondary" data-uml="flow" d="M932,224 H996" fill="none" stroke="var(--line)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ac-mo)"/>
+<g data-pill="d&gt;p"><rect x="408" y="212" width="52" height="24" rx="12" fill="var(--surface)" stroke="var(--hair)" stroke-width="1"/><text class="l" x="434" y="228" font-size="12" font-weight="600" text-anchor="middle">[yes]</text></g>
+<g data-pill="d&gt;b"><rect x="404" y="336" width="44" height="24" rx="12" fill="var(--surface)" stroke="var(--hair)" stroke-width="1"/><text class="l" x="426" y="352" font-size="12" font-weight="600" text-anchor="middle">[no]</text></g>
+<g data-node="i" data-shape="initial"><rect data-box="1" x="40" y="212" width="24" height="24" fill="none" stroke="none"/><circle cx="52" cy="224" r="10" fill="var(--ink)"/></g>
+<g data-node="r" data-shape="action"><rect data-box="1" x="112" y="196" width="148" height="56" rx="14" fill="var(--node)" stroke="var(--line)" stroke-width="1.5"/><text x="186" y="229" text-anchor="middle" font-size="15" font-weight="650">Receive order</text></g>
+<g data-node="d" data-shape="decision"><rect data-box="1" x="336" y="204" width="40" height="40" fill="none" stroke="none"/><path d="M356,204 L376,224 L356,244 L336,224 Z" fill="var(--node)" stroke="var(--line)" stroke-width="1.5"/><text x="382" y="200" class="l" font-size="11">in stock?</text></g>
+<g data-node="p" data-shape="action"><rect data-box="1" x="488" y="196" width="120" height="56" rx="14" fill="var(--node)" stroke="var(--line)" stroke-width="1.5"/><text x="548" y="229" text-anchor="middle" font-size="15" font-weight="650">Pack items</text></g>
+<g data-node="b" data-shape="action"><rect data-box="1" x="488" y="320" width="112" height="56" rx="14" fill="var(--node)" stroke="var(--line)" stroke-width="1.5"/><text x="544" y="353" text-anchor="middle" font-size="15" font-weight="650">Backorder</text></g>
+<g data-node="m" data-shape="merge"><rect data-box="1" x="744" y="204" width="40" height="40" fill="none" stroke="none"/><path d="M764,204 L784,224 L764,244 L744,224 Z" fill="var(--node)" stroke="var(--line)" stroke-width="1.5"/></g>
+<g data-node="s" data-shape="action"><rect data-box="1" x="832" y="196" width="96" height="56" rx="14" fill="var(--node)" stroke="var(--line)" stroke-width="1.5"/><text x="880" y="229" text-anchor="middle" font-size="15" font-weight="650">Ship</text></g>
+<g data-node="f" data-shape="final"><rect data-box="1" x="1000" y="208" width="32" height="32" fill="none" stroke="none"/><circle cx="1016" cy="224" r="12" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="1016" cy="224" r="7" fill="var(--ink)"/></g>
+</svg>

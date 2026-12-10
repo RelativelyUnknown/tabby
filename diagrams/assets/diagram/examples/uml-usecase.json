@@ -1,0 +1,88 @@
+{
+ "type": "usecase",
+ "id": "uc",
+ "title": "Shop use cases",
+ "desc": "A customer places and pays for orders; staff refund them.",
+ "zones": [
+  {
+   "label": "Shop",
+   "x": 232,
+   "y": 112,
+   "w": 640,
+   "h": 400,
+   "square": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "cu",
+   "name": "Customer",
+   "shape": "actor",
+   "x": 72,
+   "y": 172
+  },
+  {
+   "id": "st",
+   "name": "Staff",
+   "shape": "actor",
+   "x": 952,
+   "y": 340
+  },
+  {
+   "id": "po",
+   "name": "Place order",
+   "shape": "usecase",
+   "x": 292,
+   "y": 188
+  },
+  {
+   "id": "pay",
+   "name": "Pay",
+   "shape": "usecase",
+   "x": 600,
+   "y": 188
+  },
+  {
+   "id": "co",
+   "name": "Apply coupon",
+   "shape": "usecase",
+   "x": 292,
+   "y": 344
+  },
+  {
+   "id": "rf",
+   "name": "Refund",
+   "shape": "usecase",
+   "x": 600,
+   "y": 356
+  }
+ ],
+ "edges": [
+  {
+   "from": "cu",
+   "to": "po",
+   "uml": "association",
+   "route": "h"
+  },
+  {
+   "from": "po",
+   "to": "pay",
+   "uml": "include",
+   "route": "h",
+   "label": "\u00abinclude\u00bb"
+  },
+  {
+   "from": "co",
+   "to": "po",
+   "uml": "extend",
+   "route": "v",
+   "label": "\u00abextend\u00bb"
+  },
+  {
+   "from": "st",
+   "to": "rf",
+   "uml": "association",
+   "route": "h"
+  }
+ ]
+}

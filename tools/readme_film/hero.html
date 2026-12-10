@@ -66,7 +66,9 @@ function catLines(t) {
   const swishing = between(t, 1.6, 2.4) || between(t, 4.55, 4.95);
   const tail = swishing ? ["~", "~'", "S", "~,"][Math.floor(t / .1) % 4] : "~";
   const pose = flip(t, 3.52, .074, WASH) ?? 0;
-  return [...PAW[pose](eyesAt(t)), ` (| | | |)${tail}`];
+  // the raised paw is one of the four feet: while it is up, that foot is gone from the floor row
+  const feet = pose === 0 ? "(| | | |)" : "(| | |  )";
+  return [...PAW[pose](eyesAt(t)), ` ${feet}${tail}`];
 }
 // the speech bubble grows out of the cat's mouth and shrinks back: level 0 (none) to 3 (full)
 function bubbleAt(t) {
