@@ -1,0 +1,62 @@
+{
+ "type": "deployment",
+ "id": "dp",
+ "title": "Production deployment",
+ "desc": "A browser reaches the app server that runs the orders artifact and stores data in a database.",
+ "nodes": [
+  {
+   "id": "br",
+   "name": "Browser",
+   "shape": "node",
+   "stereotype": "device",
+   "x": 40,
+   "y": 160
+  },
+  {
+   "id": "as",
+   "name": "AppServer",
+   "shape": "node",
+   "stereotype": "execution environment",
+   "x": 360,
+   "y": 160
+  },
+  {
+   "id": "ar",
+   "name": "orders.war",
+   "shape": "artifact",
+   "x": 380,
+   "y": 340
+  },
+  {
+   "id": "db",
+   "name": "Database",
+   "shape": "node",
+   "stereotype": "device",
+   "x": 720,
+   "y": 160
+  }
+ ],
+ "edges": [
+  {
+   "from": "br",
+   "to": "as",
+   "uml": "association",
+   "route": "h",
+   "label": "HTTPS"
+  },
+  {
+   "from": "as",
+   "to": "db",
+   "uml": "association",
+   "route": "h",
+   "label": "SQL"
+  },
+  {
+   "from": "ar",
+   "to": "as",
+   "uml": "deploy",
+   "route": "v",
+   "label": "\u00abdeploy\u00bb"
+  }
+ ]
+}

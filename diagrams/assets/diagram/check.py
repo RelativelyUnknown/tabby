@@ -19,7 +19,12 @@ Rules (FAIL unless marked WARN):
   pill-overlap      a label overlaps another label, or sits on a connector it does not name
   tiny-text         text below 10 px as shown in a README or docs column (at most 1040 px wide): a wider viewBox
                     shrinks every label, so a 10.5 px label in a 1220-wide picture shows at 9 px
-  budget            more than 9 nodes, 12 connections or 2 focal nodes
+  budget            more than 9 nodes, 12 connections or 2 focal nodes (UML pictures: 16 and 24)
+  uml-*             when the <svg> has data-uml="<type>": connectors and shapes that belong to the type (uml-edge, uml-shape);
+                    state and activity: one initial node with nothing entering it, a final node with nothing leaving it,
+                    decisions with two or more guarded exits, every state reachable (uml-initial, uml-final, uml-guard, uml-orphan);
+                    class: no generalization cycle; use case: actors reach only use cases, include and extend carry their
+                    stereotype; deployment: every artifact is deployed; sequence: a lifeline per participant, dashed returns
   contrast          a token pair below its minimum, in light or in dark
   port-corner (WARN) a connector meets a node within 8 px of a corner
   port-crowd (WARN) two connectors meet one side of a node less than 12 px apart
@@ -34,6 +39,25 @@ SVG = "{http://www.w3.org/2000/svg}"
 ARROW = 12          # arrowhead length used by make.mjs
 CLEAR = ARROW + 4   # a label keeps this far from the arrowhead
 MAX_NODES, MAX_EDGES, MAX_FOCAL = 9, 12, 2
+UML_MAX_NODES, UML_MAX_EDGES = 16, 24   # UML pictures carry more elements; past this, split by package or by scenario
+# UML 2.5.1: which connectors and node shapes belong to which diagram type
+UML_EDGES = {
+    "class": {"association", "navigable", "dependency", "generalization", "realization", "aggregation", "composition"},
+    "state": {"transition"},
+    "activity": {"flow"},
+    "usecase": {"association", "include", "extend", "generalization", "dependency"},
+    "component": {"dependency", "realization", "association", "navigable"},
+    "deployment": {"association", "deploy", "manifest", "dependency"},
+}
+UML_SHAPES = {
+    "class": {"class"},
+    "state": {"initial", "final", "state", "decision", "bar"},
+    "activity": {"initial", "final", "flowfinal", "action", "decision", "merge", "bar"},
+    "usecase": {"actor", "usecase"},
+    "component": {"component", "class"},
+    "deployment": {"node", "artifact", "component"},
+    "sequence": {"actor", "participant"},
+}
 MIN_TEXT = 10
 PORT_CORNER = 8     # a connector meets a node this far from a corner at least
 PORT_GAP = 12       # two connectors meet one side of a node this far apart at least
@@ -139,6 +163,87 @@ def css_vars(style):
     return lv, (dv if dark else None)
 
 
+def check_uml(root, uml, nodes, edges, edge_uml, shapes, pill_text, add):
+    ends = [(k.split(">", 1), edge_uml.get(k)) for k, _ in edges]
+    for k, s in shapes.items():
+        if uml in UML_SHAPES and s not in UML_SHAPES[uml]:
+            add("FAIL", "uml-shape", f"node {k}: shape \"{s}\" does not belong in a {uml} diagram (allowed: {', '.join(sorted(UML_SHAPES[uml]))})")
+    for (a, b), u in ends:
+        if uml in UML_EDGES and u and u not in UML_EDGES[uml]:
+            add("FAIL", "uml-edge", f"{a}>{b}: \"{u}\" is not a {uml} relationship (allowed: {', '.join(sorted(UML_EDGES[uml]))})")
+    out_of = lambda n: [(a, b, u) for (a, b), u in ends if a == n]
+    into = lambda n: [(a, b, u) for (a, b), u in ends if b == n]
+    if uml in ("state", "activity"):
+        inits = [k for k, s in shapes.items() if s == "initial"]
+        if len(inits) != 1:
+            add("FAIL", "uml-initial", f"{len(inits)} initial nodes; a {uml} diagram has exactly one (the filled circle)")
+        for k in inits:
+            if into(k):
+                add("FAIL", "uml-initial", f"initial node {k} has an incoming connector")
+            if not out_of(k):
+                add("FAIL", "uml-initial", f"initial node {k} has no outgoing connector")
+        finals = [k for k, s in shapes.items() if s in ("final", "flowfinal")]
+        for k in finals:
+            if out_of(k):
+                add("FAIL", "uml-final", f"final node {k} has an outgoing connector")
+        if not finals:
+            add("WARN", "uml-final", "no final node; say whether the flow ends or runs forever")
+        for k, s in shapes.items():
+            if s == "decision":
+                outs = out_of(k)
+                if len(outs) < 2:
+                    add("FAIL", "uml-guard", f"decision {k} has {len(outs)} exits; a decision needs two or more")
+                for a, b, _ in outs:
+                    lab = pill_text.get(f"{a}>{b}", "")
+                    if not re.fullmatch(r"\[.+\]|else", lab):
+                        add("FAIL", "uml-guard", f"exit {a}>{b} of a decision needs a [guard] label (or else)")
+        seen, todo = set(inits), list(inits)
+        while todo:
+            for _, b, _ in out_of(todo.pop()):
+                if b not in seen:
+                    seen.add(b); todo.append(b)
+        for k in shapes:
+            if inits and k not in seen:
+                add("WARN", "uml-orphan", f"{k} cannot be reached from the initial node")
+    if uml == "class":
+        gen = {}
+        for (a, b), u in ends:
+            if u == "generalization":
+                gen.setdefault(a, []).append(b)
+        def cyc(n, path):
+            if n in path:
+                return True
+            return any(cyc(m, path | {n}) for m in gen.get(n, []))
+        for n in gen:
+            if cyc(n, frozenset()):
+                add("FAIL", "uml-cycle", f"generalization cycle through {n}")
+                break
+    if uml == "usecase":
+        for (a, b), u in ends:
+            sa, sb = shapes.get(a), shapes.get(b)
+            if u in ("include", "extend"):
+                if sa != "usecase" or sb != "usecase":
+                    add("FAIL", "uml-edge", f"{a}>{b}: {u} joins two use cases")
+                if pill_text.get(f"{a}>{b}", "").strip("«»<> ").lower() != u:
+                    add("FAIL", "uml-edge", f"{a}>{b}: label the {u} connector «{u}»")
+            if u == "association" and "actor" in (sa, sb) and not ({sa, sb} == {"actor", "usecase"}):
+                add("FAIL", "uml-edge", f"{a}>{b}: an actor is associated with a use case, not with another {sb if sa == 'actor' else sa}")
+    if uml == "deployment":
+        for k, s in shapes.items():
+            if s == "artifact" and not any(u in ("deploy", "manifest") for _, _, u in into(k) + out_of(k)):
+                add("WARN", "uml-orphan", f"artifact {k} is not deployed on any node")
+    if uml == "sequence":
+        lifelines = {el.get("data-lifeline") for el in root.iter() if el.get("data-lifeline")}
+        for k in nodes:
+            if k not in lifelines:
+                add("FAIL", "uml-lifeline", f"participant {k} has no lifeline")
+        for el in root.iter():
+            u = el.get("data-uml")
+            if tag(el) == "g" and u in ("return", "create"):
+                if not any(tag(x) == "path" and x.get("stroke-dasharray") for x in el):
+                    add("FAIL", "uml-message", f"a {u} message is drawn dashed")
+
+
 def check(path):
     findings = []  # (level, rule, detail)
     add = lambda lvl, rule, det: findings.append((lvl, rule, det))
@@ -168,6 +273,8 @@ def check(path):
     vbox = (vb[0], vb[1], vb[2], vb[3]) if len(vb) == 4 else (0, 0, 0, 0)
 
     nodes, zones, pills, edges = {}, [], {}, []
+    edge_uml, shapes, pill_text = {}, {}, {}
+    uml = root.get("data-uml")
     for g in root.iter():
         t = tag(g)
         if g.get("data-ghost"):
@@ -186,6 +293,12 @@ def check(path):
                 pills[g.get("data-pill")] = r
         elif t == "path" and g.get("data-edge"):
             edges.append((g.get("data-edge"), g.get("d") or ""))
+            if g.get("data-uml"):
+                edge_uml[g.get("data-edge")] = g.get("data-uml")
+        if t == "g" and g.get("data-node") and g.get("data-shape"):
+            shapes[g.get("data-node")] = g.get("data-shape")
+        if t == "g" and g.get("data-pill"):
+            pill_text[g.get("data-pill")] = "".join("".join(x.itertext()) for x in g if tag(x) == "text").strip()
 
     # viewBox containment
     def inside(r, what):
@@ -281,13 +394,17 @@ def check(path):
                 add("FAIL", "tiny-text", f"text \"{''.join(el.itertext())[:20]}\" is {fs:g} px{shown}")
 
     # budget
-    if len(nodes) > MAX_NODES:
-        add("FAIL", "budget", f"{len(nodes)} nodes (max {MAX_NODES}); split into an overview and a detail picture")
-    if len(edges) > MAX_EDGES:
-        add("FAIL", "budget", f"{len(edges)} connections (max {MAX_EDGES})")
+    max_nodes, max_edges = (UML_MAX_NODES, UML_MAX_EDGES) if uml else (MAX_NODES, MAX_EDGES)
+    if len(nodes) > max_nodes:
+        add("FAIL", "budget", f"{len(nodes)} nodes (max {max_nodes}); split into an overview and a detail picture")
+    if len(edges) > max_edges:
+        add("FAIL", "budget", f"{len(edges)} connections (max {max_edges})")
     focal = sum(1 for _, f in nodes.values() if f)
     if focal > MAX_FOCAL:
         add("FAIL", "budget", f"{focal} focal nodes (max {MAX_FOCAL}); accent only what the reader must see first")
+
+    if uml:
+        check_uml(root, uml, nodes, edges, edge_uml, shapes, pill_text, add)
 
     # grid
     for k, (r, _) in nodes.items():

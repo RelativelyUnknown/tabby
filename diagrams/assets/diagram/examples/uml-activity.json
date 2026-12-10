@@ -1,0 +1,107 @@
+{
+ "type": "activity",
+ "id": "ac",
+ "title": "Fulfil an order",
+ "desc": "Receive an order, then pack it if it is in stock or backorder it, then ship.",
+ "nodes": [
+  {
+   "id": "i",
+   "shape": "initial",
+   "x": 40,
+   "y": 212
+  },
+  {
+   "id": "r",
+   "name": "Receive order",
+   "shape": "action",
+   "x": 112,
+   "y": 196
+  },
+  {
+   "id": "d",
+   "name": "in stock?",
+   "shape": "decision",
+   "x": 336,
+   "y": 204
+  },
+  {
+   "id": "p",
+   "name": "Pack items",
+   "shape": "action",
+   "x": 488,
+   "y": 196
+  },
+  {
+   "id": "b",
+   "name": "Backorder",
+   "shape": "action",
+   "x": 488,
+   "y": 320
+  },
+  {
+   "id": "m",
+   "shape": "merge",
+   "x": 744,
+   "y": 204
+  },
+  {
+   "id": "s",
+   "name": "Ship",
+   "shape": "action",
+   "x": 832,
+   "y": 196
+  },
+  {
+   "id": "f",
+   "shape": "final",
+   "x": 1000,
+   "y": 208
+  }
+ ],
+ "edges": [
+  {
+   "from": "i",
+   "to": "r",
+   "uml": "flow"
+  },
+  {
+   "from": "r",
+   "to": "d",
+   "uml": "flow"
+  },
+  {
+   "from": "d",
+   "to": "p",
+   "uml": "flow",
+   "label": "[yes]"
+  },
+  {
+   "from": "d",
+   "to": "b",
+   "uml": "flow",
+   "route": "vh",
+   "label": "[no]"
+  },
+  {
+   "from": "p",
+   "to": "m",
+   "uml": "flow"
+  },
+  {
+   "from": "b",
+   "to": "m",
+   "uml": "flow",
+   "route": "hv"
+  },
+  {
+   "from": "m",
+   "to": "s",
+   "uml": "flow"
+  },
+  {
+   "from": "s",
+   "to": "f",
+   "uml": "flow"
+  }
+ ]
+}

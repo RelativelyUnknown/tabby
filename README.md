@@ -158,7 +158,7 @@ Tabby does the task first and never interviews you before it. Project memory liv
 
 ## Measured effect
 
-Same agent, with and without Tabby, on Claude Haiku 5.5 (`claude plugin eval`, regex and model-judged graders, 3 runs per case, November 2026). **This chart is from before 0.4**: it used the older rule set and a 112-case suite that has since been rewritten, so it does not measure the rules in this version. The suite now has 87 cases, and a full run on it has not been repeated since the 0.4 rewrite.
+Same agent, with and without Tabby, on Claude Haiku 5.5 (`claude plugin eval`, regex and model-judged graders, 3 runs per case, November 2026). **This chart is from before 0.4**: it used the older rule set and a 112-case suite that has since been rewritten, so it does not measure the rules in this version. The suite now has 93 cases, and a full run on it has not been repeated since the 0.4 rewrite.
 
 <p align="center">
   <picture>

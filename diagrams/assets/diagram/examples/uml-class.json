@@ -1,0 +1,107 @@
+{
+ "type": "class",
+ "id": "cl",
+ "title": "Orders domain",
+ "desc": "An order has order lines for products and is paid through a payment interface that a card payment implements.",
+ "nodes": [
+  {
+   "id": "o",
+   "name": "Order",
+   "shape": "class",
+   "x": 40,
+   "y": 120,
+   "attrs": [
+    "- id: int",
+    "- placedAt: Date"
+   ],
+   "ops": [
+    "+ total(): Money",
+    "+ pay(p: Payment)"
+   ]
+  },
+  {
+   "id": "l",
+   "name": "OrderLine",
+   "shape": "class",
+   "x": 400,
+   "y": 120,
+   "attrs": [
+    "- qty: int"
+   ],
+   "ops": [
+    "+ subtotal(): Money"
+   ]
+  },
+  {
+   "id": "pr",
+   "name": "Product",
+   "shape": "class",
+   "x": 720,
+   "y": 120,
+   "attrs": [
+    "- sku: string",
+    "- price: Money"
+   ],
+   "ops": []
+  },
+  {
+   "id": "pa",
+   "name": "Payment",
+   "shape": "class",
+   "stereotype": "interface",
+   "x": 40,
+   "y": 380,
+   "attrs": [],
+   "ops": [
+    "+ charge(m: Money)"
+   ]
+  },
+  {
+   "id": "cp",
+   "name": "CardPayment",
+   "shape": "class",
+   "x": 400,
+   "y": 380,
+   "attrs": [
+    "- token: string"
+   ],
+   "ops": [
+    "+ charge(m: Money)"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "o",
+   "to": "l",
+   "uml": "composition",
+   "route": "h",
+   "mult": [
+    "1",
+    "1..*"
+   ]
+  },
+  {
+   "from": "l",
+   "to": "pr",
+   "uml": "navigable",
+   "route": "h",
+   "mult": [
+    "",
+    "1"
+   ]
+  },
+  {
+   "from": "o",
+   "to": "pa",
+   "uml": "navigable",
+   "route": "v"
+  },
+  {
+   "from": "cp",
+   "to": "pa",
+   "uml": "realization",
+   "route": "h"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Diagram types
 
-One section per type: architecture, sequence, state, entity-relationship, flowchart, swimlane, deployment, dependency, timeline, layers. Visual rules: [style.md](style.md). Connectors: [connectors-and-icons.md](connectors-and-icons.md). Check before reporting: `python3 assets/diagram/check.py out.svg`.
+One section per type: architecture, sequence, state, entity-relationship, flowchart, swimlane, deployment, dependency, timeline, layers. Visual rules: [style.md](style.md). A UML type (sequence, state, class, component, deployment, use case, activity) follows [uml.md](uml.md) when the user asks for UML. Connectors: [connectors-and-icons.md](connectors-and-icons.md). Check before reporting: `python3 assets/diagram/check.py out.svg`.
 
 ## Architecture
 

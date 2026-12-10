@@ -1,0 +1,56 @@
+{
+ "type": "component",
+ "id": "cm",
+ "title": "Shop components",
+ "desc": "The web app calls the orders service, which depends on billing and the catalogue.",
+ "nodes": [
+  {
+   "id": "w",
+   "name": "WebApp",
+   "shape": "component",
+   "x": 40,
+   "y": 200
+  },
+  {
+   "id": "o",
+   "name": "Orders",
+   "shape": "component",
+   "x": 320,
+   "y": 200
+  },
+  {
+   "id": "b",
+   "name": "Billing",
+   "shape": "component",
+   "x": 600,
+   "y": 120
+  },
+  {
+   "id": "c",
+   "name": "Catalogue",
+   "shape": "component",
+   "x": 600,
+   "y": 280
+  }
+ ],
+ "edges": [
+  {
+   "from": "w",
+   "to": "o",
+   "uml": "dependency",
+   "route": "h"
+  },
+  {
+   "from": "o",
+   "to": "b",
+   "uml": "dependency",
+   "route": "vh"
+  },
+  {
+   "from": "o",
+   "to": "c",
+   "uml": "dependency",
+   "route": "vh"
+  }
+ ]
+}
