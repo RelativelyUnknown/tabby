@@ -89,10 +89,10 @@ window.render = (t) => {
 };
 // Loop: hold the finished card, fade the content out to the empty panel, fade the next pass in. The seam is an empty panel.
 (() => {
-  const ANIM = window.DUR, HOLD = 1.8, FADE = .5, IN = .3, draw = window.render;
+  const SLOW = 1.5, ANIM = window.DUR * SLOW, HOLD = 2.4, FADE = .5, IN = .3, draw = window.render;   // SLOW stretches the story so the bars grow at an easier pace
   window.DUR = ANIM + HOLD + FADE;
   window.render = (t) => {
-    draw(Math.min(t, ANIM));
+    draw(Math.min(t, ANIM) / SLOW);
     const a = Math.min(clamp(t / IN), 1 - clamp((t - (window.DUR - FADE)) / FADE));
     if (a < 1) {
       g.setTransform(SCALE, 0, 0, SCALE, 0, 0); g.globalAlpha = 1 - a; g.fillStyle = C.panel;
