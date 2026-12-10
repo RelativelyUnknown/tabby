@@ -64,19 +64,21 @@ const PAW = [
 const WASH = [1, 2, 2, 2, 2, 3, 4, 4, 3, 4, 4, 3, 2, 1];
 function catLines(t) {
   const swishing = between(t, 1.6, 2.4) || between(t, 4.55, 4.95);
-  // the tail sits behind the cat: only the end that sticks out past the hip shows, and how much shows breathes in and out. What shows is
-  // a wave of strokes that runs left to right along it, slowly at rest
-  // and a little wider and quicker while swishing.
-  const reach = swishing ? 3.5 + 2 * Math.sin(t * 4) : 2.5 + 1.5 * Math.sin(t * 1.6);
-  const L = Math.max(1, Math.round(reach)), step = Math.floor(t / (swishing ? .2 : .45));
-  const WAVE = "~~-_-~~", up = "", top = "";
-  let low = "";
-  for (let c = 0; c < L; c++) low += WAVE[(c + step) % WAVE.length];
+  // the tail stands up beside the cat as one joined S-curve and sways side to side, slowly; its root is hidden behind the hip. Each pose is
+  // [row 2, row 3, floor row] counted from the hip (column 9 on row 3, column 10 on the floor row); neighbouring rows touch, so it never breaks.
+  const TAIL = [
+    ["   ,", "  )", "("],      // leaning out to the right
+    ["  ,", " )", "("],
+    [" '", " (", ")"],         // upright
+    ["'", " (", ""],           // leaning in over the cat's back
+  ];
+  const SWAY = [0, 1, 2, 3, 3, 2, 1, 0];
+  const [top, up, low] = TAIL[SWAY[Math.floor(t / (swishing ? .13 : .3)) % SWAY.length]];
   const pose = flip(t, 3.52, .074, WASH) ?? 0;
   // the raised paw is one of the four feet: while it is up, that foot is gone from the floor row
   const feet = pose === 0 ? "(| | | |)" : "(| | |  )";
   const body = PAW[pose](eyesAt(t));
-  return [body[0], body[1], body[2].padEnd(10) + top, body[3].padEnd(10) + up, ` ${feet}${low}`];
+  return [body[0], body[1], body[2].padEnd(9) + top, body[3].padEnd(9) + up, ` ${feet}${low}`];
 }
 // the speech bubble grows out of the cat's mouth and shrinks back: level 0 (none) to 3 (full)
 function bubbleAt(t) {
