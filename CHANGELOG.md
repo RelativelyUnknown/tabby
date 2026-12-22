@@ -38,6 +38,7 @@
 
 - `tabby/SKILL.md` names one more situation: a change to stored data that also has an effect outside the database runs that effect after the outermost commit. On the two new eval cases (a cached name, a message to a warehouse) the hidden tests passed in 12 of 12 runs with the line, 8 of 12 with Tabby before it and 2 of 12 without Tabby (Haiku 5.5, December 2026).
 - It was the only one of 14 traps from the pages that earned a line. Each was probed without Tabby (3 runs, then 6 with the hints taken out of the prompt for 11 of them). Not promoted, because the model already gets them right or says openly what it left out: a loop that never yields, exact amounts and repeated JSON keys, 64-bit ids in a browser, hidden API docs, soft delete, a default manager across a join, a worker that spins while the broker is away, hours over a clock change, guessed timestamp units, lost updates, duplicates from a join, a function on an indexed column, globals in spawned workers.
+- `PRINCIPLES.md` has an eighth check for changing Tabby: show, without Tabby, that the model needs a rule before adding it.
 
 ### Added (check-then-write in the skill map, nine eval cases, blog archives)
 
