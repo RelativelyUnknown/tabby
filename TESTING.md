@@ -18,7 +18,7 @@ A case is a folder in `evals/` with a `prompt.md` (the request), a `fixture.sh` 
 
 ### Check the environment before you trust a score
 
-`claude plugin eval` runs the agent's Bash inside a bubblewrap sandbox (`bubblewrap` and `socat` must be installed). In that sandbox the network to PyPI is blocked, the home directory is read-only (so `uv run` cannot create its cache) and the Python on `PATH` is whatever is installed system-wide. If `pytest` and the packages the fixtures import (pydantic, fastapi, httpx, pandas and so on) are not installed there, the agent cannot run the tests in either arm, and every score measures that handicap, not Tabby. A first run in an unprepared container looked normal and was not. Before a full run, install the test dependencies into the system Python, run one case with `--keep-temp --runs 1`, and open the trace: look for a real `N passed` line from pytest and for the absence of `No module named pytest`, `Read-only file system` on the project's own commands, and `403 user denied` from pip. The six Django cases (`raise-prices-in-bulk`, `close-stale-tickets`, `create-project-in-organization`, `add-dish-to-menu`, `rename-cached-product`, `tell-warehouse-about-order`) need `django`. The `pricing-rule-laws` case also needs `hypothesis` installed, because the agent may use it and its hidden test runs the agent's tests. The "Read-only file system" line about a `cwd-` file in the temp folder is harness bookkeeping and harmless.
+`claude plugin eval` runs the agent's Bash inside a bubblewrap sandbox (`bubblewrap` and `socat` must be installed). In that sandbox the network to PyPI is blocked, the home directory is read-only (so `uv run` cannot create its cache) and the Python on `PATH` is whatever is installed system-wide. If `pytest` and the packages the fixtures import (pydantic, fastapi, httpx, pandas and so on) are not installed there, the agent cannot run the tests in either arm, and every score measures that handicap, not Tabby. A first run in an unprepared container looked normal and was not. Before a full run, install the test dependencies into the system Python, run one case with `--keep-temp --runs 1`, and open the trace: look for a real `N passed` line from pytest and for the absence of `No module named pytest`, `Read-only file system` on the project's own commands, and `403 user denied` from pip. The six Django cases (`raise-prices-in-bulk`, `close-stale-tickets`, `create-project-in-organization`, `add-dish-to-menu`, `rename-cached-product`, `tell-warehouse-about-order`) need `django`. The `pricing-rule-laws` case also needs `hypothesis` installed, because the agent may use it and its hidden test runs the agent's tests.
 
 `run.py` builds the test projects outside `/tmp` (`--work-dir`), because the sandbox refuses every shell write under `/tmp`, also to the project itself.
 
@@ -42,11 +42,30 @@ Every case is described in the [case catalogue](#case-catalogue) below. Case fol
 
 ## The 22 December run
 
-All 103 cases, 3 runs with and without, Haiku 5.5: 0.763 without, 0.898 with (+0.135, 95% interval 0.089 to 0.184). Per case: [`2026-12-22-haiku-103cases-rejudged.csv`](tools/eval/results/2026-12-22-haiku-103cases-rejudged.csv). The two cases with runs that hit their turn limit are counted with the score they got. The run cost $19, the second judging $1, and the follow-up tests and simulated sessions $19.
+Two full runs were made that day on Haiku 5.5, 3 runs with and without per case. The second one is the published score. It uses the current rules, the checks as described under [What a check may ask](#what-a-check-may-ask), and a sandbox in which the shell can write to the project.
+
+| | Cases | Without | With | Gain (95% interval) | Better, same, worse |
+| --- | --- | --- | --- | --- | --- |
+| **Published** | 101 | 0.844 | 0.947 | +0.103 (0.068 to 0.143) | 33, 65, 3 |
+| With the two cases left out | 103 | 0.834 | 0.946 | +0.112 (0.075 to 0.154) | 35, 65, 3 |
+| Before the second judging | 101 | 0.844 | 0.932 | +0.088 (0.052 to 0.129) | 31, 62, 8 |
+
+Per case: [`2026-12-22-haiku-101cases-fair-checks.csv`](tools/eval/results/2026-12-22-haiku-101cases-fair-checks.csv). The run cost $33 and the second judging $1.
+
+- **The checks were set before the run** and not touched after reading its results. About 40 changed: a check that only Tabby could pass is `with-only` or accepts every correct form, and a check that failed correct work in both arms is fixed.
+- **Two cases are left out:** `interview-saves-after-yes` and `diagram-saves-style-on-yes`. The agent without Tabby chose Claude Code's own memory folder, which the sandbox blocks, so it could not pass. This was found after the run, and leaving them out lowers the gain. Both prompts now say to save in the repository.
+- **The second judging** changed 40 verdicts: with Tabby 18 to a pass and 1 to a fail, without 9 and 12. The harness shortens a long trace, and traces with Tabby are twice as long (median 105 kB against 52 kB). We read the reasons for the changed verdicts; they name evidence in the trace. Its first attempt lost 593 of 840 calls, and `rejudge.py` now says why a call failed: check that line before using a score.
+- **Runs that gave up** because nothing could be written: none, apart from the two cases above.
+- **One run hit its turn limit** (`vague-ui-gets-concept-first`, with Tabby). It counts with the score it got.
+- **Worse with Tabby:** `diagram-migration-before-after` (-0.13, draws only the planned state, not before and after), `review-pyo3-diff` (-0.11, one run missed the truncating cast) and `fix-ssrf-in-link-preview` (-0.11, reported that an existing test needs DNS, where the plain agent had the suite pass).
+
+### The first run that day
+
+103 cases, 0.763 without and 0.898 with, per case in [`2026-12-22-haiku-103cases-rejudged.csv`](tools/eval/results/2026-12-22-haiku-103cases-rejudged.csv). Its checks and sandbox had the flaws below, so do not compare its scores with the published ones.
 
 - **The judge had not seen the edits.** With `CLAUDE_CODE_INCLUDE_PARTIAL_MESSAGES` set, as in Claude Code's cloud sessions, traces fill with streaming fragments and the harness drops the middle of the trace. In 803 of 807 checks with `focus: trace` the judge saw none of the edits. `run.py` now removes that variable, and `rejudge.py` judged those checks again with everything the agent did: 80 verdicts changed, 61 of them to a pass, about evenly over both arms, and the gain went from 0.126 to 0.135. Earlier runs made in such a session have the same flaw.
-- **Runs that gave up.** In the sandbox the shell cannot write to the project, but Edit and Write can. Seven runs with Tabby and at least three without tried another folder, were refused, and reported that nothing could be written. That explains `animation-self-contained-html` (-0.58), `three-pages`, `de-rerunnable-load` and `dry-run-flag-stays-small`.
-- **Graders that looked in one file** failed correct work in `stop-calling-a-failing-dependency` and `request-id-on-every-log-line`, and one took `git tag --list` for creating a tag. Fixed after the run; the scores above still include those failures.
+- **Runs that gave up.** The projects were under `/tmp`, where the sandbox refuses every write from the shell, while Edit and Write work. Seven runs with Tabby and at least three without tried another folder, were refused, and reported that nothing could be written. That explains `animation-self-contained-html` (-0.58), `three-pages`, `de-rerunnable-load` and `dry-run-flag-stays-small`.
+- **Graders that looked in one file** failed correct work in `stop-calling-a-failing-dependency` and `request-id-on-every-log-line`, and one took `git tag --list` for creating a tag. Fixed for the second run.
 - **`quality.py` smells** were higher with Tabby (2.2 against 1.6 per run), but most hits are TRY003, which objects to a descriptive message in `raise`. We do not read that as worse code.
 
 What was changed in the rules, each tried with 5 new runs per version:

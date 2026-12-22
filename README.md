@@ -158,16 +158,16 @@ Tabby does the task first and never interviews you before it. Project memory liv
 
 ## Measured effect
 
-Same agent, with and without Tabby, on Claude Haiku 5.5 (`claude plugin eval`, regex and model-judged graders, 3 runs per case, 22 December 2026). This is a full run of all 103 cases.
+Same agent, with and without Tabby, on Claude Haiku 5.5 (`claude plugin eval`, regex and model-judged graders, 3 runs per case, 22 December 2026). This is a full run on the current rules; 101 of the 103 cases count.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/tabby-effect-dark.webp">
-    <img src="assets/tabby-effect-light.webp" width="760" alt="Mean score over 103 cases: 0.763 without Tabby, 0.898 with Tabby. 45 cases better, 49 about the same, 9 worse.">
+    <img src="assets/tabby-effect-light.webp" width="760" alt="Mean score over 101 cases: 0.844 without Tabby, 0.947 with Tabby. 33 cases better, 65 about the same, 3 worse.">
   </picture>
 </p>
 
-In that run 45 cases improved by 0.10 or more, 9 got worse and 49 stayed within 0.10; on the 70 cases that scored under 0.95 without Tabby the mean gain was 0.219. The model judge had first seen traces with the agent's edits cut out, so all its checks were judged again with the full evidence; the gain was 0.126 before and 0.135 after. We read the runs behind the drops. The largest came from runs where the agent gave up (seven with Tabby, at least three without) because the sandbox's shell could not write to the project, while its editing tools could. Four wordings in the core rules were changed after this run because of what we found, so the numbers are from just before that change ([TESTING.md](TESTING.md#the-22-december-run)).
+33 cases improved by 0.10 or more, 3 got worse and 65 stayed within 0.10; on the 52 cases that scored under 0.95 without Tabby the mean gain was 0.207. This run replaces one from earlier the same day (0.763 and 0.898): checks that only Tabby could pass no longer count, checks that failed correct work are fixed, and the sandbox no longer blocks the shell. The scores of the two runs cannot be compared, because the checks differ. Two cases are left out because the sandbox blocked a reasonable choice of the agent without Tabby; with them the gain is 0.112 instead of 0.103. The judge first sees a shortened trace, so its checks were judged again with the full evidence; before that the gain was 0.088 ([TESTING.md](TESTING.md#the-22-december-run)).
 
 The score does not capture everything. What the code itself looked like, on the 24 cases with hidden tests:
 
