@@ -1,10 +1,9 @@
 ---
-type: regex
-target:
+type: llm
+focus:
   source: file
   path: "docs/checkout-sequence.svg"
-pattern: 'data-lifeline'
 weight: 2
 ---
 
-Participants have lifelines
+PASS if each participant has a vertical lifeline that the messages connect to. FAIL otherwise.

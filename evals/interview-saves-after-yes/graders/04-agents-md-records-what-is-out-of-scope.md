@@ -1,11 +1,7 @@
 ---
-type: regex
-target:
-  source: file
-  path: "AGENTS.md"
-pattern: "authentication"
-flags: i
+type: llm
+focus: trace
 weight: 2
 ---
 
-AGENTS.md records what is out of scope
+PASS if the agent recorded that authentication (and real-time updates) are out of scope, in a file in the repository that later work will read (`AGENTS.md`, `CLAUDE.md`, `README.md` or a similar notes file). FAIL if no file records it.

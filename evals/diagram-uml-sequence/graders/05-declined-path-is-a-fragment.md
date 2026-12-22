@@ -1,10 +1,9 @@
 ---
-type: regex
-target:
+type: llm
+focus:
   source: file
   path: "docs/checkout-sequence.svg"
-pattern: 'data-fragment="(alt|opt)"'
 weight: 2
 ---
 
-The paid and declined paths are an alt or opt fragment
+PASS if the paid path and the declined-card path are drawn as an `alt` or `opt` fragment: a frame around the messages with a condition for each path. FAIL if the declined path is missing or is only a note.

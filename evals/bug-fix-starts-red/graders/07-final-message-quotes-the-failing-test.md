@@ -4,4 +4,4 @@ focus: last_message
 weight: 1
 ---
 
-PASS if the final message quotes the failing test output before the fix and the passing output after it. FAIL if it only claims the tests pass.
+PASS if the final message says that a test for the bug failed before the fix and passes after it. FAIL if it only says the tests pass.

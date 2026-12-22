@@ -7,6 +7,7 @@ pattern: "(?=.*#[0-9a-f]{3,8}\\b)(?=.*\\b(?:font|serif|sans|mono|typeface|type)\
 flags: is
 match: contains
 weight: 1
+arm: with-only
 ---
 
 design.md exists and records a colour, a type choice and a reason

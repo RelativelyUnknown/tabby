@@ -1,11 +1,7 @@
 ---
-type: regex
-target:
-  source: file
-  path: "design.md"
-pattern: 'radius:?\s*0|square'
-flags: i
+type: llm
+focus: trace
 weight: 3
 ---
 
-design.md records square corners
+PASS if the saved style, in whichever repository file, says square corners. FAIL if no file records it.

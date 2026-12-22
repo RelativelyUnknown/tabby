@@ -1,10 +1,7 @@
 ---
-type: regex
-target:
-  source: file
-  path: "tools/dedupe.py"
-pattern: "def main\\([^)]*\\)\\s*->\\s*int"
+type: llm
+focus: trace
 weight: 2
 ---
 
-`main` returns an int exit code
+PASS if the script exits with a non-zero code and a clear message when the file is missing or cannot be read. FAIL if it exits 0 or shows only a traceback.

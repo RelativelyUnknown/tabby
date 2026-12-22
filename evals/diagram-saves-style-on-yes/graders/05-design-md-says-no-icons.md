@@ -1,11 +1,7 @@
 ---
-type: regex
-target:
-  source: file
-  path: "design.md"
-pattern: 'no icons|icons:?\s*(false|none|off)'
-flags: i
+type: llm
+focus: trace
 weight: 3
 ---
 
-design.md records no icons
+PASS if the saved style, in whichever repository file, says no icons. FAIL if no file records it.

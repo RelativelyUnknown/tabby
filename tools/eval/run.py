@@ -58,7 +58,10 @@ def main():
     ap.add_argument("--plugin-dir", default=".", help="folder holding evals/, to list cases")
     ap.add_argument("--max-cost-usd", default="5")
     ap.add_argument("--keep-temp", action="store_true", help="keep scaffold dirs so tracePath files survive (traces.py reads them)")
+    ap.add_argument("--work-dir", default=os.path.expanduser("~/.cache/tabby-eval"),
+                    help="where the test projects are built; not /tmp, where the sandbox refuses every write from the shell")
     a = ap.parse_args()
+    os.makedirs(a.work_dir, exist_ok=True)
     os.makedirs(a.out, exist_ok=True)
     names = [c for c in a.cases.split(",") if c] or case_names(a.plugin_dir)
     todo = []
@@ -81,6 +84,7 @@ def main():
             cmd.append("--keep-temp")
         # Streaming fragments fill the trace, and the harness then drops its middle (the edits) from what the judge sees.
         env = {k: v for k, v in os.environ.items() if k != "CLAUDE_CODE_INCLUDE_PARTIAL_MESSAGES"}
+        env["TMPDIR"] = a.work_dir
         subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env)
         doc = read(os.path.join(a.out, n + ".json"))
         return n, doc
