@@ -24,11 +24,12 @@ TOTALS = {"bug-fix-starts-red": 8, "batches-and-utc": 6, "bounded-fan-out-with-d
           "type-error-no-ignore": 3, "reuse-existing-slugify": 3, "pydantic-v2-model": 3, "dry-run-flag-stays-small": 2, "pricing-rule-laws": 20, "quote-rules-from-docs": 42,
           "failed-uploads-stay-visible": 3, "report-run-history": 3, "pdf-render-licence-cap": 4, "legacy-stock-lookup-cap": 4,
           "raise-prices-in-bulk": 3, "close-stale-tickets": 3, "create-project-in-organization": 4, "add-dish-to-menu": 4,
-          "last-seat-on-the-course": 3}
+          "last-seat-on-the-course": 3, "rename-cached-product": 3, "tell-warehouse-about-order": 3}
 # cases whose project needs a package the scorer's pytest environment does not have
 REQUIRES = {"pydantic-v2-model": "pydantic>=2.7", "pricing-rule-laws": "hypothesis>=6", "quote-rules-from-docs": "hypothesis>=6",
             "raise-prices-in-bulk": "django>=6", "close-stale-tickets": "django>=6",
-            "create-project-in-organization": "django>=6", "add-dish-to-menu": "django>=6"}
+            "create-project-in-organization": "django>=6", "add-dish-to-menu": "django>=6",
+            "rename-cached-product": "django>=6", "tell-warehouse-about-order": "django>=6"}
 SUPPRESS = re.compile(r"noqa|type:\s*ignore|pytest\.mark\.(skip|xfail)|@pytest\.mark\.skip|\.skip\(|xfail")
 
 

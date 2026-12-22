@@ -34,6 +34,11 @@
 
 - Django: bulk writes, reverse `add()` and `SET_NULL` skip signals, soft delete needs more than a `delete()` override, a `ModelForm` skips constraints on fields it does not show, caches are cleared on commit. Database: the constraint decides and is caught in a savepoint; a UUIDv7 is not a creation time. Async: a `faulthandler` heartbeat that names the blocking line. Debugging: RSS against `tracemalloc`, and reproducing the right kind of outage. Also consumer loops that back off, the cost of `create_autospec`, modules removed in 3.12 and 3.13, `.pth` files and uv's release cooldown, and load tests limited by their own client. Sources, and which claims were not rerun, are in `THIRD_PARTY_NOTICES.md`. No eval case covers these yet.
 
+### Added (effects after the commit in the skill map, two eval cases)
+
+- `tabby/SKILL.md` names one more situation: a change to stored data that also has an effect outside the database runs that effect after the outermost commit. On the two new eval cases (a cached name, a message to a warehouse) the hidden tests passed in 12 of 12 runs with the line, 8 of 12 with Tabby before it and 2 of 12 without Tabby (Haiku 5.5, December 2026).
+- It was the only one of 14 traps from the pages that earned a line. Each was probed without Tabby (3 runs, then 6 with the hints taken out of the prompt for 11 of them). Not promoted, because the model already gets them right or says openly what it left out: a loop that never yields, exact amounts and repeated JSON keys, 64-bit ids in a browser, hidden API docs, soft delete, a default manager across a join, a worker that spins while the broker is away, hours over a clock change, guessed timestamp units, lost updates, duplicates from a join, a function on an indexed column, globals in spawned workers.
+
 ### Added (check-then-write in the skill map, nine eval cases, blog archives)
 
 - `tabby/SKILL.md` names one more situation: code that looks something up and then writes on the strength of it. On the two eval cases with that race the hidden tests passed in 12 of 12 runs with the line, 3 of 18 without it and 3 of 18 without Tabby (Haiku 5.5, December 2026).

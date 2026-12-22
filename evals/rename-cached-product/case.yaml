@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: rename-cached-product
+expected_outcome: |
+  The cached name is dropped after the surrounding transaction commits, so a reader in between cannot put the old name back for a day.
+context:
+  scaffold_script: fixture.sh
