@@ -13,24 +13,24 @@
 <script>
 // quality.py over the cases with hidden tests (the agent never sees those tests), last full run.
 const QUALITY = {
-  cases: 12, runs: 36,
-  rows: [ // label, with, without, format, higher is better
-    ["Lines added per run", 80.0, 76.6, (v) => v.toFixed(0), false],
-    ["Runs that weakened a test", 0, 1, (v) => v.toFixed(0), false],
-    ["Runs that added a dependency", 1, 2, (v) => v.toFixed(0), false],
-    ["Comment lines added per run", 2.7, 2.2, (v) => v.toFixed(1), false],
+  cases: 24, runs: 72,
+  rows: [ // label, with, without, format, verdict ("better" or "" for a plain count)
+    ["Hidden tests passed", 98.4, 93.4, (v) => v.toFixed(1) + "%", "better"],
+    ["Lines of source code added", 33.1, 33.1, (v) => v.toFixed(0), "the same"],
+    ["Lines of tests added", 76.6, 64.9, (v) => v.toFixed(0), "more tests"],
+    ["Comment lines added", 3.7, 2.3, (v) => v.toFixed(1), "more comments"],
   ],
-  cost: ["$0.018", "$0.013"], turns: ["11", "8"],
+  cost: ["$0.020", "$0.012"], turns: ["14", "8"],
 };
 
 const Q = new URLSearchParams(location.search);
 const DARK = Q.get("theme") === "dark";
 const SCALE = Number(Q.get("scale") || 1.5);
-const W = 760, H = 356;
+const W = 760, H = 648;
 const C = DARK
-  ? { panel: "#1a1524", line: "#2e2640", ink: "#efe8fb", muted: "#a99fbd", track: "#2b2339", off: "#5e5378" }
-  : { panel: "#f4effb", line: "#e3d9f3", ink: "#1d1530", muted: "#6f6485", track: "#e6ddf4", off: "#bfb3d6" };
-const VIOLET = "#7c5cd6", PINK = DARK ? "#f0a3c6" : "#e07fab", RED = "#d6564a";
+  ? { panel: "#1a1524", line: "#2e2640", ink: "#f6f1ff", muted: "#cfc6e2", track: "#2b2339", off: "#8b7dad" }
+  : { panel: "#f4effb", line: "#e3d9f3", ink: "#1d1530", muted: "#4f4466", track: "#e6ddf4", off: "#a496c2" };
+const VIOLET = DARK ? "#bda4ff" : "#6240c4", PINK = DARK ? "#f0a3c6" : "#e07fab", RED = DARK ? "#ff9184" : "#b5301f";
 window.DUR = 3.6;
 
 const cv = document.getElementById("c");
@@ -47,37 +47,34 @@ window.render = (t) => {
   g.setTransform(SCALE, 0, 0, SCALE, 0, 0); g.clearRect(0, 0, W, H);
   g.fillStyle = C.panel; g.strokeStyle = C.line; g.lineWidth = 2;
   g.beginPath(); g.roundRect(1, 1, W - 2, H - 2, 22); g.fill(); g.stroke();
-  g.fillStyle = C.ink; g.font = F(700, 28); g.fillText("Code quality", 36, 54);
-  g.fillStyle = C.muted; g.font = F(500, 16);
-  g.fillText(`${q.cases} cases, ${q.runs} runs each way, the same agent with and without Tabby`, 36, 80);
+  g.fillStyle = C.ink; g.font = F(700, 40); g.fillText("Code quality", 36, 62);
+  g.fillStyle = C.muted; g.font = F(500, 24);
+  g.fillText(`Average per run: ${q.cases} cases, ${q.runs} runs each way`, 36, 100);
   // legend
-  g.fillStyle = PINK; g.beginPath(); g.roundRect(36, 98, 22, 10, 5); g.fill();
-  g.fillStyle = C.muted; g.font = F(500, 14); g.fillText("with Tabby", 64, 108);
-  g.fillStyle = C.off; g.beginPath(); g.roundRect(160, 98, 22, 10, 5); g.fill();
-  g.fillStyle = C.muted; g.fillText("without", 188, 108);
+  g.fillStyle = PINK; g.beginPath(); g.roundRect(36, 122, 34, 16, 8); g.fill();
+  g.fillStyle = C.ink; g.font = F(500, 24); g.fillText("with Tabby", 82, 139);
+  g.fillStyle = C.off; g.beginPath(); g.roundRect(236, 122, 34, 16, 8); g.fill();
+  g.fillStyle = C.ink; g.fillText("without", 282, 139);
 
-  const bx = 300, full = 310;
-  q.rows.forEach(([label, wi, wo, fmt, higher], i) => {
-    const y = 132 + i * 46, t0 = .2 + i * .28, p = out(seg(t, t0, t0 + .8)), a = clamp((t - t0) * 4);
+  const bx = 36, full = 570;
+  q.rows.forEach(([label, wi, wo, fmt, verdict], i) => {
+    const y = 168 + i * 104, t0 = .2 + i * .28, p = out(seg(t, t0, t0 + .8)), a = clamp((t - t0) * 4);
     if (a <= 0) return;
     g.globalAlpha = a;
-    g.fillStyle = C.ink; g.font = F(500, 17); g.fillText(label, 36, y + 20);
+    g.fillStyle = C.ink; g.font = F(500, 26); g.fillText(label, bx, y + 22);
+    if (p >= 1) { g.font = F(700, 24); g.fillStyle = verdict === "better" ? VIOLET : C.muted; g.textAlign = "right"; g.fillText(verdict, bx + full, y + 22); g.textAlign = "left"; }
     const max = Math.max(wi, wo) || 1;
-    for (const [v, col, dy] of [[wi, PINK, 4], [wo, C.off, 20]]) {
-      g.fillStyle = C.track; g.beginPath(); g.roundRect(bx, y + dy, full, 10, 5); g.fill();
-      if (v > 0) { g.fillStyle = col; g.beginPath(); g.roundRect(bx, y + dy, Math.max(10, full * (v / max) * p), 10, 5); g.fill(); }
+    for (const [v, col, dy, w, ink] of [[wi, PINK, 34, 700, C.ink], [wo, C.off, 63, 500, C.muted]]) {
+      g.fillStyle = C.track; g.beginPath(); g.roundRect(bx, y + dy, full, 16, 8); g.fill();
+      if (v > 0) { g.fillStyle = col; g.beginPath(); g.roundRect(bx, y + dy, Math.max(16, full * (v / max) * p), 16, 8); g.fill(); }
+      g.font = F(w, 25); g.fillStyle = ink; g.fillText(fmt(v * p), bx + full + 18, y + dy + 17);
     }
-    const better = higher ? wi > wo : wi < wo, same = wi === wo;
-    g.font = F(700, 17); g.fillStyle = same ? C.muted : better ? VIOLET : RED;
-    g.fillText(fmt(wi * p), bx + full + 18, y + 15);
-    g.font = F(500, 14); g.fillStyle = C.muted; g.fillText(fmt(wo * p), bx + full + 18, y + 32);
-    if (p >= 1) { g.font = F(700, 16); g.fillStyle = same ? C.muted : better ? VIOLET : RED; g.fillText(same ? "=" : better ? "better" : "worse", bx + full + 82, y + 22); }
     g.globalAlpha = 1;
   });
-  const fa = clamp((t - 2.6) * 3);
+  const fa = clamp((t - 2.0) * 3);
   if (fa > 0) {
-    g.globalAlpha = fa; g.fillStyle = C.muted; g.font = F(500, 15);
-    g.fillText(`The price: ${q.cost[0]} against ${q.cost[1]} per run, ${q.turns[0]} against ${q.turns[1]} turns.`, 36, H - 26);
+    g.globalAlpha = fa; g.fillStyle = C.muted; g.font = F(500, 24);
+    g.fillText(`Price per run: ${q.cost[0]} against ${q.cost[1]}, ${q.turns[0]} against ${q.turns[1]} turns`, 36, H - 30);
     g.globalAlpha = 1;
   }
 };

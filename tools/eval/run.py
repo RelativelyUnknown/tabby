@@ -79,7 +79,9 @@ def main():
                "--output-dir", os.path.join(a.out, n)]
         if a.keep_temp:
             cmd.append("--keep-temp")
-        subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        # Streaming fragments fill the trace, and the harness then drops its middle (the edits) from what the judge sees.
+        env = {k: v for k, v in os.environ.items() if k != "CLAUDE_CODE_INCLUDE_PARTIAL_MESSAGES"}
+        subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env)
         doc = read(os.path.join(a.out, n + ".json"))
         return n, doc
 

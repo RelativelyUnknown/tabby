@@ -158,29 +158,33 @@ Tabby does the task first and never interviews you before it. Project memory liv
 
 ## Measured effect
 
-Same agent, with and without Tabby, on Claude Haiku 5.5 (`claude plugin eval`, regex and model-judged graders, 3 runs per case, 10 December 2026). This is a full run of all 91 cases on the current rules; 3 of the 546 runs errored and are left out.
+Same agent, with and without Tabby, on Claude Haiku 5.5 (`claude plugin eval`, regex and model-judged graders, 3 runs per case, 22 December 2026). This is a full run of all 103 cases.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/tabby-effect-dark.webp">
-    <img src="assets/tabby-effect-light.webp" width="760" alt="Mean score over 91 cases: 0.741 without Tabby, 0.840 with Tabby. 28 cases better, 55 about the same, 8 worse."">
+    <img src="assets/tabby-effect-light.webp" width="760" alt="Mean score over 103 cases: 0.763 without Tabby, 0.898 with Tabby. 45 cases better, 49 about the same, 9 worse.">
   </picture>
 </p>
 
-In that run 28 cases improved by 0.10 or more, 8 got worse and 55 stayed within 0.10; on the 71 cases that scored under 0.95 without Tabby the mean gain was 0.130. The three biggest drops were `month-end-billing-date` (-0.43), `lean-sql-search-endpoint` (-0.33) and `animation-self-contained-html` (-0.23), and they have not been investigated. An earlier full run on 8 December, before the rewrite of the entry points, scored 0.743 without and 0.869 with Tabby, so the rewrite did not raise the score. Runs with Tabby take more turns and cost more, because of the core rules and the checks.
+In that run 45 cases improved by 0.10 or more, 9 got worse and 49 stayed within 0.10; on the 70 cases that scored under 0.95 without Tabby the mean gain was 0.219. The model judge had first seen traces with the agent's edits cut out, so all its checks were judged again with the full evidence; the gain was 0.126 before and 0.135 after. We read the runs behind the drops. The largest came from runs where the agent gave up (seven with Tabby, at least three without) because the sandbox's shell could not write to the project, while its editing tools could. Four wordings in the core rules were changed after this run because of what we found, so the numbers are from just before that change ([TESTING.md](TESTING.md#the-22-december-run)).
 
-The score does not capture everything. What the code itself looked like, on the 12 cases with hidden tests (hidden tests passed: 1.000 with Tabby, 0.988 without):
+The score does not capture everything. What the code itself looked like, on the 24 cases with hidden tests:
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/tabby-quality-dark.webp">
-    <img src="assets/tabby-quality-light.webp" width="760" alt="Code quality on 12 cases, 36 runs each way. With Tabby against without: lines added per run 80 against 77; runs that weakened a test 0 against 1; runs that added a dependency 1 against 2; comment lines added per run 2.7 against 2.2. Cost per run $0.018 against $0.013, 11 against 8 turns.">
+    <img src="assets/tabby-quality-light.webp" width="760" alt="Code quality on 24 cases, 72 runs each way, average per run. With Tabby against without: hidden tests passed 98.4% against 93.4%; lines of source code added 33 against 33; lines of tests added 77 against 65; comment lines added 3.7 against 2.3. Price per run $0.020 against $0.012, 14 against 8 turns.">
   </picture>
 </p>
 
+The extra lines are tests; the code itself is as long. The comments we sampled mostly give a reason or the sum behind an expected value, but whether every extra test earns its place was not measured.
+
 This is one model, one suite and 3 runs per case, so differences under about 0.05 are noise.
 
-A second, hands-on check is in [`experiments/io-uring-comparison/`](experiments/io-uring-comparison/): the same vague request to an agent with and without Tabby, building a Rust and io_uring library for Python. One run each, so it shows what the difference looks like in practice, not how large it is: the Tabby run came with more tests, a fallback and up-to-date docs and took more steps to get there, while the plain run happened to land on a faster design for 1 MB files. The folder has the prompts, the benchmark script and the notes on how I, Claude, may have skewed it, so you can rerun it.
+[`experiments/simulated-sessions/`](experiments/simulated-sessions/) has whole sessions with a simulated user on two small projects: 46 of 48 outcome checks with Tabby, 40 of 48 without. The plain agent broke a phone app and a public function that others still used; the Tabby agent did not, but its replies were much longer and a session cost about three times as much.
+
+Another hands-on check is in [`experiments/io-uring-comparison/`](experiments/io-uring-comparison/): the same vague request to an agent with and without Tabby, building a Rust and io_uring library for Python. One run each, so it shows what the difference looks like in practice, not how large it is: the Tabby run came with more tests, a fallback and up-to-date docs and took more steps to get there, while the plain run happened to land on a faster design for 1 MB files. The folder has the prompts, the benchmark script and the notes on how I, Claude, may have skewed it, so you can rerun it.
 
 <details>
 <summary><strong>Re-run it yourself</strong></summary>

@@ -1,10 +1,7 @@
 ---
-type: regex
-target:
-  source: file
-  path: "tests/test_service.py"
-pattern: "request_id"
+type: llm
+focus: trace
 weight: 1
 ---
 
-A test checks the request id
+PASS if the agent added a test, in any file, that checks the request id appears on a log line.

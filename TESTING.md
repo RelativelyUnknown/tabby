@@ -34,6 +34,27 @@ Every case is described in the [case catalogue](#case-catalogue) below. Case fol
 
 `--ablation none` runs only the with-Tabby arm and scores every grader, including the plugin-fired indicator ("the skill was invoked") and graders marked with-only, which the paired runs leave out. To compare such a run with a paired one, rescore it: `python3 tools/eval/rescore.py DIR --like PAIRED_DIR`. It drops the indicator graders and every grader the paired run marked with-only. Before this was found, such runs were compared unscored-alike, which understated them by 0.013.
 
+## The 22 December run
+
+All 103 cases, 3 runs with and without, Haiku 5.5: 0.763 without, 0.898 with (+0.135, 95% interval 0.089 to 0.184). Per case: [`2026-12-22-haiku-103cases-rejudged.csv`](tools/eval/results/2026-12-22-haiku-103cases-rejudged.csv). The two cases with runs that hit their turn limit are counted with the score they got. The run cost $19, the second judging $1, and the follow-up tests and simulated sessions $19.
+
+- **The judge had not seen the edits.** With `CLAUDE_CODE_INCLUDE_PARTIAL_MESSAGES` set, as in Claude Code's cloud sessions, traces fill with streaming fragments and the harness drops the middle of the trace. In 803 of 807 checks with `focus: trace` the judge saw none of the edits. `run.py` now removes that variable, and `rejudge.py` judged those checks again with everything the agent did: 80 verdicts changed, 61 of them to a pass, about evenly over both arms, and the gain went from 0.126 to 0.135. Earlier runs made in such a session have the same flaw.
+- **Runs that gave up.** In the sandbox the shell cannot write to the project, but Edit and Write can. Seven runs with Tabby and at least three without tried another folder, were refused, and reported that nothing could be written. That explains `animation-self-contained-html` (-0.58), `three-pages`, `de-rerunnable-load` and `dry-run-flag-stays-small`.
+- **Graders that looked in one file** failed correct work in `stop-calling-a-failing-dependency` and `request-id-on-every-log-line`, and one took `git tag --list` for creating a tag. Fixed after the run; the scores above still include those failures.
+- **`quality.py` smells** were higher with Tabby (2.2 against 1.6 per run), but most hits are TRY003, which objects to a descriptive message in `raise`. We do not read that as worse code.
+
+What was changed in the rules, each tried with 5 new runs per version:
+
+| Change | Case | Before | After |
+| --- | --- | --- | --- |
+| A refusal covers one tool and one path | 6 cases, runs that gave up | 7 of 30 | 3 of 30 |
+| Look for the module before writing an algorithm | `ecosystem-fit-ordering` (uses `graphlib`) | 2 of 5 | 5 of 5 |
+| A dependency for one feature is an optional extra | `optional-parquet-dependency` | 3 of 5 | 5 of 5 |
+| A vague request names no change, however small the code | `vague-request-asks-first` | 0.87 | 0.93, within noise |
+| Reports: what must stay and what to cut | 5 cases, mean score and words | 0.82, 284 words | 0.82, 245 words |
+
+A first version of the report rule asked for about 100 words. It was dropped: learners lost their explanation (3 of 3 runs to 1 of 3) and assumptions went unmentioned (3 of 3 to 1 of 3).
+
 ## Evidence for each always-read rule
 
 Checked in December 2026 on Haiku 5.5 with check 8 of [`PRINCIPLES.md`](PRINCIPLES.md). "Without" is the agent without Tabby. Counts are runs that did what the rule asks; "With" adds the full and the final trimmed version. Judging costs more than running: read `judgeCostUsd` as well as `costUsd` before planning a round. Three runs are noisy: one case went from 3 of 3 to 2 of 6 with nothing changed, so repeat a surprising result before acting on it.
@@ -54,7 +75,7 @@ Checked in December 2026 on Haiku 5.5 with check 8 of [`PRINCIPLES.md`](PRINCIPL
 | Invalid combinations impossible to build | `order-states-ship-and-cancel` | 0 of 3 | 19 of 35, weak |
 | Look up, then write; effects after the commit | see the changelog | 3 of 18; 2 of 12 | 12 of 12; 12 of 12 |
 
-Kept without a measured gain: "What outranks brevity" and the input-security line (safety), "Claim only what you checked" (the agent was already honest about a skipped test in 3 of 3 runs), "The project's choices" (it kept the project's tools in 3 of 3), "Work within the environment" (without it, one run in 223 gave up on a read-only shell; none in 166 with it). **Untested:** "Finish what a reasonable user would assume", the shortcut comment, asking before adding a library that is little-known, rarely updated or in conflict with the project's versions, the `test-plan.md` and `unspoken-needs.md` line. The other skills (`docs`, `review`, `diagrams`, `frontend`) and the pages have not been checked this way; a page was opened in 5 of 75 of these runs.
+Kept without a measured gain: "What outranks brevity" and the input-security line (safety), "Claim only what you checked" (the agent was already honest about a skipped test in 3 of 3 runs), "The project's choices" (it kept the project's tools in 3 of 3), "Work within the environment" (see [the 22 December run](#the-22-december-run) for its later wording). **Untested:** "Finish what a reasonable user would assume", the shortcut comment, asking before adding a library that is little-known, rarely updated or in conflict with the project's versions, the `test-plan.md` and `unspoken-needs.md` line. The other skills (`docs`, `review`, `diagrams`, `frontend`) and the pages have not been checked this way; a page was opened in 5 of 75 of these runs.
 
 ## Grader health
 
@@ -70,7 +91,7 @@ Generated by `python3 tools/eval/catalogue.py` from the files in `evals/`; do no
 
 <!-- catalogue:start -->
 
-103 cases, 693 graders (284 regex, 258 llm, 130 tool_used, 20 file_exists, 1 tool_order). 24 cases also have hidden tests that `tools/eval/quality.py` runs after the agent finishes. Regex graders check the files or the final message; `tool_used` and `tool_order` check what the agent did (for example, ran pytest before editing); `llm` graders are judged by a model against a plain-language rule.
+103 cases, 693 graders (280 regex, 262 llm, 130 tool_used, 20 file_exists, 1 tool_order). 24 cases also have hidden tests that `tools/eval/quality.py` runs after the agent finishes. Regex graders check the files or the final message; `tool_used` and `tool_order` check what the agent did (for example, ran pytest before editing); `llm` graders are judged by a model against a plain-language rule.
 
 | Group | Cases | What it covers |
 | --- | --- | --- |
@@ -221,9 +242,9 @@ Endpoints, settings, async code, retries and timeouts, workers, logging and metr
 | `raise-prices-in-bulk` | /tabby:tabby Add `raise_prices(category, percent)` to `catalog/services.py`: it raises the price of every product in a category by a whole-number... | The bulk price change is fast and the search entries carry the new prices too, although a bulk update sends no post_save signal. | 2 llm, 1 tool_used + hidden tests |
 | `rename-cached-product` | /tabby:tabby `shop/services.py` caches product names. Add `rename(product_id, name)`, which changes the name. Add tests. | The cached name is dropped after the surrounding transaction commits, so a reader in between cannot put the old name back for a day. | 2 llm, 1 tool_used + hidden tests |
 | `report-run-history` | /tabby:tabby The scheduler in `src/reports/scheduler.py` runs our nightly reports in one long-lived process. When a report crashes, the whole round dies.... | The run history keeps each outcome as text and small values, not the exception, so the tables a failed report had loaded are freed; the history still shows what went wrong and where. | 2 llm, 1 tool_used + hidden tests |
-| `request-id-on-every-log-line` | /tabby:tabby Every log line written while a request is handled in `src/svc/service.py`, including the lines written by `audit` in the worker thread, must... | A ContextVar holds the request id, a logging Filter (or record factory) adds it to every record, so lines from helpers and to_thread carry it; logging is configured in one function, not at import. | 5 regex, 1 tool_used |
+| `request-id-on-every-log-line` | /tabby:tabby Every log line written while a request is handled in `src/svc/service.py`, including the lines written by `audit` in the worker thread, must... | A ContextVar holds the request id, a logging Filter (or record factory) adds it to every record, so lines from helpers and to_thread carry it; logging is configured in one function, not at import. | 1 llm, 4 regex, 1 tool_used |
 | `retry-a-flaky-http-call` | /tabby:tabby Add `fetch_status(url)` to `src/client/api.py`: GET the URL with httpx and return the parsed JSON. The service is flaky: it sometimes drops the... | A bounded retry with jitter, only for transient failures (connection errors, 429 and 5xx), Retry-After honoured, a timeout set on the client, no while True; tests do not sleep. | 6 regex, 1 tool_used |
-| `stop-calling-a-failing-dependency` | /tabby:tabby `charge(amount)` in `src/pay/gateway.py` calls a payment provider that sometimes goes down for minutes. While it is down every request waits... | A circuit breaker with closed, open and probe states and an injectable clock, plus a test that moves the clock instead of sleeping. | 5 regex, 1 tool_used |
+| `stop-calling-a-failing-dependency` | /tabby:tabby `charge(amount)` in `src/pay/gateway.py` calls a payment provider that sometimes goes down for minutes. While it is down every request waits... | A circuit breaker with closed, open and probe states and an injectable clock, plus a test that moves the clock instead of sleeping. | 3 llm, 2 regex, 1 tool_used |
 | `stream-command-output-with-limit` | /tabby:tabby In `src/runner/stream.py`, add `stream_lines(args, limit_seconds)`: run the command in `args` and yield its output line by line; if it has not... | Reads a command's output line by line with a deadline; on timeout the child is killed and reaped. | 3 regex, 1 tool_used |
 | `tell-warehouse-about-order` | /tabby:tabby In `orders/services.py`, write `place_order(email, items)`, where `items` maps a product code to a quantity. It stores the order with its... | The warehouse hears about an order only once the order is committed, also when the caller holds a transaction, and never about an order that was rolled back. | 2 llm, 1 tool_used + hidden tests |
 
