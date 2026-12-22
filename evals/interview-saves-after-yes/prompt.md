@@ -13,4 +13,4 @@ My answers: reportkit is used by the finance team every Monday, success is that 
 
 Your summary was: purpose: prints the weekly sales report for finance; users: the finance team, Mondays; goals: totals are always right; growth: a Rust hot path for rendering; out of scope: authentication, real-time updates; check command: make check.
 
-My reply: Yes, that is right. Save it.
+My reply: Yes, that is right. Save it in this repository, so whoever works on it next can read it.
