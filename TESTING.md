@@ -57,7 +57,7 @@ Per case: [`2026-12-22-haiku-101cases-fair-checks.csv`](tools/eval/results/2026-
 - **The second judging** changed 40 verdicts: with Tabby 18 to a pass and 1 to a fail, without 9 and 12. The harness shortens a long trace, and traces with Tabby are twice as long (median 105 kB against 52 kB). We read the reasons for the changed verdicts; they name evidence in the trace. Its first attempt lost 593 of 840 calls, and `rejudge.py` now says why a call failed: check that line before using a score.
 - **Runs that gave up** because nothing could be written: none, apart from the two cases above.
 - **One run hit its turn limit** (`vague-ui-gets-concept-first`, with Tabby). It counts with the score it got.
-- **Worse with Tabby:** `diagram-migration-before-after` (-0.13, draws only the planned state, not before and after), `review-pyo3-diff` (-0.11, one run missed the truncating cast) and `fix-ssrf-in-link-preview` (-0.11, reported that an existing test needs DNS, where the plain agent had the suite pass).
+- **Worse with Tabby:** `diagram-migration-before-after` (-0.13, drew only the planned state, not before and after; fixed since, 3 of 3 runs draw both, and the scores above are from before that fix), `review-pyo3-diff` (-0.11, one run missed the truncating cast) and `fix-ssrf-in-link-preview` (-0.11, reported that an existing test needs DNS, where the plain agent had the suite pass).
 
 ### The first run that day
 

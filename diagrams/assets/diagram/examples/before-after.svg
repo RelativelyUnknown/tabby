@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 620" width="912" height="620" role="img" aria-labelledby="ba-title ba-desc" data-diagram="1">
+<title id="ba-title">Order mails move from a cron script to a queue</title>
+<desc id="ba-desc">The web app and the orders table stay. Mails go out at once instead of once a minute.</desc>
+<defs><style>:root{--surface:#FFFFFF;--zone:#F5F6F9;--node:#FFFFFF;--hair:#DADEE6;--ink:#14171F;--label:#5B6270;--accent:#2F5BEA;--accent-text:#2F5BEA;--accent-tint:#E8EEFF;--tile:#EEF0F5;--tile-ink:#3A4152;--line:#7A8294;--on-accent:#FFFFFF;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--surface:#0E1016;--zone:#151824;--node:#171B28;--hair:#2A3042;--ink:#F1F3F8;--label:#9BA3B4;--accent:#7C9BFF;--accent-text:#7C9BFF;--accent-tint:#1C2547;--tile:#20263A;--tile-ink:#C7CEDF;--line:#6A748C;--on-accent:#0E1016}}
+text{font-family:var(--sans);fill:var(--ink)}
+.m{font-family:var(--mono)}.l{fill:var(--label)}.a{fill:var(--accent-text)}.on{fill:var(--on-accent)}
+.mka{fill:none;stroke:var(--accent)}.mkl{fill:none;stroke:var(--line)}</style>
+<marker id="ba-ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path class="mka" d="M1 1 L9 5 L1 9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ba-ml" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path class="mkl" d="M1 1 L9 5 L1 9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="912" height="620" fill="var(--surface)"/>
+<text x="40" y="64" font-size="28" font-weight="650" letter-spacing="-0.4">Order mails move from a cron script to a queue</text>
+<text class="l" x="40" y="92" font-size="15">The web app and the orders table stay. Mails go out at once instead of once a minute.</text>
+<g data-zone="Before"><rect x="40" y="124" width="832" height="152" rx="24" fill="var(--zone)"/><text class="l" x="64" y="156" font-size="12" font-weight="600" letter-spacing="1.2">BEFORE</text></g>
+<g data-zone="After"><rect x="40" y="300" width="832" height="272" rx="24" fill="var(--zone)"/><text class="l" x="64" y="332" font-size="12" font-weight="600" letter-spacing="1.2">AFTER</text></g>
+<path data-edge="web-before&gt;orders-before" data-kind="secondary" d="M212,224 H340" fill="none" stroke="var(--line)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ba-ml)"/>
+<path data-edge="cron&gt;orders-before" data-kind="secondary" d="M644,224 H524" fill="none" stroke="var(--line)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ba-ml)"/>
+<path data-edge="web&gt;orders" data-kind="secondary" d="M212,400 H340" fill="none" stroke="var(--line)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ba-ml)"/>
+<path data-edge="web&gt;queue" data-kind="main" d="M136,440 V500 Q136,512 148,512 H340" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ba-ma)"/>
+<path data-edge="queue&gt;worker" data-kind="main" d="M516,512 H644" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ba-ma)"/>
+<g data-pill="web-before&gt;orders-before"><rect x="252" y="212" width="52" height="24" rx="12" fill="var(--surface)" stroke="var(--hair)" stroke-width="1"/><text class="l" x="278" y="228" font-size="10.5" font-weight="600" letter-spacing="0.5" text-anchor="middle">WRITE</text></g>
+<g data-pill="cron&gt;orders-before"><rect x="564" y="212" width="44" height="24" rx="12" fill="var(--surface)" stroke="var(--hair)" stroke-width="1"/><text class="l" x="586" y="228" font-size="10.5" font-weight="600" letter-spacing="0.5" text-anchor="middle">POLL</text></g>
+<g data-pill="web&gt;orders"><rect x="252" y="388" width="52" height="24" rx="12" fill="var(--surface)" stroke="var(--hair)" stroke-width="1"/><text class="l" x="278" y="404" font-size="10.5" font-weight="600" letter-spacing="0.5" text-anchor="middle">WRITE</text></g>
+<g data-pill="web&gt;queue"><rect x="212" y="500" width="64" height="24" rx="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="1"/><text class="a" x="244" y="516" font-size="10.5" font-weight="600" letter-spacing="0.5" text-anchor="middle">ENQUEUE</text></g>
+<g data-pill="queue&gt;worker"><rect x="548" y="500" width="64" height="24" rx="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="1"/><text class="a" x="580" y="516" font-size="10.5" font-weight="600" letter-spacing="0.5" text-anchor="middle">CONSUME</text></g>
+<g data-node="web-before"><rect data-box="1" x="64" y="188" width="144" height="72" rx="14" fill="var(--node)" stroke="var(--hair)" stroke-width="1.25"/>
+<rect x="76" y="204" width="40" height="40" rx="10" fill="var(--tile)"/>
+<g transform="translate(81,209) scale(1.25)" fill="none" stroke="var(--tile-ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-2"/><path d="M3 15a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -2"/><path d="M7 8l0 .01"/><path d="M7 16l0 .01"/></g>
+<text x="128" y="220" font-size="15" font-weight="650">Web app</text>
+<text class="l" x="128" y="239" font-size="11.5">django</text>
+</g>
+<g data-node="orders-before"><rect data-box="1" x="344" y="188" width="176" height="72" rx="14" fill="var(--node)" stroke="var(--hair)" stroke-width="1.25"/>
+<rect x="356" y="204" width="40" height="40" rx="10" fill="var(--tile)"/>
+<g transform="translate(361,209) scale(1.25)" fill="none" stroke="var(--tile-ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0 -16 0"/><path d="M4 6v6a8 3 0 0 0 16 0v-6"/><path d="M4 12v6a8 3 0 0 0 16 0v-6"/></g>
+<text x="408" y="220" font-size="15" font-weight="650">Orders</text>
+<text class="l" x="408" y="239" font-size="11.5">postgres table</text>
+</g>
+<g data-node="cron"><rect data-box="1" x="648" y="188" width="196" height="72" rx="14" fill="var(--node)" stroke="var(--line)" stroke-width="1.75" stroke-dasharray="6 5"/>
+<rect x="660" y="204" width="40" height="40" rx="10" fill="var(--tile)"/>
+<g transform="translate(665,209) scale(1.25)" fill="none" stroke="var(--tile-ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/></g>
+<text x="712" y="220" font-size="15" font-weight="650">Cron mailer</text>
+<text class="l" x="712" y="239" font-size="11.5">runs every minute</text>
+<g data-change="removed"><rect x="764" y="176" width="68" height="24" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/><text class="l" x="798" y="192" font-size="10.5" font-weight="600" letter-spacing="0.5" text-anchor="middle">REMOVED</text></g>
+</g>
+<g data-node="web"><rect data-box="1" x="64" y="364" width="144" height="72" rx="14" fill="var(--node)" stroke="var(--hair)" stroke-width="1.25"/>
+<rect x="76" y="380" width="40" height="40" rx="10" fill="var(--tile)"/>
+<g transform="translate(81,385) scale(1.25)" fill="none" stroke="var(--tile-ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-2"/><path d="M3 15a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -2"/><path d="M7 8l0 .01"/><path d="M7 16l0 .01"/></g>
+<text x="128" y="396" font-size="15" font-weight="650">Web app</text>
+<text class="l" x="128" y="415" font-size="11.5">django</text>
+</g>
+<g data-node="orders"><rect data-box="1" x="344" y="364" width="176" height="72" rx="14" fill="var(--node)" stroke="var(--hair)" stroke-width="1.25"/>
+<rect x="356" y="380" width="40" height="40" rx="10" fill="var(--tile)"/>
+<g transform="translate(361,385) scale(1.25)" fill="none" stroke="var(--tile-ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0 -16 0"/><path d="M4 6v6a8 3 0 0 0 16 0v-6"/><path d="M4 12v6a8 3 0 0 0 16 0v-6"/></g>
+<text x="408" y="396" font-size="15" font-weight="650">Orders</text>
+<text class="l" x="408" y="415" font-size="11.5">postgres table</text>
+</g>
+<g data-node="queue" data-focal="1"><rect data-box="1" x="344" y="476" width="168" height="72" rx="14" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.75"/>
+<rect x="356" y="492" width="40" height="40" rx="10" fill="var(--accent)"/>
+<g transform="translate(361,497) scale(1.25)" fill="none" stroke="var(--on-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-8 4l8 4l8 -4l-8 -4"/><path d="M4 12l8 4l8 -4"/><path d="M4 16l8 4l8 -4"/></g>
+<text x="408" y="508" font-size="15" font-weight="650">Mail queue</text>
+<text class="l" x="408" y="527" font-size="11.5">redis list</text>
+<g data-change="added"><rect x="444" y="464" width="56" height="24" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/><text class="l" x="472" y="480" font-size="10.5" font-weight="600" letter-spacing="0.5" text-anchor="middle">ADDED</text></g>
+</g>
+<g data-node="worker"><rect data-box="1" x="648" y="476" width="180" height="72" rx="14" fill="var(--node)" stroke="var(--hair)" stroke-width="1.25"/>
+<rect x="660" y="492" width="40" height="40" rx="10" fill="var(--tile)"/>
+<g transform="translate(665,497) scale(1.25)" fill="none" stroke="var(--tile-ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -12"/><path d="M9 9h6v6h-6l0 -6"/><path d="M3 10h2"/><path d="M3 14h2"/><path d="M10 3v2"/><path d="M14 3v2"/><path d="M21 10h-2"/><path d="M21 14h-2"/><path d="M14 21v-2"/><path d="M10 21v-2"/></g>
+<text x="712" y="508" font-size="15" font-weight="650">Mail worker</text>
+<text class="l" x="712" y="527" font-size="11.5">python process</text>
+<g data-change="added"><rect x="760" y="464" width="56" height="24" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/><text class="l" x="788" y="480" font-size="10.5" font-weight="600" letter-spacing="0.5" text-anchor="middle">ADDED</text></g>
+</g>
+</svg>
