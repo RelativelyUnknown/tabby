@@ -83,7 +83,8 @@ app = FastAPI(lifespan=lifespan)
 
 - Development: `fastapi dev src/<pkg>/main.py` (needs `fastapi[standard]`), or `uvicorn <pkg>.main:app --reload`.
 - Production: `fastapi run` or the server directly; see `deployment-and-containers.md`.
-- OpenAPI docs: keep `/docs` off or behind auth in production when the API is private (`docs_url=None`).
+- OpenAPI docs: keep `/docs` off or behind auth in production when the API is private. `docs_url=None, redoc_url=None` hides only the pages; `/openapi.json` still answers with the whole schema. `openapi_url=None` turns off all three.
+- When clients are generated from the schema, operation ids become their method names, and the default (`create_invoice_invoices_post`) changes when the path does. Set `generate_unique_id_function` before the first client ships; ids built from `route.name` alone collide when two routers share a function name, so include the tag (FastAPI warns `Duplicate Operation ID`). On a published API this renames callers' methods: treat it as a breaking change.
 
 ## Litestar and Starlette
 

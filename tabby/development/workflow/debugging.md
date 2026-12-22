@@ -22,7 +22,7 @@ Debugging is testing a hypothesis about a cause, not trying changes until the sy
 | Hangs, never finishes | `py-spy dump --pid`, `python -X faulthandler`, `faulthandler.dump_traceback_later(30)` |
 | Regression, last good commit known | `git bisect run <command>` |
 | Slow | a sampling profiler (`py-spy record`), then [performance](../performance/performance-profiling.md); judge a change with one measuring method used the same way, because `cProfile`, `line_profiler` and `timeit` disagree on absolute numbers |
-| Memory grows | `tracemalloc` snapshots before and after, `memray` |
+| Memory grows | `tracemalloc` snapshots before and after, `memray`; then ask what still refers to the data: an unbounded cache, a queue nobody drains, stored exceptions ([errors-validation-logging.md](../code/errors-validation-logging.md)) |
 | Only fails in CI, or "works on my machine" | the same Python, locked dependencies and environment as CI; compare `pip freeze`; check which interpreter and package actually loaded (`python -c "import x; print(x.__file__, x.__version__)"`), a stale install or `.pyc` |
 | Slow imports, hidden warnings | `python -X importtime`; `python -X dev -W error` |
 | Native crash or segfault | `python -X faulthandler`, a debug build, the sanitizer jobs in [native-ci-wheels.md](../library/native/native-ci-wheels.md) |

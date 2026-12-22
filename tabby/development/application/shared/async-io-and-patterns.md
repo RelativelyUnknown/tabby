@@ -15,6 +15,8 @@ The Python target decides whether `TaskGroup` and `asyncio.timeout` (3.11+) exis
 - Bound the fan-out. `asyncio.Semaphore(n)` around the call caps concurrency at `n`. For a stream of work, a `Queue(maxsize=n)` with `n` workers also applies backpressure: workers call `task_done()` in `finally`, the producer awaits `q.join()` after the last `put`, then cancels the workers. Never `gather` an unbounded list.
 - An async generator that holds a resource needs `contextlib.aclosing(...)`, or a `break` leaves its `finally` waiting for garbage collection.
 - Never block the loop: `time.sleep`, `requests`, a synchronous database driver, a large `json.loads`, a CPU loop. Find offenders with debug mode: `asyncio.run(main(), debug=True)`, `PYTHONASYNCIODEBUG=1` or `python -X dev` log `Executing <Task ...> took 0.25 seconds` for slow steps and warn `coroutine 'x' was never awaited` for a missing `await`.
+- `await` is not a promise to yield. A coroutine that never waits (a cache hit, a buffered read, a fake in a test) runs straight through, so a long loop of them blocks timers, health checks and every other request just as a CPU loop does. In a loop whose items may all be ready, yield now and then: `if n % 1000 == 0: await asyncio.sleep(0)` (the count is an example; choose it from how long one item takes). In a run of two million cache hits a 10 ms timer fired after 107 ms, and on time with the yield, for a batch about 40% slower. Test it with a full cache; a fake that always sleeps hides the problem.
+- A timeout around `asyncio.to_thread` stops the wait, not the work: the thread runs to its end, holds its connection and may still write. So a semaphore around that call stops bounding anything once calls time out, because the slot is returned while the thread is busy. Give the blocking call its own timeout, and bound the threads themselves (below).
 - Keep a reference to every task you create, or put it in a `TaskGroup`; a task held only by the loop can be garbage collected before it finishes.
 - `Lock`, `Queue` and `Event` belong to one loop and are not thread-safe. From another thread use `asyncio.run_coroutine_threadsafe(coro, loop)` or `loop.call_soon_threadsafe`.
 - Tests: use the project's plugin (`pytest-asyncio` with `asyncio_mode = "auto"`, or `anyio`), or `unittest.IsolatedAsyncioTestCase`. Wrap the awaited call in `asyncio.timeout(...)` so a hang fails the test instead of freezing the run. Inject the sleep or clock instead of waiting in real time.
@@ -148,6 +150,43 @@ async def main() -> str:
     return await asyncio.to_thread(slow_lookup)  # the context is copied to the thread
 
 assert asyncio.run(main()) == "req-1"
+```
+
+When the blocking call can outlast its deadline, bound it with an executor of its own. The pool counts running threads, so abandoned calls still occupy their slots and new ones queue instead of piling up on the dependency. `run_in_executor` does not copy `contextvars`; pass `contextvars.copy_context().run` when the work logs a request id.
+
+```python
+import asyncio
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+LIMIT = 2
+running = peak = 0
+lock = threading.Lock()
+
+def slow_report() -> None:
+    global running, peak
+    with lock:
+        running += 1
+        peak = max(peak, running)
+    time.sleep(0.1)
+    with lock:
+        running -= 1
+
+async def main() -> None:
+    loop = asyncio.get_running_loop()
+    with ThreadPoolExecutor(LIMIT) as reports:
+        async def call() -> None:
+            try:
+                async with asyncio.timeout(0.02):
+                    await loop.run_in_executor(reports, slow_report)
+            except TimeoutError:
+                pass  # the caller moves on; a call that has started still runs to its end
+
+        await asyncio.gather(*(call() for _ in range(8)))
+
+asyncio.run(main())
+assert peak <= LIMIT  # a Semaphore(2) around to_thread peaked at 8 here
 ```
 
 ### Closing an async generator

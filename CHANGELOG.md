@@ -26,6 +26,10 @@
 
 - `frontend/reference-library/` and `diagrams/reference-library/`: verbatim copies of the taste-skill, Hallmark, impeccable and diagram-design text files, with their licences, read on demand and never loaded by a task.
 
+### Added (failures that pass every test)
+
+- Seven mechanisms from the Octri engineering blog, each rerun before it became a rule: storing an exception keeps its frames' locals alive (`errors-validation-logging.md`, with a `Failure` record to keep instead); awaits that never wait starve the event loop, and a semaphore around a timed-out `to_thread` bounds nothing (`async-io-and-patterns.md`); pools sized from visible CPUs ignore a container's quota (`threads-processes-pools.md`); integers above 2**53 - 1 and repeated JSON keys (`foreseeable-failures.md`); names that shadow what the module still uses (`code-smells.md`); FastAPI's `docs_url=None` leaves the schema public (`fastapi-services.md`). `review/bug-hunt.md` probes for three of them. No eval case covers these yet, so their effect on the score is not measured.
+
 ### Added (Python delivery pages)
 
 - `tabby/development/application/shared/ci-cd-and-environments.md`, `local-dev-environment.md` and `testing/end-to-end-tests.md`: the pipeline, one image promoted, migrations and rollbacks, scheduled jobs, when infrastructure as code is worth it, a two-command local setup, and a few critical end-to-end journeys. Python-first, written around a typical service or tool.

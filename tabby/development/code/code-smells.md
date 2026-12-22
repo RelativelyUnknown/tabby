@@ -41,6 +41,8 @@ A smell is a habit that looks fine and makes the next reader stop: the code runs
 - Network or disk I/O in a constructor or property → an explicit method
 - `-1`, `""` or `0` standing for "no value", a bare `5` or `86400` in a condition → `X | None` or an exception; a named constant
 
+- A module-level function, import or model field that takes the name of something the same scope still uses (`def list(...)` in a module that later calls `isinstance(x, list)`; a Pydantic field called `copy` or `json`, which hides the method) → rename the inner thing (`list_`, `json_body`) and keep the public name with an attribute or `Field(alias=...)`; the failure shows up far from the definition
+
 ## Structure
 
 - A class with no state and one method; a one-line wrapper around an expression; a base class, factory or registry with one implementation; `utils.py` or `helpers.py` → a function; the expression; the concrete type; a module named for what it holds
