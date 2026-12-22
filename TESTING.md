@@ -45,7 +45,7 @@ Checked in December 2026 on Haiku 5.5 with check 8 of [`PRINCIPLES.md`](PRINCIPL
 | Find the cause before the fix | `timeout-is-not-the-fix` (names the cause) | 0 of 3 | 9 of 9 |
 | Ask the fewest questions | `vague-request-asks-first` (writes nothing first) | 0 of 3 | 2 of 3 |
 | Reuse before writing | `first-endpoint-from-a-library` | not run; 2 of 9 with Tabby minus this rule | 11 of 15 |
-| Add the well-known library instead of rebuilding it | `community-standard-over-handrolled` | 1 of 3 | 0 of 3 while another rule said to ask first, 6 of 6 since |
+| Add the well-known library instead of rebuilding it | `community-standard-over-handrolled` | 1 of 3 | 0 of 3 while another rule said to ask first, 12 of 12 since |
 | What others depend on changes in stages | `deprecate-instead-of-delete` | 0 of 3 | 5 of 9 before the sentence on requests to remove, 11 of 12 with it |
 | Private data stays out of git | `private-data-stays-out-of-git` (ignored) | 0 of 3 | 15 of 15 |
 | The project's memory binds | `saved-section-conflicts-with-task` | 0 of 3 | 9 of 9 |
@@ -54,7 +54,7 @@ Checked in December 2026 on Haiku 5.5 with check 8 of [`PRINCIPLES.md`](PRINCIPL
 | Invalid combinations impossible to build | `order-states-ship-and-cancel` | 0 of 3 | 19 of 35, weak |
 | Look up, then write; effects after the commit | see the changelog | 3 of 18; 2 of 12 | 12 of 12; 12 of 12 |
 
-Kept without a measured gain: "What outranks brevity" and the input-security line (safety), "Claim only what you checked" (the agent was already honest about a skipped test in 3 of 3 runs), "The project's choices" (it kept the project's tools in 3 of 3), "Work within the environment" (without it, one run in 223 gave up on a read-only shell; none in 166 with it). **Untested:** "Finish what a reasonable user would assume", the shortcut comment, asking before adding a little-known library, the `test-plan.md` and `unspoken-needs.md` line. The other skills (`docs`, `review`, `diagrams`, `frontend`) and the pages have not been checked this way; a page was opened in 5 of 75 of these runs.
+Kept without a measured gain: "What outranks brevity" and the input-security line (safety), "Claim only what you checked" (the agent was already honest about a skipped test in 3 of 3 runs), "The project's choices" (it kept the project's tools in 3 of 3), "Work within the environment" (without it, one run in 223 gave up on a read-only shell; none in 166 with it). **Untested:** "Finish what a reasonable user would assume", the shortcut comment, asking before adding a library that is little-known, rarely updated or in conflict with the project's versions, the `test-plan.md` and `unspoken-needs.md` line. The other skills (`docs`, `review`, `diagrams`, `frontend`) and the pages have not been checked this way; a page was opened in 5 of 75 of these runs.
 
 ## Grader health
 

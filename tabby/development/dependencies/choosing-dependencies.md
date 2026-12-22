@@ -13,7 +13,7 @@ Never change the lock file, upgrade, downgrade or remove a package as a side eff
 Agents suggest package names that do not exist, and attackers register those names. Check before `uv add`:
 
 1. The exact name exists on PyPI and links to a source repository whose name and owner match what you expect. Look for near-duplicates and misspellings.
-2. It is maintained: a release within the last year or a stable, finished scope; more than one maintainer or an organization behind it; open issues answered.
+2. It is maintained: a release within the last year or a stable, finished scope; more than one maintainer or an organization behind it; open issues answered. No release in about a year, even for a finished one: ask before adding it.
 3. Its license is compatible with the project's license.
 4. It ships wheels for every Python version and platform the project supports, or builds from a pure-Python sdist.
 5. No unresolved advisories (search the name on osv.dev or the repository's security tab).
