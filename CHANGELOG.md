@@ -34,6 +34,12 @@
 
 - Django: bulk writes, reverse `add()` and `SET_NULL` skip signals, soft delete needs more than a `delete()` override, a `ModelForm` skips constraints on fields it does not show, caches are cleared on commit. Database: the constraint decides and is caught in a savepoint; a UUIDv7 is not a creation time. Async: a `faulthandler` heartbeat that names the blocking line. Debugging: RSS against `tracemalloc`, and reproducing the right kind of outage. Also consumer loops that back off, the cost of `create_autospec`, modules removed in 3.12 and 3.13, `.pth` files and uv's release cooldown, and load tests limited by their own client. Sources, and which claims were not rerun, are in `THIRD_PARTY_NOTICES.md`. No eval case covers these yet.
 
+### Added (check-then-write in the skill map, nine eval cases, blog archives)
+
+- `tabby/SKILL.md` names one more situation: code that looks something up and then writes on the strength of it. On the two eval cases with that race the hidden tests passed in 12 of 12 runs with the line, 3 of 18 without it and 3 of 18 without Tabby (Haiku 5.5, December 2026).
+- Nine eval cases with hidden tests: stored errors (two), threads that outlive their deadline (two), bulk writes that skip a side effect (two), a duplicate that slips past a form (two), the last seat (one). Without Tabby, Haiku 5.5 already passes the hidden tests of all but the two form cases, so the other seven are no-regression checks. They showed no gain from the pages added in the sections from Octri and Python Weekly: the agent rarely opens a page, so what must not be missed belongs in the map or the core rules.
+- Pages, from the archives of the blogs above: limits over several rows, lost updates, row locks with joins, get-or-create, functions on indexed columns, `lock_timeout`, default managers across joins, elapsed time over a clock change, guessed timestamp units, `forkserver` on Linux in 3.14, hidden `DeprecationWarning`, streams that fail after a 200.
+
 ### Added (Python delivery pages)
 
 - `tabby/development/application/shared/ci-cd-and-environments.md`, `local-dev-environment.md` and `testing/end-to-end-tests.md`: the pipeline, one image promoted, migrations and rollbacks, scheduled jobs, when infrastructure as code is worth it, a two-command local setup, and a few critical end-to-end journeys. Python-first, written around a typical service or tool.

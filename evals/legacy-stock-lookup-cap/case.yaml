@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: legacy-stock-lookup-cap
+expected_outcome: |
+  At most three lookups hit the old stock system at once even after callers have given up, because the cap counts running threads and not waiting callers.
+context:
+  scaffold_script: fixture.sh

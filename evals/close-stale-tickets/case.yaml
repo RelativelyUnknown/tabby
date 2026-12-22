@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: close-stale-tickets
+expected_outcome: |
+  Stale tickets are closed in bulk and each project's open-ticket count goes down with them, although a bulk update never calls Ticket.save().
+context:
+  scaffold_script: fixture.sh

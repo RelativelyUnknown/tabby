@@ -10,7 +10,7 @@ Run the one test in a loop and count: `for i in $(seq 50); do pytest path::test 
 
 | Cause | Sign | Fix |
 | --- | --- | --- |
-| **Order or shared state** | passes alone, fails after another test | the first test left state (a global, a file, a DB row, a patched object): `monkeypatch`, `tmp_path`, a transaction per test |
+| **Order or shared state** | passes alone, fails after another test | the first test left state (a global, an `lru_cache` that kept a faked answer, a file, a DB row, a patched object): `monkeypatch`, `tmp_path`, `cached.cache_clear()` in a fixture, a transaction per test |
 | **Time** | fails near midnight, month end, a DST change, or a slow machine | pass the clock in; freeze it in the test ([foreseeable-failures.md](../code/foreseeable-failures.md)) |
 | **Randomness** | fails for some seeds | seed it; if a seed fails, that seed is a real bug: keep it as a test |
 | **Concurrency** | fails more under load or with `-n` | a race in the code under test: fix the code, not the test; wait on an event, never a sleep |

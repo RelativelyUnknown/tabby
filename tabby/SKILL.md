@@ -32,6 +32,7 @@ Read a page when a decision in front of you depends on it, and stop when you can
 - Before changing code to fix misbehaviour: the fix follows from an explained cause (`workflow/debugging.md`; a failure that comes and goes also `testing/flaky-tests.md`).
 - When outside data can reach a file, query, command or credential: `code/input-and-secrets-security.md`.
 - When code decides something (a price, a permission, a parse, a state change): the tests should state what is allowed and refused and pin both sides of each boundary (`testing/proof-based-testing.md`).
+- When code looks something up and then writes on the strength of it (is the name free, are any left, what did it say when I read it): another request can act between the two, so the look-up only buys a nicer message. A constraint, a conditional write or a lock has to decide, and losing that race is an ordinary answer to the user, not a crash (`application/shared/database-and-migrations.md`).
 - When data can be in states that should not coexist: make the invalid combinations impossible to build (`architecture/parse-dont-validate.md`).
 - When something others depend on changes shape: `workflow/deprecation-and-migration.md`.
 - When a choice is costly to reverse (a data store, an API shape, a queue): weigh two or three options against this project's evidence, then say what you chose and what stays open (`references/growth.md`).

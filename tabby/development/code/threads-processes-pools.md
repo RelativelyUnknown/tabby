@@ -5,7 +5,7 @@ Choose by what the work waits on, then keep the shared state small. `asyncio` ha
 | The work is | Use | Watch for |
 | --- | --- | --- |
 | Waiting on network or disk, a handful to a few hundred calls | `ThreadPoolExecutor`, or `asyncio` if the project already runs an event loop | A bounded pool (`max_workers`), a timeout on every call, results collected in order or by `as_completed` |
-| CPU-bound Python | `ProcessPoolExecutor` | Arguments and results are pickled, so pass small things (a path, an id) and return small things; the entry point needs `if __name__ == "__main__":` because macOS and Windows spawn, not fork |
+| CPU-bound Python | `ProcessPoolExecutor` | Arguments and results are pickled, so pass small things (a path, an id) and return small things; the entry point needs `if __name__ == "__main__":` because the child re-imports your module: macOS and Windows spawn, and Linux stopped forking by default in 3.14 (`forkserver`). So a worker sees no globals or logging set up after import; pass them through `initializer` |
 | CPU-bound in NumPy, pandas, a native extension | Often nothing: many of these release the GIL | Measure single-threaded first ([performance](../performance/performance-profiling.md)) |
 | A free-threaded build (3.13t, 3.14t) | Threads for CPU work | Every dependency must declare support; unsynchronised shared state that the GIL hid now races |
 

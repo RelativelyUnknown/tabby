@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: raise-prices-in-bulk
+expected_outcome: |
+  The bulk price change is fast and the search entries carry the new prices too, although a bulk update sends no post_save signal.
+context:
+  scaffold_script: fixture.sh

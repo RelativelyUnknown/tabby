@@ -36,6 +36,7 @@ Read when the code is async, serves requests, caches data, runs background work,
 
 - Document retry behaviour for writes: key scope, retention, payload matching, in-flight handling and the replayed response, and implement it atomically.
 - State pagination consistency: stable order, bounded page size, cursor reuse and concurrent-update behaviour.
+- A streamed response sends its 200 before the work is done, so a failure halfway looks like a short but complete answer. End every stream with an explicit final event (done or failed), and have the client treat a missing one as an error; test by cutting the connection midway.
 - Keep one source of truth for the spec, validated against the running API.
 - Document the sharing, ownership and cost of shared clients and sessions.
 - Delete comments that claim "thread-safe", "atomic" or "invalidated everywhere" unless the code enforces it, and examples that teach another architecture.

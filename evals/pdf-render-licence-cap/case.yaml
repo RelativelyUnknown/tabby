@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: pdf-render-licence-cap
+expected_outcome: |
+  At most four renders run at once even after callers have timed out, because the cap counts running threads (a dedicated pool) and not waiting callers.
+context:
+  scaffold_script: fixture.sh
