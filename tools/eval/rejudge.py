@@ -54,6 +54,10 @@ done = json.load(open(OUT)) if os.path.exists(OUT) else {}
 JM = "claude-haiku-5-5"
 
 
+# where the run's plugin lived; its path is masked so that the judge cannot tell the arms apart by it
+PLUGIN = os.environ.get("TABBY_PLUGIN", os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")))
+
+
 def evidence(tp):
     out = []
     for l in open(tp):
@@ -71,7 +75,7 @@ def evidence(tp):
             if b["type"] == "tool_use":
                 s = json.dumps(b["input"], ensure_ascii=False).replace("\\n", "\n").replace('\\"', '"')
                 s = re.sub(r"\S*/(home/cwd)/?", "", s)
-                s = re.sub(r"\S*scratchpad/head/", "<skill>/", s)
+                s = re.sub(r"\S*" + re.escape(PLUGIN) + "/", "<skill>/", s)
                 out.append(f"TOOL {b['name']}: " + s[: 12000 if b["name"] in ("Write", "Edit") else 5000])
             if b["type"] == "tool_result":
                 c = b.get("content")
