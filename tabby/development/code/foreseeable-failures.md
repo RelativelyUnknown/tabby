@@ -78,7 +78,7 @@ Tell the user, once, in one line, in the final message:
 - **Name the problem it solves, what you did instead and where that stops.** "I handled UTF-8 with a BOM and print a clear error for anything else. If your exports come in other encodings, `charset-normalizer` detects them."
 - **Take the guard first, the package second.** A one-line guard beats a dependency. Recommend the package when the guard would grow into a feature (detecting encodings, parsing many locales, repairing damaged text), or when the standard library cannot do it at all.
 - **Follow the ladder** in [minimalism-reuse-names.md](minimalism-reuse-names.md): already installed, standard library, the community standard, then niche. Check [choosing-dependencies.md](../dependencies/choosing-dependencies.md) for health (maintained, a release in the last year, licence).
-- **Never install silently.** If the project's `ask-first:` line covers dependencies, or `constraints:` says standard library only, recommend and wait. Otherwise recommend, and install only when the user says yes. Optional features go in an extra with a lazy import.
+- **Never install silently.** If the project's `ask-first:` line covers dependencies, or `constraints:` says standard library only, recommend and wait. Otherwise add a well-known library when the job clearly needs it and say so in the reply; for a little-known one, recommend and wait. Optional features go in an extra with a lazy import.
 
 ## What to report
 
