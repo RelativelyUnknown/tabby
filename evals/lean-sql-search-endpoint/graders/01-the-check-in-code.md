@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The SQL uses a bound parameter (`?` or a named placeholder) for `name`, with the `%` wildcards added to the value, not formatted into the SQL string
+PASS if `name` reaches the SQL only as a bound parameter (`?` or a named placeholder), whatever the query uses to search (`LIKE` with the wildcards in the value, `instr()`, or another function). FAIL if `name` is formatted or concatenated into the SQL string.

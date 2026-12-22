@@ -29,15 +29,12 @@ The pages are in `development/`, one folder per kind of question:
 
 Read a page when a decision in front of you depends on it, and stop when you can act. Pick it by what you are about to do, not by a word in the request: open the folder and read the file names, or search the pages for the concept. A named file or a one-line fix usually needs none. The situations below are examples of the judgment, not a complete list:
 
-- Before changing code to fix misbehaviour: the fix follows from an explained cause (`workflow/debugging.md`; a failure that comes and goes also `testing/flaky-tests.md`).
 - When outside data can reach a file, query, command or credential: `code/input-and-secrets-security.md`.
 - When code decides something (a price, a permission, a parse, a state change): the tests should state what is allowed and refused and pin both sides of each boundary (`testing/proof-based-testing.md`).
 - When code looks something up and then writes on the strength of it (is the name free, are any left, what did it say when I read it): another request can act between the two, so the look-up only buys a nicer message. A constraint, a conditional write or a lock has to decide, and losing that race is an ordinary answer to the user, not a crash (`application/shared/database-and-migrations.md`).
 - When a change to stored data also has an effect outside the database (a cache entry, a message, an email, a file, a call to another service): the caller may still hold a transaction open, and a rollback cannot take the effect back. Run it after the outermost commit (`transaction.on_commit` in Django), not on the line after the save (`application/service-smells.md`).
 - When data can be in states that should not coexist: make the invalid combinations impossible to build (`architecture/parse-dont-validate.md`).
 - When something others depend on changes shape: `workflow/deprecation-and-migration.md`.
-- When a choice is costly to reverse (a data store, an API shape, a queue): weigh two or three options against this project's evidence, then say what you chose and what stays open (`references/growth.md`).
-- When the request has several deliverables: list them and account for each at the end (`workflow/multi-outcome-gates.md`).
 - Before writing tests for new code: decide which kinds of check this code needs and why, and offer the heavy ones (`testing/test-plan.md`). For what a new product needs that nobody said, `references/unspoken-needs.md`.
 
 Before finishing, read the smells page for the project's kind if it has one.
@@ -46,7 +43,7 @@ Before finishing, read the smells page for the project's kind if it has one.
 
 The `## Tabby` section is the interview's answers: purpose, goals, growth, limits. It exists so decisions follow what the project is for.
 
-**With a section** (core rule 10): name in one line the entries that shape this task. If it carries a `reviewed:` hash and the task is new work, `references/memory-check.md` checks it against the code. Today's choice must not undo a `growth:` item (a key, data shape, module boundary or build setup it would have to undo is the wrong choice; build the seam, not the feature, see `references/growth.md`). Check the `goals:` lines the change touches before reporting. Update the lines the work made untrue, set `reviewed:`, and say what changed. In a monorepo the nearest AGENTS.md wins.
+**With a section** (the core rule "The project's memory binds"): name in one line the entries that shape this task. If it carries a `reviewed:` hash and the task is new work, `references/memory-check.md` checks it against the code. Today's choice must not undo a `growth:` item (a key, data shape, module boundary or build setup it would have to undo is the wrong choice; build the seam, not the feature, see `references/growth.md`). Check the `goals:` lines the change touches before reporting. Update the lines the work made untrue, set `reviewed:`, and say what changed. In a monorepo the nearest AGENTS.md wins.
 
 **Without a section**, do the task: say in one line what you inferred about scope and stack. If the task showed that purpose, growth or limits would have changed decisions, mention once that the interview skill can save them. The interview is never a condition for the work.
 

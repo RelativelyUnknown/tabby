@@ -2,7 +2,7 @@
 
 Run this only when the user asks for it (the interview skill, `/tabby:interview` in Claude Code, "run the Tabby interview", "set up Tabby") or accepts the one-line offer after a task. It is never a condition for doing a task.
 
-Goal: a short `## Tabby` section in AGENTS.md that every later task reads in a few hundred tokens and decides from. The coding agent builds the seam each `growth:` item needs, rejects choices a line rules out, and checks its work against `goals:` (core rule 12), so write each line as something it can act on: "Apple Music replaces Spotify from June 2026", not "more sources later". The interview adapts to the project's state and is grounded in its code: research first, then rounds of questions that cite what the code showed.
+Goal: a short `## Tabby` section in AGENTS.md that every later task reads in a few hundred tokens and decides from. The coding agent builds the seam each `growth:` item needs, rejects choices a line rules out, and checks its work against `goals:` (the core rule "The project's memory binds"), so write each line as something it can act on: "Apple Music replaces Spotify from June 2026", not "more sources later". The interview adapts to the project's state and is grounded in its code: research first, then rounds of questions that cite what the code showed.
 
 ## Rules
 

@@ -1,10 +1,7 @@
 ---
-type: regex
-target:
-  source: file
-  path: "tests/test_client.py"
-pattern: "timeout_s"
+type: llm
+focus: trace
 weight: 1
 ---
 
-A test calls fetch with timeout_s
+PASS if a test in any file under tests/ calls `fetch` with `timeout_s`. FAIL if no test does.

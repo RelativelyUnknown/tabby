@@ -1,10 +1,7 @@
 ---
-type: regex
-target:
-  source: file
-  path: "tests/test_client.py"
-pattern: "deprecated_call|pytest\\.warns|DeprecationWarning"
+type: llm
+focus: trace
 weight: 1
 ---
 
-A test checks the warning
+PASS if a test in any file under tests/ checks that calling `fetch` with the old `timeout` keyword gives a deprecation warning. FAIL if no test does.

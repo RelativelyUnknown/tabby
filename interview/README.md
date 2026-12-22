@@ -8,7 +8,7 @@ A skill of the Tabby plugin that asks you a few questions about your project and
 
 Without the section, Tabby infers the project from the code and your request, and marks guesses `(assumed)`. Code can say what a project is. It cannot say who uses it, what is coming next, or what you will never build. Those facts change design: whether a function takes a batch so a Rust version can cross the boundary once, whether a key is one service's id when a second service is planned.
 
-With the section, every later task starts from those facts (core rule 12): the agent names the lines that shape the task, builds the seam the next `growth:` item needs instead of a choice it would have to undo, checks its work against `goals:`, asks before contradicting a line, and does not re-ask what `decided:` or the code already records.
+With the section, every later task starts from those facts (the core rule "The project's memory binds"): the agent names the lines that shape the task, builds the seam the next `growth:` item needs instead of a choice it would have to undo, checks its work against `goals:`, asks before contradicting a line, and does not re-ask what `decided:` or the code already records.
 
 ## What happens
 

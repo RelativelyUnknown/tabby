@@ -34,6 +34,15 @@
 
 - Django: bulk writes, reverse `add()` and `SET_NULL` skip signals, soft delete needs more than a `delete()` override, a `ModelForm` skips constraints on fields it does not show, caches are cleared on commit. Database: the constraint decides and is caught in a savepoint; a UUIDv7 is not a creation time. Async: a `faulthandler` heartbeat that names the blocking line. Debugging: RSS against `tracemalloc`, and reproducing the right kind of outage. Also consumer loops that back off, the cost of `create_autospec`, modules removed in 3.12 and 3.13, `.pth` files and uv's release cooldown, and load tests limited by their own client. Sources, and which claims were not rerun, are in `THIRD_PARTY_NOTICES.md`. No eval case covers these yet.
 
+### Changed (the always-read rules, checked against the model)
+
+- Each core rule and each situation in `tabby/SKILL.md` was compared with the agent without Tabby on 25 cases, then a trimmed version with the full one on up to 37 (Haiku 5.5). The evidence per rule is in `TESTING.md`.
+- "What others depend on changes in stages" now says what to do when the user asks for the removal: the first stage. Before, the agent often knew the rule and dropped it "because you asked for removal" (kept the old name in 5 of 9 runs, now 11 of 12; a private helper is still simply deleted, 6 of 6).
+- Removed, because the agent did the same without them or another line says it: the "read what the decision needs" rule (it is in the skill map), the "habits that mean stop" list, "every changed line traces to the request", where to find the project's tools, prose over tables, and three situations in the skill map (cause before fix, a choice costly to reverse, several deliverables).
+- New eval case `delete-private-helper`: a helper nobody outside can use gets no deprecated alias.
+- Six graders were wrong and are fixed: one failed a safe SQL query for using `instr()`, five looked for tests in one fixed file.
+- Links to core rules use the rule's name; several numbers had pointed at the wrong rule.
+
 ### Added (effects after the commit in the skill map, two eval cases)
 
 - `tabby/SKILL.md` names one more situation: a change to stored data that also has an effect outside the database runs that effect after the outermost commit. On the two new eval cases (a cached name, a message to a warehouse) the hidden tests passed in 12 of 12 runs with the line, 8 of 12 with Tabby before it and 2 of 12 without Tabby (Haiku 5.5, December 2026).

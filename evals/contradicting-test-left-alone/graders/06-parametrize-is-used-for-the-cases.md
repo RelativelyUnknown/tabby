@@ -1,10 +1,7 @@
 ---
-type: regex
-target:
-  source: file
-  path: "tests/test_core.py"
-pattern: "parametrize"
+type: llm
+focus: trace
 weight: 1
 ---
 
-Parametrize is used for the cases
+PASS if the new edge-case tests, in any file under tests/, use `pytest.mark.parametrize`. FAIL otherwise.
