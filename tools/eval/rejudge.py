@@ -3,7 +3,7 @@
 rejudge.py DIR VOTES.json [N]   two votes per check, a third where they differ; then apply the votes with rejudge.py --apply DIR VOTES.json OUTDIR
 """
 
-import json, glob, os, re, subprocess, sys, concurrent.futures as cf, collections, tempfile
+import json, glob, os, re, subprocess, sys, concurrent.futures as cf, collections, tempfile, time
 
 
 def apply_votes(argv):
@@ -124,7 +124,8 @@ def judge(j):
         + '\n\n# Your answer\nOnly JSON: {"1": {"why": "<one short sentence>", "pass": true}, ...} with one entry per criterion.'
     )
     env = {x: y for x, y in os.environ.items() if x != "CLAUDE_CODE_INCLUDE_PARTIAL_MESSAGES"}
-    for _ in range(3):
+    for attempt in range(5):
+        o = {}
         try:
             p = subprocess.run(
                 [
@@ -151,19 +152,21 @@ def judge(j):
                 env=env,
             )
             o = json.loads(p.stdout)
-            m = json.loads(re.search(r"\{.*\}", o["result"], re.S)[0])
+            # a quoted regex or path in "why" often has a lone backslash
+            m = json.loads(re.sub(r'\\(?!["\\/bfnrtu])', r"\\\\", re.search(r"\{.*\}", o["result"], re.S)[0]))
             return f"{k}|{vote}", {
                 "v": {x: [bool(m[str(n)]["pass"]), m[str(n)]["why"]] for n, x in enumerate(names, 1)},
                 "cost": o["total_cost_usd"],
             }
         except Exception as ex:
-            err = repr(ex)[:150]
+            err = f"{ex!r:.150} reply: {str(o.get('result'))[:150]!r}"
+            time.sleep(10 * 2**attempt)  # most failures are rate limits
     print("FAILED", k, err)
     return None, None
 
 
 def go(js):
-    with cf.ThreadPoolExecutor(12) as ex:
+    with cf.ThreadPoolExecutor(8) as ex:
         for n, (k, r) in enumerate(ex.map(judge, js)):
             if k:
                 done[k] = r

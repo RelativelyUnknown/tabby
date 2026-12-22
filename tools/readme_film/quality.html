@@ -15,12 +15,12 @@
 const QUALITY = {
   cases: 24, runs: 72,
   rows: [ // label, with, without, format, verdict ("better" or "" for a plain count)
-    ["Hidden tests passed", 98.4, 93.4, (v) => v.toFixed(1) + "%", "better"],
-    ["Lines of source code added", 33.1, 33.1, (v) => v.toFixed(0), "the same"],
-    ["Lines of tests added", 76.6, 64.9, (v) => v.toFixed(0), "more tests"],
-    ["Comment lines added", 3.7, 2.3, (v) => v.toFixed(1), "more comments"],
+    ["Hidden tests passed", 99.9, 94.8, (v) => v.toFixed(1) + "%", "better"],
+    ["Lines of source code added", 31.8, 34.9, (v) => v.toFixed(0), "about the same"],
+    ["Lines of tests added", 74.0, 68.6, (v) => v.toFixed(0), "more tests"],
+    ["Comment lines added", 2.9, 3.1, (v) => v.toFixed(1), "about the same"],
   ],
-  cost: ["$0.020", "$0.012"], turns: ["14", "8"],
+  cost: ["$0.024", "$0.019"], turns: ["11", "8"],
 };
 
 const Q = new URLSearchParams(location.search);

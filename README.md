@@ -174,11 +174,11 @@ The score does not capture everything. What the code itself looked like, on the 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/tabby-quality-dark.webp">
-    <img src="assets/tabby-quality-light.webp" width="760" alt="Code quality on 24 cases, 72 runs each way, average per run. With Tabby against without: hidden tests passed 98.4% against 93.4%; lines of source code added 33 against 33; lines of tests added 77 against 65; comment lines added 3.7 against 2.3. Price per run $0.020 against $0.012, 14 against 8 turns.">
+    <img src="assets/tabby-quality-light.webp" width="760" alt="Code quality on 24 cases, 72 runs each way, average per run. With Tabby against without: hidden tests passed 99.9% against 94.8%; lines of source code added 32 against 35; lines of tests added 74 against 69; comment lines added 2.9 against 3.1. Price per run $0.024 against $0.019, 11 against 8 turns.">
   </picture>
 </p>
 
-The extra lines are tests; the code itself is as long. The comments we sampled mostly give a reason or the sum behind an expected value, but whether every extra test earns its place was not measured.
+The code itself is about as long, with slightly more tests. The comments we sampled mostly give a reason or the sum behind an expected value, but whether every extra test earns its place was not measured.
 
 This is one model, one suite and 3 runs per case, so differences under about 0.05 are noise.
 
