@@ -6,6 +6,7 @@ Optimizing without a profile is guessing. Find the one place that dominates, fix
 
 - Use realistic input: production-sized data or a representative sample, not a toy case.
 - Write the measured command down, run it at least five times, record the median and spread, and note the machine and Python version. A change inside the run-to-run spread is no change. Turn off what distorts timing (coverage, debuggers, verbose logging).
+- Check that the thing measuring is not the limit. A load test in one Python process with many threads shares one GIL, so the server can sit idle while the client is flat out; split the load over processes, or use a load tool, and confirm the server's CPU is the one that is busy.
 - Use profilers already in the dev group; `uvx <tool>` runs one without adding it to the project. Propose adding one in the report instead of installing it silently.
 - Prefer a sampling profiler (stdlib `profiling.sampling` on 3.15, else `py-spy`): low overhead, realistic proportions. `cProfile` for exact call counts, `line_profiler` for lines inside one known function, `memray` or `tracemalloc` for memory, `pyinstrument` for a readable call tree of async handlers.
 - Read the flame graph for the widest frames owned by project code. A library frame under your call usually means "called too often" or "with too much data", not "the library is slow".

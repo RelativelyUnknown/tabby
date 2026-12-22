@@ -30,6 +30,10 @@
 
 - Seven mechanisms from the Octri engineering blog, each rerun before it became a rule: storing an exception keeps its frames' locals alive (`errors-validation-logging.md`, with a `Failure` record to keep instead); awaits that never wait starve the event loop, and a semaphore around a timed-out `to_thread` bounds nothing (`async-io-and-patterns.md`); pools sized from visible CPUs ignore a container's quota (`threads-processes-pools.md`); integers above 2**53 - 1 and repeated JSON keys (`foreseeable-failures.md`); names that shadow what the module still uses (`code-smells.md`); FastAPI's `docs_url=None` leaves the schema public (`fastapi-services.md`). `review/bug-hunt.md` probes for three of them. No eval case covers these yet, so their effect on the score is not measured.
 
+### Added (from Python Weekly and team write-ups)
+
+- Django: bulk writes, reverse `add()` and `SET_NULL` skip signals, soft delete needs more than a `delete()` override, a `ModelForm` skips constraints on fields it does not show, caches are cleared on commit. Database: the constraint decides and is caught in a savepoint; a UUIDv7 is not a creation time. Async: a `faulthandler` heartbeat that names the blocking line. Debugging: RSS against `tracemalloc`, and reproducing the right kind of outage. Also consumer loops that back off, the cost of `create_autospec`, modules removed in 3.12 and 3.13, `.pth` files and uv's release cooldown, and load tests limited by their own client. Sources, and which claims were not rerun, are in `THIRD_PARTY_NOTICES.md`. No eval case covers these yet.
+
 ### Added (Python delivery pages)
 
 - `tabby/development/application/shared/ci-cd-and-environments.md`, `local-dev-environment.md` and `testing/end-to-end-tests.md`: the pipeline, one image promoted, migrations and rollbacks, scheduled jobs, when infrastructure as code is worth it, a two-command local setup, and a few critical end-to-end journeys. Python-first, written around a typical service or tool.

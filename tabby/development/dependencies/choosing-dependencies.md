@@ -52,7 +52,8 @@ Never run `uv lock --upgrade` (everything) to fix one advisory without asking; i
 
 - Commit `uv.lock`; CI installs with `uv sync --locked` so it uses exactly the audited set.
 - Run the audit in CI on a schedule (weekly) as well as on pull requests that change the lock file.
-- Automated updates (Dependabot or Renovate) with a waiting period before adopting new releases (Dependabot `cooldown`, Renovate `minimumReleaseAge`) reduce exposure to compromised fresh releases.
+- Automated updates (Dependabot or Renovate) with a waiting period before adopting new releases (Dependabot `cooldown`, Renovate `minimumReleaseAge`, `exclude-newer = "3 days"` under `[tool.uv]` for every local `uv lock` and `uv add`) reduce exposure to compromised fresh releases; most are found within days.
+- Installing is running. An sdist runs its build code, and a wheel can carry a `.pth` file whose `import` line runs at every interpreter start, without anything importing the package. So the lock with hashes has to cover the whole tree, not only the direct pins; `no-build = true` under `[tool.uv]` refuses sdists where every dependency has a wheel. If a bad release may be installed, inspect `site-packages` with `ls` and `grep`: starting that environment's Python, even with `-I`, runs the file again.
 - Pin GitHub Actions to release tags (or commit SHAs for high-assurance repos), and give workflows the least `permissions` they need. Publishing uses trusted publishing, never a stored token ([release-process.md](../library/shared/release-process.md)).
 - Licenses of the installed set: `uvx pip-licenses` inside the project environment; flag anything incompatible with the project's license.
 - Code-level security rules (ruff `S` rules, or bandit if the project uses it) are separate from dependency audits; run both.

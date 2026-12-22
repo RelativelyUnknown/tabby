@@ -14,7 +14,7 @@ The Python target decides whether `TaskGroup` and `asyncio.timeout` (3.11+) exis
 - Let `CancelledError` propagate. Timeouts and `TaskGroup` rely on it. Clean up in `finally` or `async with`, then re-raise.
 - Bound the fan-out. `asyncio.Semaphore(n)` around the call caps concurrency at `n`. For a stream of work, a `Queue(maxsize=n)` with `n` workers also applies backpressure: workers call `task_done()` in `finally`, the producer awaits `q.join()` after the last `put`, then cancels the workers. Never `gather` an unbounded list.
 - An async generator that holds a resource needs `contextlib.aclosing(...)`, or a `break` leaves its `finally` waiting for garbage collection.
-- Never block the loop: `time.sleep`, `requests`, a synchronous database driver, a large `json.loads`, a CPU loop. Find offenders with debug mode: `asyncio.run(main(), debug=True)`, `PYTHONASYNCIODEBUG=1` or `python -X dev` log `Executing <Task ...> took 0.25 seconds` for slow steps and warn `coroutine 'x' was never awaited` for a missing `await`.
+- Never block the loop: `time.sleep`, `requests`, a synchronous database driver, a large `json.loads`, a CPU loop. Find offenders with debug mode: `asyncio.run(main(), debug=True)`, `PYTHONASYNCIODEBUG=1` or `python -X dev` log `Executing <Task ...> took 0.25 seconds` for slow steps and warn `coroutine 'x' was never awaited` for a missing `await`. The slow-step message comes after the block has ended and points at the next `await`, not at the blocking line; to see the line itself, use the heartbeat below.
 - `await` is not a promise to yield. A coroutine that never waits (a cache hit, a buffered read, a fake in a test) runs straight through, so a long loop of them blocks timers, health checks and every other request just as a CPU loop does. In a loop whose items may all be ready, yield now and then: `if n % 1000 == 0: await asyncio.sleep(0)` (the count is an example; choose it from how long one item takes). In a run of two million cache hits a 10 ms timer fired after 107 ms, and on time with the yield, for a batch about 40% slower. Test it with a full cache; a fake that always sleeps hides the problem.
 - A timeout around `asyncio.to_thread` stops the wait, not the work: the thread runs to its end, holds its connection and may still write. So a semaphore around that call stops bounding anything once calls time out, because the slot is returned while the thread is busy. Give the blocking call its own timeout, and bound the threads themselves (below).
 - Keep a reference to every task you create, or put it in a `TaskGroup`; a task held only by the loop can be garbage collected before it finishes.
@@ -150,6 +150,34 @@ async def main() -> str:
     return await asyncio.to_thread(slow_lookup)  # the context is copied to the thread
 
 assert asyncio.run(main()) == "req-1"
+```
+
+To find which call blocks, keep re-arming a traceback dump from the loop. While the loop is healthy it never fires; when something holds the loop, `faulthandler` prints the stack at that moment, even if the call never returns. It is a debugging aid: one dump may show only part of the delay, and the timer is shared with any other use of `dump_traceback_later`.
+
+```python
+import asyncio
+import faulthandler
+import tempfile
+import time
+from typing import IO
+
+def watch_loop(loop: asyncio.AbstractEventLoop, out: IO[str], limit: float = 0.2) -> None:
+    faulthandler.dump_traceback_later(limit, file=out)  # replaces the timer set by the last beat
+    loop.call_later(limit / 4, watch_loop, loop, out, limit)
+
+def parse_big_file() -> None:
+    time.sleep(0.4)  # the culprit
+
+async def main(out: IO[str]) -> None:
+    watch_loop(asyncio.get_running_loop(), out)
+    await asyncio.sleep(0.05)
+    parse_big_file()
+
+with tempfile.TemporaryFile("w+") as out:
+    asyncio.run(main(out))
+    faulthandler.cancel_dump_traceback_later()
+    out.seek(0)
+    assert "in parse_big_file" in out.read()
 ```
 
 When the blocking call can outlast its deadline, bound it with an executor of its own. The pool counts running threads, so abandoned calls still occupy their slots and new ones queue instead of piling up on the dependency. `run_in_executor` does not copy `contextvars`; pass `contextvars.copy_context().run` when the work logs a request id.

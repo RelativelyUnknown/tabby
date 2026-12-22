@@ -43,6 +43,8 @@ async def get_session() -> AsyncIterator[AsyncSession]:
 - Filter by owner or tenant in the query itself (`select(Order).where(Order.id == order_id, Order.owner_id == user_id)`).
 - Paginate with keyset pagination (`WHERE id > :last_id ORDER BY id LIMIT :n`) for large tables; offset pagination degrades with depth.
 - Batch inserts and updates with `insert(...).values([...])` or `session.add_all`; no per-row commits.
+- "Is it taken?" followed by an insert is two steps, and two requests can both pass the first. The unique constraint decides; the earlier check only gives a nicer message. Catch `IntegrityError` around the write, turn the constraint you expected into the caller's error, and re-raise any other. Do it inside a savepoint (`session.begin_nested()`, a nested `transaction.atomic()` in Django), because a failed statement otherwise spoils the whole transaction and the next query raises `PendingRollbackError` or `TransactionManagementError`.
+- An id is not a creation time. UUIDv7 sorts roughly by time, which is good for indexes, but order across processes is not guaranteed and the embedded time can drift from the clock (after a one-hour step back, Python 3.14 kept issuing ids an hour ahead). Store `created_at`, order by `(created_at, id)`, and remember the id shows its holder roughly when the row was made.
 - Never build SQL with f-strings; use bound parameters (`text("... WHERE id = :id")`, `.params(id=...)`).
 
 ## SQLModel
