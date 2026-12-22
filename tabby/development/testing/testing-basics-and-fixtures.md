@@ -6,7 +6,7 @@ A test is evidence about behaviour. Ask of any test: if the behaviour broke, wou
 
 ## Never-miss rules
 
-1. **Never edit, delete, skip or xfail an existing test to get green.** Never weaken an assertion (`is not None` for `== expected`, wider tolerance, looser regex). If a test contradicts the spec, the docstring or the task, stop treating it as yours to fix: leave it untouched, finish the rest of the work, and report the test, the line it contradicts and the change you propose.
+1. **Never edit, delete, skip or xfail an existing test to get green.** Never weaken an assertion (`is not None` for `== expected`, wider tolerance, looser regex). If a test contradicts the spec, the docstring or the task, stop treating it as yours to fix: leave it untouched, finish the rest of the work, and report the test, the line it contradicts and the change you propose. Giving a test a stand-in for a network, clock or random source that your change introduced is not weakening it, as long as its input and assertions stay.
 2. **A bug fix starts red.** Write the test first, run it, confirm it fails for the right reason (quote the failure), then fix the code, then run the full suite. A test you never saw fail proves nothing.
 3. Expected values come from the spec or a hand calculation, never from running the code and pasting its output.
 4. Ask of each test: "If I broke the function, would this fail?" If not, it is not a test.
