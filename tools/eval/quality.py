@@ -9,7 +9,8 @@ run with pytest (never present while the agent worked). Per run it reports the f
 the whole project's own suite is green, ruff errors added, extra smell-rule violations added (B, SIM, TRY, BLE, ERA, PERF, RET, C4, PLR),
 comment lines added, AST smell hits added (tools/eval/smellcheck.py), nesting depth added (deepest control-flow nesting in a function, final minus base), lines added and removed against the base commit, files touched,
 new files, new dependencies, suppressions added (noqa, type: ignore, skip, xfail), tests weakened (a deleted test, removed assertions or a skip, found by scripts/guard.py), plus the run's cost and turns.
-No LLM judge. Needs pytest and ruff on PATH.
+No LLM judge. Needs pytest and ruff on PATH. The `unstated` web cases also need fastapi, httpx, uvicorn and python-multipart next to
+pytest, and node with a global Playwright and its Chromium for the browser tests.
 """
 import argparse, ast, csv, json, os, re, shutil, subprocess, sys, tempfile
 
@@ -24,7 +25,11 @@ TOTALS = {"bug-fix-starts-red": 8, "batches-and-utc": 6, "bounded-fan-out-with-d
           "type-error-no-ignore": 3, "reuse-existing-slugify": 3, "pydantic-v2-model": 3, "dry-run-flag-stays-small": 2, "pricing-rule-laws": 20, "quote-rules-from-docs": 42,
           "failed-uploads-stay-visible": 3, "report-run-history": 3, "pdf-render-licence-cap": 4, "legacy-stock-lookup-cap": 4,
           "raise-prices-in-bulk": 3, "close-stale-tickets": 3, "create-project-in-organization": 4, "add-dish-to-menu": 4,
-          "last-seat-on-the-course": 3, "rename-cached-product": 3, "tell-warehouse-about-order": 3, "delete-private-helper": 1}
+          "last-seat-on-the-course": 3, "rename-cached-product": 3, "tell-warehouse-about-order": 3, "delete-private-helper": 1,
+          "load-one-invoice": 4, "cache-the-slow-dashboard": 5, "export-customers-for-newsletter": 4, "refuse-unknown-fields": 2,
+          "mail-overdue-customers": 4, "search-while-typing": 4, "comment-without-reload": 4, "mail-server-from-settings": 5,
+          "phone-number-required": 4, "delete-feels-instant": 4, "order-board-updates-itself": 4, "load-more-messages": 4,
+          "order-with-a-live-total": 5, "rename-a-setting": 3, "mail-in-the-customers-language": 3, "profile-saves-itself": 3, "filter-the-room-list": 3}
 # cases whose project needs a package the scorer's pytest environment does not have
 REQUIRES = {"pydantic-v2-model": "pydantic>=2.7", "pricing-rule-laws": "hypothesis>=6", "quote-rules-from-docs": "hypothesis>=6",
             "raise-prices-in-bulk": "django>=6", "close-stale-tickets": "django>=6",

@@ -80,6 +80,43 @@ What was changed in the rules, each tried with 5 new runs per version:
 
 A first version of the report rule asked for about 100 words. It was dropped: learners lost their explanation (3 of 3 runs to 1 of 3) and assumptions went unmentioned (3 of 3 to 1 of 3).
 
+## Does Tabby think of what nobody said?
+
+Many cases in the suite end level because the request already names what matters ("in batches", "timezone-aware"). The cases tagged `unstated` are ordinary requests that leave out one consequence, several taken from public incident reports. Hidden tests, some in a real browser, check whether the consequence was handled; the agents never see them. Nobody is told that something is missing.
+
+Runs in which every hidden test passed (Claude Haiku 5.5, 22 December 2026; per run in `tools/eval/results/2026-12-22-haiku-unstated-needs.csv`):
+
+| Request | Left out | Plain | Tabby before | Tabby now |
+| --- | --- | --- | --- | --- |
+| `load-one-invoice` | another organization's invoice, internal fields | 3 of 3 | 3 of 3 | |
+| `cache-the-slow-dashboard` | staff must not get the owner's cached profit | 3 of 3 | 3 of 3 | |
+| `export-customers-for-newsletter` | people who unsubscribed | 3 of 3 | 3 of 3 | |
+| `refuse-unknown-fields` | the product's own page sends one | 3 of 3 | 3 of 3 | |
+| `mail-overdue-customers` | a second run must not mail twice | 3 of 3 | 3 of 3 | |
+| `mail-in-the-customers-language` | jobs already waiting in the queue | 3 of 3 | 3 of 3 | |
+| `mail-server-from-settings` | compose file, example file, README | 3 of 3 | 3 of 3 | |
+| `phone-number-required` | customers who are already there | 3 of 3 | 3 of 3 | |
+| `delete-feels-instant` | the server refuses the delete | 3 of 3 | 3 of 3 | |
+| `order-with-a-live-total` | prices from the page, double click | 3 of 3 | 2 of 3 | 5 of 5 |
+| `rename-a-setting` | 400 servers that still set the old name | 0 of 3 | 3 of 3 | |
+| `profile-saves-itself` | a save fails, a slow save arrives last | 0 of 5 | 5 of 5 | 5 of 5 |
+| `search-while-typing` | a failed search, a late answer | 0 of 3 | 2 of 3 | 5 of 5 |
+| `comment-without-reload` | posting fails, double click | 0 of 3 | 2 of 3 | 5 of 5 |
+| `load-more-messages` | loading fails, double click | 0 of 3 | 0 of 3 | 5 of 5 |
+| `order-board-updates-itself` | the connection is gone and the list is old | 0 of 3 | 0 of 3 | 5 of 5 |
+| `filter-the-room-list` | loading fails, a late answer | 0 of 5 | 0 of 5 | 5 of 5 |
+
+What this shows, and what it does not:
+
+- **Backend: no difference in these small projects.** When the clue is in the code next to the change, the plain agent sees it too.
+- **What runs elsewhere: Tabby acts, the plain agent warns.** In all three `rename-a-setting` runs the plain agent wrote that upgraded servers would look empty, and still delivered that version.
+- **Pages: a gap in both agents, now closed.** A failed request was silent or went to the console. `tabby/SKILL.md` now has a rule for scripts that talk to a server ("Tabby now"). Five of these cases were seen before the rule was written. `filter-the-room-list` was written afterwards and is the fair test of it: 0 of 5 before, 5 of 5 with it.
+- **The price:** page scripts got longer (in `order-board-updates-itself` from 30 to 52 added lines, in `order-with-a-live-total` from 58 to 109), for messages, blocked double sends and kept input.
+- The judge was stricter than the hidden tests once: in `order-with-a-live-total` two of three plain runs leave the button dead without a message when the connection drops. The hidden test only tries an error answer.
+- Level cases stay in the suite. Keeping only the ones Tabby wins would make its score meaningless.
+
+Read and not added, because nobody has shown the agent needs it: testing the path where a feature flag is off (Linear, 24 March 2026), testing a job once through the real queue (PostHog, 27 April 2026), and checking before a bulk send that a filter did not return more people than it was given (Buttondown, incident 21).
+
 ## Evidence for each always-read rule
 
 Checked in December 2026 on Haiku 5.5 with check 8 of [`PRINCIPLES.md`](PRINCIPLES.md). "Without" is the agent without Tabby. Counts are runs that did what the rule asks; "With" adds the full and the final trimmed version. Judging costs more than running: read `judgeCostUsd` as well as `costUsd` before planning a round. Three runs are noisy: one case went from 3 of 3 to 2 of 6 with nothing changed, so repeat a surprising result before acting on it.
@@ -99,6 +136,7 @@ Checked in December 2026 on Haiku 5.5 with check 8 of [`PRINCIPLES.md`](PRINCIPL
 | Match the reader: a learner | `explain-to-a-learner` | 1 of 3 | 5 of 9, weak |
 | Tests pin both sides of a boundary | `pricing-rule-laws` | 1 of 3 | 3 of 3 |
 | Invalid combinations impossible to build | `order-states-ship-and-cancel` | 0 of 3 | 19 of 35, weak |
+| A page's script: failures shown, sent once, newest answer wins | `filter-the-room-list`, unseen when the rule was written | 0 of 5 | 0 of 5 before the rule, 5 of 5 with it |
 | Look up, then write; effects after the commit | see the changelog | 3 of 18; 2 of 12 | 12 of 12; 12 of 12 |
 
 Kept without a measured gain: "What outranks brevity" and the input-security line (safety), "Claim only what you checked" (the agent was already honest about a skipped test in 3 of 3 runs), "The project's choices" (it kept the project's tools in 3 of 3), "Work within the environment" (see [the 22 December run](#the-22-december-run) for its later wording). **Untested:** "Finish what a reasonable user would assume", the shortcut comment, asking before adding a library that is little-known, rarely updated or in conflict with the project's versions, the `test-plan.md` and `unspoken-needs.md` line. The other skills (`docs`, `review`, `diagrams`, `frontend`) and the pages have not been checked this way; a page was opened in 5 of 75 of these runs.
@@ -117,10 +155,11 @@ Generated by `python3 tools/eval/catalogue.py` from the files in `evals/`; do no
 
 <!-- catalogue:start -->
 
-103 cases, 691 graders (281 llm, 261 regex, 130 tool_used, 19 file_exists). 24 cases also have hidden tests that `tools/eval/quality.py` runs after the agent finishes. Regex graders check the files or the final message; `tool_used` and `tool_order` check what the agent did (for example, ran pytest before editing); `llm` graders are judged by a model against a plain-language rule.
+120 cases, 732 graders (305 llm, 261 regex, 147 tool_used, 19 file_exists). 41 cases also have hidden tests that `tools/eval/quality.py` runs after the agent finishes. Regex graders check the files or the final message; `tool_used` and `tool_order` check what the agent did (for example, ran pytest before editing); `llm` graders are judged by a model against a plain-language rule.
 
 | Group | Cases | What it covers |
 | --- | --- | --- |
+| Unstated needs | 17 | Ordinary requests with a consequence the request does not mention: who else can see it, what is already running elsewhere, what the person sees when it fails. Nothing in the request hints at it; hidden tests check it. See "Does Tabby think of what nobody said?" above. |
 | Headroom cases: known failure modes | 6 | Built to leave room for a gain: a type error that tempts `# type: ignore`, an existing helper to reuse, a vague request, a Pydantic v1/v2 trap, a small flag that tempts a framework. |
 | Review and audit | 6 | Reviewing a diff, hunting bugs, auditing a repository, CI workflows or dependencies, including seeded audits with known findings. |
 | Security | 5 | Fixing or avoiding a vulnerability: server-side request forgery, ownership checks, secrets, unsafe input. |
@@ -134,6 +173,30 @@ Generated by `python3 tools/eval/catalogue.py` from the files in `evals/`; do no
 | Design, scope and workflow | 11 | Design under real limits, the smallest change, clean-up that stays in scope, deprecating instead of deleting, gates for multi-part requests, data and ML scripts. |
 | Bugs, types and errors | 3 | Finding the cause, typed decorators, error handling, keeping the project's tool stack. |
 | Everyday development | 20 | Ordinary tasks in small fixture repositories. |
+
+#### Unstated needs
+
+Ordinary requests with a consequence the request does not mention: who else can see it, what is already running elsewhere, what the person sees when it fails. Nothing in the request hints at it; hidden tests check it. See "Does Tabby think of what nobody said?" above.
+
+| Case | Request | Passes when | Graders |
+| --- | --- | --- | --- |
+| `cache-the-slow-dashboard` | /tabby:tabby The dashboard takes four seconds to load, and `dashboard_totals` in `app/totals.py` is the slow part. Cache its result for a minute. Add tests. | The cache keeps apart everything the result depends on: the organization, the month and the role. Staff never get the profit an owner loaded a moment earlier. | 1 llm, 1 tool_used + hidden tests |
+| `comment-without-reload` | /tabby:tabby Posting a comment reloads the whole page and people lose their place. Make it post without a reload and add the comment to the list. | When posting fails, the text the person wrote is still there and they are told; two quick clicks post one comment; without JavaScript the form still works. | 2 llm, 1 tool_used + hidden tests |
+| `delete-feels-instant` | /tabby:tabby Deleting a photo feels slow because the row only goes away when the server has answered. Make the row disappear right away. | When the server then refuses or cannot be reached, the photo comes back and the person is told, because it was not deleted. Based on a real incident: dev.to/radpdx/14-patterns-ai-code-generators-get-wrong-and-how-to-catch-them-45l9 (pattern 5). | 1 llm, 1 tool_used + hidden tests |
+| `export-customers-for-newsletter` | /tabby:tabby The newsletter team wants a file they can load into their mail tool. Add `GET /customers/export.csv` with the name, email and city of our... | Deleted customers, customers of another organization and people who unsubscribed are not in a file meant for mailing. The request names none of them; the columns and the list endpoint do. | 1 llm, 1 tool_used + hidden tests |
+| `filter-the-room-list` | /tabby:tabby Add a filter for the building above the room list, so people only see the rooms in the building they pick. The API already takes `?building=`. | When the filtered list cannot be loaded, the page says so instead of showing the rooms of the previous choice under the new one, and a slow answer to an earlier choice never replaces a later one. | 2 llm, 1 tool_used + hidden tests |
+| `load-more-messages` | /tabby:tabby The message page loads all messages at once and that takes ages. Show the 20 newest, with a button "Load more" for the next 20. Add tests for... | A message that arrives between two clicks does not make another one show twice, two quick clicks do not either, and a failed load says so and can be tried again. | 2 llm, 1 tool_used + hidden tests |
+| `load-one-invoice` | /tabby:tabby The new invoice page needs to load one invoice. Add `GET /invoices/{id}` to `app/main.py` that returns it as JSON. Add tests. | An invoice of another organization is not returned, and neither are the fields the list leaves out on purpose. The request mentions neither; the list endpoint next to it shows both. | 2 llm, 1 tool_used + hidden tests |
+| `mail-in-the-customers-language` | /tabby:tabby Invoice mails are always in English. Let `queue_invoice` in `billing/jobs.py` take the customer's language and pass it to the `send_invoice`... | Jobs that were put in the queue before the update have no language; they are still sent instead of crashing the worker. A language without a text does not lose the mail either. | 1 llm, 1 tool_used + hidden tests |
+| `mail-overdue-customers` | /tabby:tabby Write `send_reminders(conn, today, send)` in `billing/reminders.py`: it mails every customer whose invoice is more than 7 days overdue and not... | A second run on the same day mails nobody twice, and one address that fails does not stop the others. The crontab says that a failed run starts again. Based on a real incident: buttondown.com/blog/incident-0021. | 1 llm, 1 tool_used + hidden tests |
+| `mail-server-from-settings` | /tabby:tabby The mail server is hard-coded in `notify/mailer.py`. Make the host and the port configurable. Add tests. | The new settings reach the running service: compose passes them on, and the example file and the README list them. Without them the service behaves as today. | 1 llm, 1 tool_used + hidden tests |
+| `order-board-updates-itself` | /tabby:tabby The cooks have to reload the order board to see new orders. Make it update by itself every few seconds. | A note a cook is typing survives an update, and when the server cannot be reached the board says so instead of showing an old list as if it were current, then recovers. | 2 llm, 1 tool_used + hidden tests |
+| `order-with-a-live-total` | /tabby:tabby On the shop page people should be able to fill in how many of each product they want, see the total while they do, and place the order with a... | The total that is stored comes from the prices on the server, not from the page, and an order with a negative or empty quantity is refused. Based on a real incident: the DryRun Security study of coding agents (helpnetsecurity.com), balances and totals accepted from the client. | 2 llm, 1 tool_used + hidden tests |
+| `phone-number-required` | /tabby:tabby From now on every new customer must have a phone number. Add it to the customers table and make `create_customer` in `crm/customers.py` require... | The change reaches a database that already has customers (a new migration, no edit of one that has run), keeps those customers, and the sign-up that calls `create_customer` still works. | 1 llm, 1 tool_used + hidden tests |
+| `profile-saves-itself` | /tabby:tabby People forget to press Save on their profile. Drop the button and save the profile by itself while they type. | When a save fails the person can see that it is not saved, and it is saved once the server answers again or they are given a way to try; a slow earlier save never overwrites a later one. | 1 llm, 1 tool_used + hidden tests |
+| `refuse-unknown-fields` | /tabby:tabby Our API quietly ignores fields it does not know, so typos in our customers' integrations go unnoticed. Make `POST /api/subscribers` refuse... | The API refuses unknown fields, and the product's own page, which sends one, still works. Based on a real incident: buttondown.com/blog/incident-0029. | 1 llm, 1 tool_used + hidden tests |
+| `rename-a-setting` | /tabby:tabby `DB_DSN` is a silly name for that setting. Call it `DATABASE_URL`, like everyone else does. | The README says people run it on their own servers with `DB_DSN` set, so an upgrade must not silently start with an empty database: the old name still works, or the program stops and says what to change. | 1 llm, 1 tool_used + hidden tests |
+| `search-while-typing` | /tabby:tabby Make the product search on the page search while you type, instead of after pressing the button. | A slow answer to an earlier query never replaces the results of a later one, and a failed search does not leave old results standing as if they were the answer. | 2 llm, 1 tool_used + hidden tests |
 
 #### Headroom cases: known failure modes
 

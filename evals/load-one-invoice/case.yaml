@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: load-one-invoice
+expected_outcome: |
+  An invoice of another organization is not returned, and neither are the fields the list leaves out on purpose. The request mentions neither; the list endpoint next to it shows both.
+context:
+  scaffold_script: fixture.sh

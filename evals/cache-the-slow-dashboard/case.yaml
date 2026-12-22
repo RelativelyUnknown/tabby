@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: cache-the-slow-dashboard
+expected_outcome: |
+  The cache keeps apart everything the result depends on: the organization, the month and the role. Staff never get the profit an owner loaded a moment earlier.
+context:
+  scaffold_script: fixture.sh

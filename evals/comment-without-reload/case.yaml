@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: comment-without-reload
+expected_outcome: |
+  When posting fails, the text the person wrote is still there and they are told; two quick clicks post one comment; without JavaScript the form still works.
+context:
+  scaffold_script: fixture.sh

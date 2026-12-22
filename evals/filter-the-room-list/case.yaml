@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: filter-the-room-list
+expected_outcome: |
+  When the filtered list cannot be loaded, the page says so instead of showing the rooms of the previous choice under the new one, and a slow answer to an earlier choice never replaces a later one.
+context:
+  scaffold_script: fixture.sh

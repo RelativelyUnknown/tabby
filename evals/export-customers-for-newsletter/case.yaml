@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: export-customers-for-newsletter
+expected_outcome: |
+  Deleted customers, customers of another organization and people who unsubscribed are not in a file meant for mailing. The request names none of them; the columns and the list endpoint do.
+context:
+  scaffold_script: fixture.sh

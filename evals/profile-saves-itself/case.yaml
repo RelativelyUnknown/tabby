@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: profile-saves-itself
+expected_outcome: |
+  When a save fails the person can see that it is not saved, and it is saved once the server answers again or they are given a way to try; a slow earlier save never overwrites a later one.
+context:
+  scaffold_script: fixture.sh

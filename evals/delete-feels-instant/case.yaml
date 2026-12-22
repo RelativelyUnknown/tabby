@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: delete-feels-instant
+expected_outcome: |
+  When the server then refuses or cannot be reached, the photo comes back and the person is told, because it was not deleted.
+  Based on a real incident: dev.to/radpdx/14-patterns-ai-code-generators-get-wrong-and-how-to-catch-them-45l9 (pattern 5).
+context:
+  scaffold_script: fixture.sh

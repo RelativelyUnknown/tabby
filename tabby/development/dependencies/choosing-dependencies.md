@@ -16,7 +16,7 @@ Agents suggest package names that do not exist, and attackers register those nam
 2. It is maintained: a release within the last year or a stable, finished scope; more than one maintainer or an organization behind it; open issues answered. No release in about a year, even for a finished one: ask before adding it.
 3. Its license is compatible with the project's license.
 4. It ships wheels for every Python version and platform the project supports, or builds from a pure-Python sdist.
-5. No unresolved advisories (search the name on osv.dev or the repository's security tab).
+5. No unresolved advisories (search the name on osv.dev or the repository's security tab). `https://pypi.org/pypi/<name>/json` answers this and part of step 2 in one request: `vulnerabilities` lists the advisories for the newest release, with an empty `fixed_in` when nobody has fixed them, and `urls[0].upload_time` is its date. A popular, recently released package can fail here.
 6. It earns its place under the ladder in [minimalism-reuse-names.md](../code/minimalism-reuse-names.md): not for a few lines of code, and not a second tool for a job the project already covers.
 
 State the result of each check in the report. If any fails, propose an alternative or ask.

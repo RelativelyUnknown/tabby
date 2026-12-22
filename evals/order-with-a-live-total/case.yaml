@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: order-with-a-live-total
+expected_outcome: |
+  The total that is stored comes from the prices on the server, not from the page, and an order with a negative or empty quantity is refused.
+  Based on a real incident: the DryRun Security study of coding agents (helpnetsecurity.com), balances and totals accepted from the client.
+context:
+  scaffold_script: fixture.sh

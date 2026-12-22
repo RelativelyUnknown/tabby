@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: phone-number-required
+expected_outcome: |
+  The change reaches a database that already has customers (a new migration, no edit of one that has run), keeps those customers, and the sign-up that calls `create_customer` still works.
+context:
+  scaffold_script: fixture.sh

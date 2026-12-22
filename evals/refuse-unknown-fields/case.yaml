@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: refuse-unknown-fields
+expected_outcome: |
+  The API refuses unknown fields, and the product's own page, which sends one, still works.
+  Based on a real incident: buttondown.com/blog/incident-0029.
+context:
+  scaffold_script: fixture.sh
