@@ -6,7 +6,7 @@ Mapped to the OWASP API Security Top 10 (2023). Run through the relevant rows wh
 
 - API1 Broken object level authorization: Every lookup by ID filters by owner or tenant, or checks permission on the loaded object, in the handler or service
 - API2 Broken authentication: Login and token endpoints are rate limited; tokens are validated fully (below); no auth logic hand-rolled when the framework or a maintained library provides it
-- API3 Broken object property level authorization: Input models list only fields the caller may set (no `is_admin` in a profile update); output models list only fields the caller may see
+- API3 Broken object property level authorization: Input models list only fields the caller may set (no `is_admin` in a profile update), and a price, total, score or balance the page sends is computed again on the server from stored values, because anyone can change what a page sends; output models list only fields the caller may see
 - API4 Unrestricted resource consumption: Page size caps, request body size limits, timeouts on outbound calls, rate limits on expensive endpoints
 - API5 Broken function level authorization: Admin routes require an admin role check, not only authentication; routes are deny-by-default
 - API6 Sensitive business flows: Purchases, sign-ups and resets have abuse controls (rate limits, idempotency keys, CAPTCHA where needed)

@@ -36,6 +36,13 @@ Any change that two sides must agree on (a function signature, an event or paylo
 2. **Migrate:** move readers and callers to the new form, a few at a time; backfill old data. Check that nothing still uses the old form (a log line or `warnings` count on the old path, `git grep`, a query for old rows).
 3. **Contract:** remove the old form only after step 2 shows zero use for the period you stated. This is the "Removing" section below.
 
+Some of the two sides are not in the repository, so no search finds them. Ask what is already out there when the new version starts, because it was made for the old one:
+
+- **Jobs and messages waiting in a queue** have the old arguments. A new argument gets a default in the handler, or the worker crashes on last night's jobs.
+- **Settings on someone else's server.** Read the new name first, then the old one with a warning, or refuse to start and name the change. Falling back to the default starts an empty program and looks like lost data.
+- **Your own pages and scripts** when an API gets stricter: check what they send before refusing it. They break first, and their users see only "could not save".
+- **Rows and files that are already stored.** A new required field needs a value or an allowed gap for them; a migration that has already run is never edited, because it will not run again.
+
 Three commits or three releases, not one: one commit that does all three cannot be rolled back halfway. A rename is the same: new name, old name as a deprecated alias, callers move, old name goes.
 
 ## Removing
