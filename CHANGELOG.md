@@ -4,7 +4,12 @@
 
 ### Removed
 
-- `frontend/reference-library/` and `diagrams/reference-library/` (220 files, 2.5 MB). No test run ever opened one, and they gave a second opinion beside Tabby's own. What was still missing went into the existing pages in our own words: tool screens, CSS that breaks without an error, print and email, the swap test for headlines, and diagrams on a phone or a slide. The credits stay in `THIRD_PARTY_NOTICES.md`.
+- `frontend/reference-library/` and `diagrams/reference-library/` (220 files, 2.5 MB). No test run ever opened one, and they gave a second opinion beside Tabby's own. What was still missing went into the existing pages in our own words: tool screens, print and email, and the swap test for headlines. The credits stay in `THIRD_PARTY_NOTICES.md`.
+
+### Changed (what appears must not move the page)
+
+- `frontend/SKILL.md`: an error, result or loading line gets its room from the start, so the form does not jump. 0 of 3 forms stayed still with the advice in a page nobody opened, 3 of 3 with it here.
+- Five evals with browser checks for the frontend and diagram advice (TESTING.md). Advice the agent did not need, on CSS that breaks and on pictures for a phone or a slide, is removed again.
 
 ### Changed (smaller diffs, file structure, pages that get read)
 

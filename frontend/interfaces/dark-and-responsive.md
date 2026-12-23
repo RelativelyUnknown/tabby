@@ -24,13 +24,6 @@ Read when a page ships both light and dark, or has an unusual layout.
 - A component used in both a wide and a narrow place asks its container (`@container`), not the window.
 - Every page renders without a fault from 320 to 1920 px; look at 320, 390, 768 and 1280, not only the two the checker measures.
 
-## CSS that breaks without an error
-
-- A menu or date picker inside an ancestor with `overflow: hidden` or `auto` is cut off. Put it in the top layer (`popover`, or `<dialog>` with `showModal()`), and flip it when it would leave the window.
-- `overflow-x: hidden` on an ancestor stops `position: sticky` from working; `overflow-x: clip` does not.
-- A grid column of `1fr` grows with a wide image, table or code block and pushes the page sideways; `minmax(0, 1fr)` does not.
-- `content-visibility: auto` with `contain-intrinsic-size` spares the browser a long list below the fold. Measure before and after.
-
 ## Print and email
 
 - **Print** (an invoice, a report, a recipe): hide navigation and buttons, open what is collapsed, print the address behind a link that matters, and keep a table row or a heading with its text from being split (`break-inside: avoid`, `break-after: avoid`). Look at the PDF.

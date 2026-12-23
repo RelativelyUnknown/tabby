@@ -26,6 +26,8 @@ Reach these outcomes by whatever route suits the page. In the report, say which 
 
 These are literal, and are never traded for brevity or style: labels on every control, focus order and a visible focus, contrast, keyboard use, reduced motion; no invented figures, names, logos or customers; a page change you have not measured and looked at is not done.
 
+**What appears must not move what is there.** An error, a result or a loading line that pushes the rest down makes people click the wrong thing. Reserve its room from the start: keep the message element in the page, empty and not `hidden`, with `min-height: 1lh` (or let the error replace the help line), and show an error on a field by colour, not by a wider border.
+
 ## Tools
 
 Each answers one question. `scripts/ui_lookup.py` finds a palette, font pairing, landing pattern or chart form for a kind of product, and `material` a whole look from words (fonts are OFL or Apache; `interfaces/fonts.md`). `scripts/deal.py` generates a starting look (`interfaces/kinds-and-deal.md`). `scripts/palette.py` builds contrast-checked palettes, `compose.py` draws abstract or geometric art, `wada.py` and `periods.py` look up historical colour sets (hex approximate; run through `palette.py`). `scripts/fetch_image.py` finds photos (Wikimedia needs no key): look at the candidates yourself, keep one with its licence and credit it. Other scripts and languages: `interfaces/scripts-and-languages.md`; motion: `interfaces/motion-rules.md`, `interfaces/visuals-and-motion.md`; the principles behind the pages: `interfaces/design-canon.md` (lines marked second-hand are to verify, not quote).

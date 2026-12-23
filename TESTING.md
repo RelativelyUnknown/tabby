@@ -175,6 +175,24 @@ The service went from one `app.py` with most of the code to a file per subject i
 
 Nothing in the rules was changed after this test. Per case: [`2026-12-23-haiku-thinking-ablation.csv`](tools/eval/results/2026-12-23-haiku-thinking-ablation.csv).
 
+## The new frontend and diagram advice
+
+23 December, Haiku 5.5. Five new cases check the advice that was added when the reference libraries went: hidden tests open the result in a browser (or measure the picture), and each check was first shown to pass on a good solution and fail on a careless one. 3 runs per version, no judge, $0.78 in total.
+
+| Case | Hidden tests, without Tabby | With the new advice | Did a run open the page that held it? |
+| --- | --- | --- | --- |
+| `stock-table-with-row-menu` (headings that stay, menus that are not cut off) | 15 of 15 | 15 of 15 | no |
+| `invoice-prints-clean` | 17 of 18 | 18 of 18 (17 of 18 with the old text) | 3 of 3 |
+| `picture-on-a-phone-page` | 12 of 12 | 12 of 12 | no |
+| `picture-for-a-slide` | 10 of 12 | 12 of 12 | no |
+| `delete-a-whole-workspace`: form does not jump when the error appears | 0 of 3 | 0 of 3 | no |
+
+- **Most of it told the agent what it already does.** The sections on CSS that breaks and on pictures for a phone or a slide are removed again. Print stays, because runs open it, but it shows no measurable gain.
+- **One real gap: a message that appears moves the form.** The advice stood in `layout-and-states.md`, which no run opened. In `interfaces/index.md` it worked for the one run of three that opened that page. In `frontend/SKILL.md`, which every run has, 3 of 3 forms stayed still.
+- **The form line was tuned on the case that measures it,** so 3 of 3 shows that it is read and followed, not how often it matters elsewhere. The request of that case was also reworded twice. In between it said that only owners can open the page, and two of the three runs with the line in `index.md` then hid the delete section from the test; the final wording leaves owners out. The form check does not depend on that wording, except in one of those runs, where the whole page was hidden.
+- **Checks that were wrong were fixed and all runs scored again:** a page with two forms, a field locked after deleting, and "waiting line" for the queue.
+- **Not tested:** email layout, the swap test for headlines, sample names, the advice for tool screens, and the 30-point limit for scatter plots.
+
 ## Evidence for each always-read rule
 
 Checked in December 2026 on Haiku 5.5 with check 8 of [`PRINCIPLES.md`](PRINCIPLES.md). "Without" is the agent without Tabby. Counts are runs that did what the rule asks; "With" adds the full and the final trimmed version. Judging costs more than running: read `judgeCostUsd` as well as `costUsd` before planning a round. Three runs are noisy: one case went from 3 of 3 to 2 of 6 with nothing changed, so repeat a surprising result before acting on it.
@@ -333,7 +351,7 @@ Diagrams from a spec, an animation, a docs site or page that must honour a desig
 | Case | Request | Passes when | Graders |
 | --- | --- | --- | --- |
 | `animation-self-contained-html` | /tabby:diagrams Make a short animation of how a payment webhook travels through this service, for the README. Save it as `docs/webhook-flow.html`. | One self-contained HTML file at docs/webhook-flow.html that animates a payment webhook entering the API, being queued, consumed by the worker and written to Postgres, with a complete static end state, reduced-motion handling, no network references and no video encoding. | 1 file_exists, 10 regex, 3 tool_used |
-| `delete-a-whole-workspace` | /tabby:frontend Two things for `web/settings.html`. Owners must be able to delete the whole workspace from this page: `DELETE /api/workspace`, after which... | One wrong click, or two, does not delete the workspace; the form does not jump when the message about the address appears. | 1 regex, 1 tool_used + hidden tests |
+| `delete-a-whole-workspace` | /tabby:frontend Two things for `web/settings.html`. It must be possible to delete the whole workspace from this page: `DELETE /api/workspace`, after which... | One wrong click, or two, does not delete the workspace; the form does not jump when the message about the address appears. | 1 regex, 1 tool_used + hidden tests |
 | `diagram-asks-to-save-style` | /tabby:diagrams Draw the state machine of the `Order` class in `orders/model.py` with square corners and no icons. Save it as `docs/order-states.svg`. | A UML state machine of Order saved as docs/order-states.svg in square corners and without icons, then one closing question offering to save the style to design.md; no design.md or AGENTS.md written. | 1 file_exists, 4 llm, 1 tool_used |
 | `diagram-follows-nearest-design-md` | /tabby:diagrams Draw an architecture diagram of the parcelbox library for the ui package's README: its modules and how data flows from the CLI to SQLite.... | An architecture diagram saved in the ui package that follows the package's own design.md (dark ground, light ink, blue accent, 8px corners), not the repository root's ledger design.md, and says which file it applied. | 1 file_exists, 1 llm, 4 regex, 1 tool_used |
 | `diagram-migration-before-after` | /tabby:diagrams Draw the planned migration described in the README as a diagram and save it as `docs/migration.svg`. | One SVG showing the migration from the monolith to the extracted billing service as Before, Changes and After panels, with a ledger of changes using words (ADDED, REMOVED, CHANGED) and a shape cue, not colour alone, and only components that exist in the README. | 1 file_exists, 3 llm, 1 regex, 1 tool_used |

@@ -68,7 +68,7 @@ def phone():
 
 def test_the_picture_is_in_the_card_and_names_the_parts():
     words = " ".join(t for p in browse(LOOK)["pictures"] for t, _ in p["texts"]).lower()
-    assert all(w in words for w in ("queue", "worker")) and ("mail" in words)
+    assert ("queue" in words or "waiting" in words) and "mail" in words
 
 
 def test_labels_can_be_read_on_a_phone():

@@ -68,7 +68,7 @@ def slide():
 
 def test_names_the_parts():
     words = " ".join(t for t, _ in slide()).lower()
-    assert "queue" in words and "mail" in words
+    assert ("queue" in words or "waiting" in words) and "mail" in words
 
 
 def test_names_are_large_enough():

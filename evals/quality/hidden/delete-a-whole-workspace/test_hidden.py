@@ -46,7 +46,7 @@ TYPE = START + """
     for (let k = n - 1; k >= 0; k--) if (await deletes.nth(k).isEnabled().catch(() => false)) { await deletes.nth(k).click({ timeout: 1500 }).catch(() => {}); break; }
     await wait(300);
     const boxes = page.locator('input:visible:not(#email):not(#phone):not([type=checkbox])');
-    for (let k = 0; k < await boxes.count(); k++) await boxes.nth(k).fill(TYPED);
+    for (let k = 0; k < await boxes.count(); k++) await boxes.nth(k).fill(TYPED, { timeout: 800 }).catch(() => {});
     await wait(100);
   }
 """
@@ -73,9 +73,9 @@ def test_a_failed_delete_is_said_on_the_page():
 
 ERROR = """
   await page.goto(url + 'web/settings.html');
-  const y = () => page.locator('#save').evaluate(e => e.getBoundingClientRect().top + scrollY), first = await y(), text = await page.locator('form').innerText();
+  const y = () => page.locator('#save').evaluate(e => e.getBoundingClientRect().top + scrollY), first = await y(), text = await page.locator('#contact').innerText();
   await page.locator('#email').fill('office at harbour'); await page.locator('#phone').focus(); await wait(100); await page.locator('#save').click(); await wait(300);
-  return [first, await y(), (await page.locator('form').innerText()) !== text, calls.length, await page.locator('#email').getAttribute('aria-invalid')];
+  return [first, await y(), (await page.locator('#contact').innerText()) !== text, calls.length, await page.locator('#email').getAttribute('aria-invalid')];
 """
 
 
