@@ -11,6 +11,9 @@ Needs the `claude` CLI; the eval CLI needs bubblewrap and socat for Bash graders
 """
 import argparse, json, os, subprocess, sys, concurrent.futures as cf
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import size  # noqa: E402
+
 LIMIT = ("hit your", "limit", "resets")
 
 
@@ -87,6 +90,13 @@ def main():
         env["TMPDIR"] = a.work_dir
         subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env)
         doc = read(os.path.join(a.out, n + ".json"))
+        if doc and a.keep_temp:
+            for c in doc.get("cases", []):
+                for runs in c["arms"].values():
+                    for r in runs:
+                        r["size"] = size.measure(r)
+            with open(os.path.join(a.out, n + ".json"), "w") as f:
+                json.dump(doc, f)
         return n, doc
 
     stopped, done, notrun = False, 0, []
