@@ -71,11 +71,11 @@ Ask what the reader does not yet know. If nothing, open with nothing: space abov
 
 ## Pages that pretend
 
-From Hallmark's gates (MIT), the ones about honesty rather than looks:
+These are about honesty rather than looks:
 
 - **The fake send.** A form that answers "Sent" or "You're on the list" with no request behind it invents an outcome. Until it is wired, it validates, posts nowhere and says so ("Nothing was sent; this form is not connected yet").
 - **The fake product.** If the product exists (a URL, a running app, a project in the folder), show captures of it, not a drawn mock of styled divs. A built mock is right only for a product not built yet, and the hand-off names the screens to capture later.
-- **Invented proof.** No made-up metric, testimonial, logo wall or case-study count. Use the user's number, a labelled placeholder, or nothing.
+- **Invented proof.** No made-up metric, testimonial, logo wall or case-study count. Use the user's number, a labelled placeholder, or nothing. The same few people (Priya, Marcus, Sarah J.) and companies (Acme, Northwind, Lumen) give sample data away: take names that fit the place and the trade.
 - **The echo.** Say each fact (a price, a date, a count) once, where it does work, not in the hero, on every card, in the FAQ and in the footer. A section's last line should not restate its heading.
 - **The stock close.** Do not end every page on an email sign-up. End on what the visitor came to do: the booking, the buy box, the download, the next date and the address.
 - **Blank frames.** Many empty image boxes read as a wireframe somebody forgot to finish; set a set of people or products in type, and keep a slot or two for the real pictures. The opposite also fails: a page that is only photographs reads as a stock gallery.

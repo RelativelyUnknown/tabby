@@ -42,6 +42,11 @@ Choose a pattern first when a claim about behaviour, state or control carries th
 - **Lifecycle phase map.** One subject through phases, waits, retries, cancellation and terminal outcomes (a state machine with the waits named).
 - **Unstructured to structured.** A loose request becomes a durable record: show a short source excerpt, the extracted field and value pairs with a link from statement to field, and what is still unknown. No sparkle between two boxes.
 
+## On a phone and on a slide
+
+- A wide picture that shrinks to a phone's width shrinks its text with it: a 12 px label on a 1,280 px picture is under 4 px at 390 px. In a web page give the SVG a `min-width` of its own viewBox width, inside a wrapper with `overflow-x: auto`, and release both in print. The wrapper goes inside any ancestor that has `overflow: hidden`, or the right-hand side is cut off without a scrollbar.
+- For a slide or a link preview, use fewer nodes with larger text (names about 16 px on a 1,280 px canvas, against 12 in a page). The page version is not readable from the back of a room.
+
 ## Redrawing an existing diagram
 
 Given a draw.io, Mermaid, PlantUML or Excalidraw source, read it as data: list the nodes, edges, groups and any hub that many lines meet. Redraw from that list; do not convert its coordinates, colours or fonts. Keep every component and relationship, add none to fill space, and end with a ledger of what you merged, collapsed or dropped, because the author knows the source. Settle four choices before drawing: format, size (inline in a doc, slide, print), detail (faithful, up to about 24 nodes in zones; balanced, about 12; simplified, about 7) and audience (engineer, mixed, executive; it changes the wording, not the count).

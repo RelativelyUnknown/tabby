@@ -6,7 +6,7 @@ The material comes in four kinds, ordered by how much each one binds us:
 
 1. **Files shipped with the package.** Two fonts and an icon set. Their licences travel with them, in the folders named below.
 2. **Text adapted from another project.** One source, wshobson/agents. Its copyright line is repeated here, and the MIT licence requires that notice to stay with any copy of the adapted pages.
-3. **Bundled data and verbatim copies.** Tables and text files taken from other projects, each with its licence beside it (sections 6 and 7).
+3. **Bundled data.** Tables taken from other projects, each with its licence beside it (section 6).
 4. **Ideas only.** Everything else. Each idea was restated in Tabby's own words for Python (and Rust, C, C++ and Zig behind it); no text, example, image or code was copied. The sources are listed as credit, not because a licence asks for it.
 
 Section 5 is not a kind of material: it lists the tools used to build and check the package. None of them is a dependency of Tabby or ships in it.
@@ -20,8 +20,7 @@ Section 5 is not a kind of material: it lists the tools used to build and check 
 | Shipped | Tabler Icons (outline set) | MIT | `diagrams/assets/icons/` |
 | Adapted text | wshobson/agents, python-development plugin | MIT | thirteen pages under `tabby/development/` |
 | Data | ui-ux-pro-max tables; Hallmark theme headers; MetBrewer and lisa palettes; Wada combinations | MIT, MIT, CC0 and MIT, MIT | `frontend/assets/` (section 6) |
-| Verbatim copies | taste-skill, Hallmark, impeccable, diagram-design | MIT, MIT, Apache-2.0, MIT | `frontend/reference-library/`, `diagrams/reference-library/` (section 7) |
-| Ideas | many repositories, guides and talks | various | the pages named in sections 3, 4 and 8 |
+| Ideas | many repositories, guides and talks | various | the pages named in sections 3, 4 and 7 |
 
 ## 1. Shipped with the package
 
@@ -166,18 +165,7 @@ Versions are the ones the quoted output came from. The GitHub Actions behaviour,
 
 Not bundled: MoMAColors, the other ui-ux-pro-max tables (styles, icons, motion presets, other stacks), icon sets, photo libraries and the sources' JavaScript tools.
 
-## 7. Verbatim copies
-
-Text files with a one-line source-material banner added, and with pages that only run the source's own tooling removed (see each folder's README), read on demand and never loaded by a task. Each folder holds its source's licence. Entry files are renamed `ORIGINAL-SKILL.md` so no tool mistakes them for skills of this plugin. Images, scripts and asset kits are not copied.
-
-| Source | Licence | Where | Files |
-| --- | --- | --- | --- |
-| Leonxlnx/taste-skill | MIT | `frontend/reference-library/taste-skill/` | the `references/` pages |
-| Nutlope/hallmark | MIT | `frontend/reference-library/hallmark/` | the `references/` pages, 50 themes and 21 page shapes, and the theme index |
-| pbakaus/impeccable | Apache-2.0, with its `NOTICE.md` | `frontend/reference-library/impeccable/` | the `reference/` pages |
-| cathrynlavery/diagram-design | MIT | `diagrams/reference-library/diagram-design/` | the type, primitive, style and pattern guides |
-
-## 8. Ideas from design, writing and diagram sources
+## 7. Ideas from design, writing and diagram sources
 
 Restated in Tabby's words; no text, example or code copied unless a row says so.
 
@@ -207,7 +195,7 @@ Restated in Tabby's words; no text, example or code copied unless a row says so.
 
 Second-hand material is marked on its page (the CodeAesthetic and ArjanCodes items come from third-party summaries and an example repository, so details may differ from the videos). Where a source claim was wrong or could not be confirmed by running it, it was left out; where a source and a run disagreed, the run won. Claims that were run are marked "checked" on their pages.
 
-## 9. Sources considered and not used
+## 8. Sources considered and not used
 
 - softaworks/agent-toolkit `writing-clearly-and-concisely` (MIT) and wshobson `python-anti-patterns`: already covered by existing pages.
 - vercel-labs/agent-skills (no licence file): one-rule-per-file layout not adopted.

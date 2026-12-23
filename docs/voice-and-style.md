@@ -136,7 +136,7 @@ Language models drift toward the statistical middle: safe, inflated, generic phr
 
 ### Marketing copy: the tells that survive review
 
-The older tells (delve, seamless, "in today's fast-paced world") are mostly gone. The ones now are fluent and look like good copy, so read for clusters, not single hits. Ideas from the taste-skill copy guide (MIT), restated; `prose_check.py --copy` counts the countable ones.
+The older tells (delve, seamless, "in today's fast-paced world") are mostly gone. The ones now are fluent and look like good copy, so read for clusters, not single hits. `prose_check.py --copy` counts the countable ones.
 
 - **Two-fragment headings** ("Twelve rooms. Three ways to stay."): use a name with its claim, a verb and its object, or a plain sentence.
 - **Negation runs** ("No forms, no back-and-forth"): keep one only when each item is a refusal the reader can check.
@@ -146,6 +146,7 @@ The older tells (delve, seamless, "in today's fast-paced world") are mostly gone
 - **Invented specifics** ("6:12 a.m., Room 9", "Batch No. 047", "38% fewer re-runs"): use only what the brief or the code gives; otherwise a plainer line.
 - **The house voice**: warm, wry, a little literary, the same for every project. Pick a register for this reader and keep to it.
 - **Stat strips**, the dry one-line closer after every paragraph, footer sign-offs and a brand metaphor repeated in every section: say each figure inside the sentence it proves, end on information, and use a metaphor once or not at all.
+- **The swap test:** put a competitor's name in the headline. If it is still true, it says nothing about this product. For each line ask whether the reader can picture it, whether it could be proven false, and whether only this project could say it.
 - A conversation or template left in the page (`[Company Name]`, lorem ipsum, `{{tokens}}`, "I hope this helps") is the strongest single tell.
 
 ### More structural patterns (from the humanizer guide, MIT)

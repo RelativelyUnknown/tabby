@@ -142,7 +142,7 @@ One horizontal lane per branch (2 to 5), trunk on top, commits left to right, a 
 
 These are the types that recur, not a closed set: for a question none of them fits, design the picture from what the reader must see, and keep the same rules (one focal item, labels on clean ground, nothing invented).
 
-From the diagram-design type guides (MIT), reduced to the choice and the mistakes that recur. The builder places boxes and arrows; for the shapes below, hand-write the SVG and run `check.py` on it. For each, one accent goes on one focal item and nothing else.
+The builder places boxes and arrows; for the shapes below, hand-write the SVG and run `check.py` on it. For each, one accent goes on one focal item and nothing else.
 
 - **Fishbone (root cause).** One effect at the head of a horizontal spine, causes grouped by category on bones drawn with right-angle elbows (`check.py` fails diagonal segments), sub-causes as short ticks. Use it for a post-mortem, where the reader should see what was investigated and not only the conclusion. Five bones at most per page; exactly one bone is the confirmed cause. Diagonals are allowed here and nowhere else.
 - **Loop.** A ring of 5 to 8 stations, the last feeding the first, with one hub that every pass writes state to (dashed write-back spokes). If the path ends or branches, it is a flowchart; if the centre holds no shared state, it is a plain cycle.
@@ -159,7 +159,7 @@ From the diagram-design type guides (MIT), reduced to the choice and the mistake
 - **Requirement traceability.** Source, requirement, design element and test in four fixed columns, with every ID from a supplied source. Show a missing link as a gap; never paint it green.
 - **Org chart.** Who owns what. Do not draw every box alike: the front door, the specialists and the escalation path should read differently. Draw an owner that is not wired up as dashed.
 - **Tree, nested, pyramid, venn.** Split a tree of five levels or more. Use two node widths at most, no diagonal connectors and no skipped levels. Nested rings stop at six levels with even padding. A pyramid has fewer than seven layers, with widths that follow the real drops. A Venn diagram labels every region and sizes circles by their sets.
-- **Charts drawn as figures (bar, line, scatter).** Bars start at zero and stop at about eight without grouping. Lines share a baseline, use a polyline and not a spline, and carry five series at most. A scatter labels only the focal point and one or two outliers, and adds no trend line the data does not support. One accent on one mark.
+- **Charts drawn as figures (bar, line, scatter).** Bars start at zero and stop at about eight without grouping. Lines share a baseline, use a polyline and not a spline, and carry five series at most. A scatter labels only the focal point and one or two outliers, and adds no trend line the data does not support; past about 30 points they merge, so group or bin them. One accent on one mark.
 
 ### Four more, for design records and plans
 

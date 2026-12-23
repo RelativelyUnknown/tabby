@@ -10,7 +10,7 @@
   ui_lookup.py material "bakery warm"       a whole look (paper, ink, display face, accent) from 50 named materials
 
 Matching counts query words found in each row; the best rows print first. These are starting points
-from a third-party catalogue (MIT; materials are from Hallmark, MIT), not rules: the project's own design system wins, and the palette
+from a third-party catalogue (licences in assets/ui-data), not rules: the project's own design system wins, and the palette
 still goes through palette.py. Run `--json` for machine output.
 """
 import argparse

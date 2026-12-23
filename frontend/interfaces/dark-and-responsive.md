@@ -1,6 +1,6 @@
 # Dark mode and responsive
 
-Read when a page ships both light and dark, or has an unusual layout. Restated from the Hallmark references (MIT; see `THIRD_PARTY_NOTICES.md`) and fitted to server-rendered pages.
+Read when a page ships both light and dark, or has an unusual layout.
 
 ## Dark mode is a second design, not an inversion
 
@@ -20,7 +20,21 @@ Read when a page ships both light and dark, or has an unusual layout. Restated f
 - Use `dvh` or `svh`, not `vh`, for heights that meet the phone's toolbar; `width: 100%`, not `100vw`; with `viewport-fit=cover`, add the safe area to the gutter (`max(16px, env(safe-area-inset-left))`).
 - A table on a phone keeps the column that names the row and the one that acts, restacked as labelled blocks or with the first column pinned; ten columns on a phone is a redesign.
 - Images carry `width` and `height`, use `srcset` and `<picture>` for another crop, and are `loading="lazy"` below the fold but never on the largest above-the-fold image.
+- A phone gets a different arrangement, not fewer functions: never hide a core action on a small screen. When blocks are reordered, change the order in the HTML, because keyboard and screen reader follow that and not the CSS.
+- A component used in both a wide and a narrow place asks its container (`@container`), not the window.
 - Every page renders without a fault from 320 to 1920 px; look at 320, 390, 768 and 1280, not only the two the checker measures.
+
+## CSS that breaks without an error
+
+- A menu or date picker inside an ancestor with `overflow: hidden` or `auto` is cut off. Put it in the top layer (`popover`, or `<dialog>` with `showModal()`), and flip it when it would leave the window.
+- `overflow-x: hidden` on an ancestor stops `position: sticky` from working; `overflow-x: clip` does not.
+- A grid column of `1fr` grows with a wide image, table or code block and pushes the page sideways; `minmax(0, 1fr)` does not.
+- `content-visibility: auto` with `contain-intrinsic-size` spares the browser a long list below the fold. Measure before and after.
+
+## Print and email
+
+- **Print** (an invoice, a report, a recipe): hide navigation and buttons, open what is collapsed, print the address behind a link that matters, and keep a table row or a heading with its text from being split (`break-inside: avoid`, `break-after: avoid`). Look at the PDF.
+- **Email:** one column of at most 600 px, tables for layout, inline styles, no script and nothing that needs hover, and the message still clear with images blocked. Send a plain-text part too.
 
 ## Form fields
 

@@ -30,7 +30,7 @@ A checker that cannot run (no Playwright) is reported as not run, never as passe
 
 ## Walk it as five people
 
-From impeccable's critique rubric (Apache-2.0). Pick two or three that fit the screen, walk the main task as each, and report concrete red flags, not general worries. Pairing: landing page, Jordan, Riley, Casey; dashboard or admin, Alex, Sam; checkout, Casey, Riley, Jordan; onboarding, Jordan, Casey; data-heavy tool, Alex, Sam; long form, Jordan, Sam, Casey.
+Pick two or three that fit the screen, walk the main task as each, and report concrete red flags, not general worries. Pairing: landing page, Jordan, Riley, Casey; dashboard or admin, Alex, Sam; checkout, Casey, Riley, Jordan; onboarding, Jordan, Casey; data-heavy tool, Alex, Sam; long form, Jordan, Sam, Casey.
 
 - **Alex, the impatient expert.** Skips onboarding, wants keyboard shortcuts and bulk actions. Red flags: an unskippable tutorial, no keyboard path for the main action, one-at-a-time work where a batch is natural, a confirm step on a low-risk action. Can Alex finish the core task in under a minute?
 - **Jordan, the first-timer.** Reads everything literally and leaves rather than guesses. Red flags: icon-only navigation, jargon with no explanation, no visible help, an unclear next step after an action, no sign that it worked. Is the first action obvious within five seconds?

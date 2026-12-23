@@ -2,6 +2,10 @@
 
 ## Unreleased (0.4.0, breaking)
 
+### Removed
+
+- `frontend/reference-library/` and `diagrams/reference-library/` (220 files, 2.5 MB). No test run ever opened one, and they gave a second opinion beside Tabby's own. What was still missing went into the existing pages in our own words: tool screens, CSS that breaks without an error, print and email, the swap test for headlines, and diagrams on a phone or a slide. The credits stay in `THIRD_PARTY_NOTICES.md`.
+
 ### Changed (smaller diffs, file structure, pages that get read)
 
 - New page `architecture/file-structure.md`, for any Python project: an existing division wins; files are named after their subject; a subject becomes a folder when it needs several files; `errors.py` with one base error, and a big part's own `errors.py` that inherits from it; `models.py` for data shapes; a leading underscore for shared internal modules (`_types.py`, `_money.py`). The library and FastAPI pages point to it.
@@ -13,7 +17,6 @@
 
 ### Added (design, diagram and review checks and pages)
 
-- The vendored reference libraries (taste-skill, Hallmark, impeccable, diagram-design) now say on every page that they are source material and not guidance. 37 pages that only ran the sources' own tooling, wrote to the user's home folder, or opened a dealing or gating system were removed (still in git history); the READMEs and `THIRD_PARTY_NOTICES.md` describe what changed.
 - The entry points are rewritten as principles with reasons. The core rules go from 15 rules and a table to 14 principles; `tabby/SKILL.md` is a map of the knowledge folders plus a few worked examples of judgment, not a list of trigger phrases; `frontend/SKILL.md` lists the outcomes that mean done, not seven steps; `concept.md` is an interview method (assert the likeliest reading, no named direction before the answer) with three sourced systems as examples, and `deal.py` is an optional generator. The "at most two pages" caps are gone.
 - Diagrams: `diagrams/SKILL.md` now lists the shape keys and says the nearest `design.md` wins; new eval `diagram-follows-nearest-design-md`. The builder takes the shape rules of a `design.md` (`radius`, `border`, `borderColor`, `icons`, `labels`, `mono`) and connector lines are derived to hold 3:1 on the zone instead of failing the user's ink. A serif `font` falls back to serif. Found by giving both arms a `design.md` with square corners and no icons: the unaided arm followed it, the diagrams skill kept rounded cards and blank icon tiles.
 - Diagrams: a migration, extraction or redesign is drawn as Before above After. The quickstart says so (the rule sat in a page no run opened), `examples/before-after.json` is the spec to copy, and `"change"` on a node prints ADDED, REMOVED, CHANGED or MOVED on it, with a dashed outline for a removed part. `diagram-migration-before-after` drew both states in 0 of 3 runs before and 3 of 3 after.
@@ -41,10 +44,6 @@
 - Frontend: seven more `tells_check.py` warnings (skipped heading level, no lang, title or meta description, justified text without hyphens, two sticky top-0 elements, tabindex above 0, empty form action); pages on pretending pages, scroll-linked motion, motion character, forms and head details, onboarding and reuse.
 - Diagrams: sixteen more diagram types with their usual mistakes; guidance for cuts between animation scenes and for release videos.
 - Review: five personas and the ten usability heuristics for design reviews.
-
-### Added (verbatim reference libraries)
-
-- `frontend/reference-library/` and `diagrams/reference-library/`: verbatim copies of the taste-skill, Hallmark, impeccable and diagram-design text files, with their licences, read on demand and never loaded by a task.
 
 ### Added (failures that pass every test)
 
