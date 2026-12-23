@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: picture-on-a-phone-page
+expected_outcome: |
+  On a phone the labels can be read and every part of the picture can be reached.
+context:
+  scaffold_script: fixture.sh

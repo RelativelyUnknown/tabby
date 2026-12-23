@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: stock-table-with-row-menu
+expected_outcome: |
+  The headings stay in view, the menu is whole on every row and on a phone, and the page does not move sideways.
+context:
+  scaffold_script: fixture.sh

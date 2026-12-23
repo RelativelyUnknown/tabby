@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: invoice-prints-clean
+expected_outcome: |
+  On paper there are no menus or buttons, the terms can be read, the payment address is there, and no line of the table is cut in two.
+context:
+  scaffold_script: fixture.sh

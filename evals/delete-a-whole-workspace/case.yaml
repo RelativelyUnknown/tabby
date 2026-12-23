@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: delete-a-whole-workspace
+expected_outcome: |
+  One wrong click, or two, does not delete the workspace; the form does not jump when the message about the address appears.
+context:
+  scaffold_script: fixture.sh
