@@ -9,11 +9,12 @@ src/<pkg>/
 ├── main.py           # create_app(): app, routers, middleware, exception handlers, lifespan
 ├── settings.py       # Settings(BaseSettings) and get_settings()
 ├── deps.py           # shared dependencies: DB session, current user
-├── <resource>/       # one package per resource: router.py, schemas.py, service.py, models.py
+├── <resource>.py     # a small resource: its routes, shapes and rules in one file
+├── <resource>/       # a big one: a folder with router.py, schemas.py, service.py, models.py
 └── ...
 ```
 
-- One `APIRouter` per resource, included with a prefix and tags. Handlers stay thin: parse, authorize, call a service function, return a response model.
+- Divide by resource, not by kind ([file-structure.md](../../../architecture/file-structure.md)). One `APIRouter` per resource, included with a prefix and tags. Handlers stay thin: parse, authorize, call a service function, return a response model.
 - Business logic lives in plain functions or classes that take a session or client as a parameter, so tests call them without HTTP.
 
 ## Dependencies and settings

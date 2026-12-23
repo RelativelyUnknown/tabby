@@ -2,6 +2,15 @@
 
 ## Unreleased (0.4.0, breaking)
 
+### Changed (smaller diffs, file structure, pages that get read)
+
+- New page `architecture/file-structure.md`, for any Python project: an existing division wins; files are named after their subject; a subject becomes a folder when it needs several files; `errors.py` with one base error, and a big part's own `errors.py` that inherits from it; `models.py` for data shapes; a leading underscore for shared internal modules (`_types.py`, `_money.py`). The library and FastAPI pages point to it.
+- Core rule 6 is now "the smallest diff that is complete": it says what must be there (boundary tests, the deprecation stage, safety) and that the rest is left out.
+- `tabby/SKILL.md` first asks how big the work is. A small named change needs no page; anything larger finds its page in a table. Every page of the skill is now linked; 13 were not.
+- Measured on 80 cases (TESTING.md): 24 lines of source per task against 32 before and 35 without Tabby, with no drop in the score. Thinking tokens and price did not go down.
+- Three new evals with hidden tests that build or extend a whole project, and `tools/eval/size.py`, which measures tokens, lines and how the code is divided over files.
+- The price on the quality card included the judge. For the agent alone it is $0.012 against $0.008.
+
 ### Added (design, diagram and review checks and pages)
 
 - The vendored reference libraries (taste-skill, Hallmark, impeccable, diagram-design) now say on every page that they are source material and not guidance. 37 pages that only ran the sources' own tooling, wrote to the user's home folder, or opened a dealing or gating system were removed (still in git history); the READMEs and `THIRD_PARTY_NOTICES.md` describe what changed.

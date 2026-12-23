@@ -17,6 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 EVALS = os.path.join(ROOT, "evals")
 START, END = "<!-- catalogue:start -->", "<!-- catalogue:end -->"
 GROUPS = [
+    ("File structure", ("structure",), "Whole builds and a feature in a project with its own division: is each subject in a place named for it, does the existing division win, and do the hidden tests pass."),
     ("Unstated needs", ("unstated",), "Ordinary requests with a consequence the request does not mention: who else can see it, what is already running elsewhere, what the person sees when it fails. Nothing in the request hints at it; hidden tests check it. See \"Does Tabby think of what nobody said?\" above."),
     ("Headroom cases: known failure modes", ("headroom",), "Built to leave room for a gain: a type error that tempts `# type: ignore`, an existing helper to reuse, a vague request, a Pydantic v1/v2 trap, a small flag that tempts a framework."),
     ("Review and audit", ("review", "bugs", "repo-audit", "supply-chain"), "Reviewing a diff, hunting bugs, auditing a repository, CI workflows or dependencies, including seeded audits with known findings."),

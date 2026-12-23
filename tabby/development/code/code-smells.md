@@ -65,7 +65,7 @@ A smell is a habit that looks fine and makes the next reader stop: the code runs
 - The same two or three arguments travelling together through many calls → one small dataclass (Introduce Parameter Object)
 - Code that pulls values out of an object to compute something about it, or a chain of three dots → put the method on the object that owns the data (Tell, Don't Ask; Pragmatic Programmer)
 - One piece of knowledge (a limit, a rule, a schema) written in two places → one authoritative source; repeated lines that are not the same knowledge are not a DRY failure (Pragmatic Programmer, Grug)
-- Logic for one feature spread over files grouped by kind (all validators here, all handlers there) → keep it next to the thing it acts on until a natural cut point shows, then hide the complexity behind a narrow interface (Grug)
+- In your own new code: logic for one feature spread over files grouped by kind (all validators here, all handlers there) → one file for the feature ([file-structure.md](../architecture/file-structure.md)). A project that already divides by kind keeps doing so
 - A shared function that has grown a parameter and a branch for each new caller → inline it back into each caller, delete the branches each one never uses, and extract again only what is still shared; duplication costs less than the wrong abstraction (Metz, *The Wrong Abstraction*)
 - A test that is hard to write → the design is the problem; tests are the first user of the code (Pragmatic Programmer)
 - A smell is a prompt to look closer, not proof of a bug; a long function that reads straight through can stay (Fowler, Code Smell)

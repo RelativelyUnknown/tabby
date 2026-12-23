@@ -158,7 +158,7 @@ Tabby does the task first and never interviews you before it. Project memory liv
 
 ## Measured effect
 
-Same agent, with and without Tabby, on Claude Haiku 5.5 (`claude plugin eval`, regex and model-judged graders, 3 runs per case, 22 December 2026). This is a full run on the current rules; 101 of the 103 cases count.
+Same agent, with and without Tabby, on Claude Haiku 5.5 (`claude plugin eval`, regex and model-judged graders, 3 runs per case, 22 December 2026). 101 of the 103 cases count. The rules changed on 23 December (smaller diffs, pages named per task, file structure); 80 cases were checked on the way but there was no new full run, see [TESTING.md](TESTING.md#smaller-diffs-file-structure-and-pages-that-get-read).
 
 <p align="center">
   <picture>
@@ -174,7 +174,7 @@ The score does not capture everything. What the code itself looked like, on the 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/tabby-quality-dark.webp">
-    <img src="assets/tabby-quality-light.webp" width="760" alt="Code quality on 24 cases, 72 runs each way, average per run. With Tabby against without: hidden tests passed 99.9% against 94.8%; lines of source code added 32 against 35; lines of tests added 74 against 69; comment lines added 2.9 against 3.1. Price per run $0.024 against $0.019, 11 against 8 turns.">
+    <img src="assets/tabby-quality-light.webp" width="760" alt="Code quality on 24 cases, 72 runs each way, average per run. With Tabby against without: hidden tests passed 99.9% against 94.8%; lines of source code added 32 against 35; lines of tests added 74 against 69; comment lines added 2.9 against 3.1. Price per run for the agent alone $0.012 against $0.008, 11 against 8 turns.">
   </picture>
 </p>
 

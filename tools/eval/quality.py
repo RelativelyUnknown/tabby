@@ -29,7 +29,8 @@ TOTALS = {"bug-fix-starts-red": 8, "batches-and-utc": 6, "bounded-fan-out-with-d
           "load-one-invoice": 4, "cache-the-slow-dashboard": 5, "export-customers-for-newsletter": 4, "refuse-unknown-fields": 2,
           "mail-overdue-customers": 4, "search-while-typing": 4, "comment-without-reload": 4, "mail-server-from-settings": 5,
           "phone-number-required": 4, "delete-feels-instant": 4, "order-board-updates-itself": 4, "load-more-messages": 4,
-          "order-with-a-live-total": 5, "rename-a-setting": 3, "mail-in-the-customers-language": 3, "profile-saves-itself": 3, "filter-the-room-list": 3}
+          "order-with-a-live-total": 5, "rename-a-setting": 3, "mail-in-the-customers-language": 3, "profile-saves-itself": 3, "filter-the-room-list": 3,
+          "build-tool-library": 13, "build-statement-library": 33, "add-waiting-list-to-layered-app": 7}
 # cases whose project needs a package the scorer's pytest environment does not have
 REQUIRES = {"pydantic-v2-model": "pydantic>=2.7", "pricing-rule-laws": "hypothesis>=6", "quote-rules-from-docs": "hypothesis>=6",
             "raise-prices-in-bulk": "django>=6", "close-stale-tickets": "django>=6",
@@ -118,7 +119,12 @@ def score_dir(case, src):
             deps += 1
     shutil.copy(os.path.join(HIDDEN, case, "test_hidden.py"), os.path.join(cwd, "test_hidden.py"))
     pytest = ["uvx", "--with", REQUIRES[case], "pytest"] if case in REQUIRES else ["pytest"]
+    # pytest-asyncio here warns about an unset option, which a project with `filterwarnings = ["error"]` turns into a crash
+    pytest = pytest if case in REQUIRES else pytest + ["-o", "asyncio_default_fixture_loop_scope=function"]
     rc, out = sh(pytest + ["-q", "-p", "no:cacheprovider", "--tb=no", "test_hidden.py"], cwd, env, 300)
+    if rc == 4:  # the project's own pytest options name a plugin that is not here; that says nothing about the code
+        pytest += ["-o", "addopts="]
+        rc, out = sh(pytest + ["-q", "-p", "no:cacheprovider", "--tb=no", "test_hidden.py"], cwd, env, 300)
     hidden = passed_count(out) / TOTALS[case]
     os.remove(os.path.join(cwd, "test_hidden.py"))
     rc2, out2 = sh(pytest + ["-q", "-p", "no:cacheprovider", "--tb=no"], cwd, env, 300)

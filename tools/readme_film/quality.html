@@ -20,7 +20,7 @@ const QUALITY = {
     ["Lines of tests added", 74.0, 68.6, (v) => v.toFixed(0), "more tests"],
     ["Comment lines added", 2.9, 3.1, (v) => v.toFixed(1), "about the same"],
   ],
-  cost: ["$0.024", "$0.019"], turns: ["11", "8"],
+  cost: ["$0.012", "$0.008"], turns: ["11", "8"],
 };
 
 const Q = new URLSearchParams(location.search);
@@ -74,7 +74,7 @@ window.render = (t) => {
   const fa = clamp((t - 2.0) * 3);
   if (fa > 0) {
     g.globalAlpha = fa; g.fillStyle = C.muted; g.font = F(500, 24);
-    g.fillText(`Price per run: ${q.cost[0]} against ${q.cost[1]}, ${q.turns[0]} against ${q.turns[1]} turns`, 36, H - 30);
+    g.fillText(`Price per run, agent only: ${q.cost[0]} against ${q.cost[1]}, ${q.turns[0]} against ${q.turns[1]} turns`, 36, H - 30);
     g.globalAlpha = 1;
   }
 };
