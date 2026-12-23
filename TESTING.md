@@ -115,8 +115,6 @@ What this shows, and what it does not:
 - The judge was stricter than the hidden tests once: in `order-with-a-live-total` two of three plain runs leave the button dead without a message when the connection drops. The hidden test only tries an error answer.
 - Level cases stay in the suite. Keeping only the ones Tabby wins would make its score meaningless.
 
-Read and not added, because nobody has shown the agent needs it: testing the path where a feature flag is off (Linear, 24 March 2026), testing a job once through the real queue (PostHog, 27 April 2026), and checking before a bulk send that a filter did not return more people than it was given (Buttondown, incident 21).
-
 ## Evidence for each always-read rule
 
 Checked in December 2026 on Haiku 5.5 with check 8 of [`PRINCIPLES.md`](PRINCIPLES.md). "Without" is the agent without Tabby. Counts are runs that did what the rule asks; "With" adds the full and the final trimmed version. Judging costs more than running: read `judgeCostUsd` as well as `costUsd` before planning a round. Three runs are noisy: one case went from 3 of 3 to 2 of 6 with nothing changed, so repeat a surprising result before acting on it.

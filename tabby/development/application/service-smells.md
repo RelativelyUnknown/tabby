@@ -19,6 +19,7 @@ Read when the code is async, serves requests, caches data, runs background work,
 - Do not hold a lock across a remote call; scope it to the resource.
 - A job enqueued inside the transaction that writes the data it reads (a fast worker runs before the commit) → enqueue after the commit (`transaction.on_commit` in Django, or an outbox row written in the same transaction); pass ids, not model instances, so the task reads current state
 - A retry that repeats a charge, order or email needs an idempotency key: claim it atomically, store and replay the outcome, bound the retries, back off with jitter, and retry at one layer only.
+- A bulk send, charge or delete whose list went through filters, joins or batches → just before acting, check that the final list has no duplicates and is no longer than the list it was filtered from, and stop with an error if it is. A filter can only remove; a join that repeats rows sends one person ten mails, and that cannot be taken back
 - Work the API calls "accepted" must survive a restart: use a durable queue or job table. An in-process task suits best-effort work only.
 - One deadline per request: pass the remaining budget to each downstream call, measured with a monotonic clock.
 

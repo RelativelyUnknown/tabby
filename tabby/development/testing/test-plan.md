@@ -31,6 +31,8 @@ The rows are worked examples of the reasoning, not a complete list: ask of any c
 | A bug fix | The one test that failed first, seen red then green |
 | A refactor | The existing tests unchanged; characterization tests first if there are none |
 | A data pipeline or numeric code | Shape and dtype checks on a tiny fixture, a roundtrip or invariance property, a tolerance stated and justified |
+| A change behind a feature flag or a gradual rollout | The same request with the flag off and with it on. Off is what nearly everyone gets on release day, so it must behave exactly as before, permission checks included; tests of the new path alone never run it |
+| A job, message or event that one part sends and another handles | One test that sends it through the real queue (or its local or in-memory version) and lets the handler pick it up, a pause or retry included. Each side tested alone misses what the queue changes on the way: an id rewritten, a date turned into text, a field dropped |
 | Concurrency, queues or caches | A test that forces the interleaving (two threads, `asyncio.gather`, a barrier), never a sleep |
 
 Pick by risk: where a wrong answer costs more, go further. A trivial getter gets none.
