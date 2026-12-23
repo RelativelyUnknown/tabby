@@ -191,7 +191,23 @@ Nothing in the rules was changed after this test. Per case: [`2026-12-23-haiku-t
 - **One real gap: a message that appears moves the form.** The advice stood in `layout-and-states.md`, which no run opened. In `interfaces/index.md` it worked for the one run of three that opened that page. In `frontend/SKILL.md`, which every run has, 3 of 3 forms stayed still.
 - **The form line was tuned on the case that measures it,** so 3 of 3 shows that it is read and followed, not how often it matters elsewhere. The request of that case was also reworded twice. In between it said that only owners can open the page, and two of the three runs with the line in `index.md` then hid the delete section from the test; the final wording leaves owners out. The form check does not depend on that wording, except in one of those runs, where the whole page was hidden.
 - **Checks that were wrong were fixed and all runs scored again:** a page with two forms, a field locked after deleting, and "waiting line" for the queue.
-- **Not tested:** email layout, the swap test for headlines, sample names, the advice for tool screens, and the 30-point limit for scatter plots.
+
+**Second round** (same day, four more cases, 3 runs each, $0.74), for the advice the first round left out:
+
+| Advice | Without Tabby | With the advice | Decision |
+| --- | --- | --- | --- |
+| Mail: one column, tables, inline styles, a plain-text part (`parcel-shipped-mail`) | 15 of 15 | 15 of 15 | removed |
+| Past 30 points, group or bin a scatter plot (`scatter-of-many-points`, the crowd can be seen) | 2 of 3 | 3 of 3, of which one opened the page | removed |
+| Each region fails on its own (`refund-desk-screen`, two checks) | 0 of 6 | 6 of 6 | kept |
+| An off button says why; small type steps; no sidebar for four screens (same case) | 9 of 9 | 9 of 9 | removed |
+| Sample people that are not the usual ones (same case) | 0 of 3 | 1 of 3 | removed |
+| Headline that is not true of most rivals (`headline-only-this-tool-could-have`) | 3 of 3 | 1 of 3 | removed |
+
+- **Naming the worn-out names does not work.** The page named three people; the runs that read it avoided some and wrote "Okafor", which was not on the list.
+- **Headlines came out drier with Tabby** ("PostgreSQL schema diff that writes plain SQL") than without ("Read the migration before it runs."). Three runs and a word pattern are too little to blame one page, and the swap test already stood in `taste-and-tone.md`. It is an open question for the copy advice as a whole.
+- **The gain for separate regions is against no Tabby,** not against the text before the advice, so part of it may come from what the page already said. The case costs $0.11 a run with Tabby against $0.02 without.
+- **Checks that were wrong were fixed and the same runs scored again:** order ids that are text, an order that stands in two tables, and "did not load" as a way to say that something failed.
+- **Still without a test:** the added lines on undo and typing a name, on phone order and container queries. Two general lines for tool screens (familiar controls, what the accent is for) were removed without one, because other pages say the same or nothing could check them.
 
 ## Evidence for each always-read rule
 

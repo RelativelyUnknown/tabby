@@ -18,20 +18,9 @@ A page has one mode. A project site that is both a pitch and a reference is two 
 - Hierarchy by size and weight first, then space, then colour. Squint: the one thing that matters should still show.
 - Real content. A screen with `Lorem ipsum`, round-number metrics or made-up customer logos is not finished; use the project's own data or say it is a placeholder.
 
-## Tool screens
-
-For *operate* pages, where people work all day and a surprise costs them time:
-
-- Someone who knows tools like this one should trust it at once: put the familiar control in the familiar place, and spend originality on the content.
-- One type scale in `rem` with small steps (each size about 1.125 to 1.2 times the last) and one family. No heading that grows with the window: a table's title is not a poster.
-- The accent marks the main action, the selection and the current state only, so that it still means something when the user scans.
-- Up to about seven destinations fit in a top bar; use a sidebar for more.
-- Every region that loads data has its own loading, empty and error state, so one failed panel does not blank the page.
-- A disabled control says beside it why it is off and what turns it on.
-
 ## States: every interactive thing, designed
 
-default, hover, focus (keyboard), active (pressed), disabled, loading, empty, error, success. If one is missing the screen is unfinished.
+default, hover, focus (keyboard), active (pressed), disabled, loading, empty, error, success. If one is missing the screen is unfinished. Every region that loads its own data has its own loading, empty and error state, so one failed request does not blank the rest of the page.
 
 - **Empty:** says what belongs here and what to do next, with the action.
 - **Microcopy:** a button is the verb of its action (`Book a fitting`); `Continue` only as the second step of a flow. An error says what happened, why if known, and what to do, with no `Oops` and no exclamation mark. An empty state says what is empty, why it matters and offers one action.

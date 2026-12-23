@@ -159,7 +159,7 @@ The builder places boxes and arrows; for the shapes below, hand-write the SVG an
 - **Requirement traceability.** Source, requirement, design element and test in four fixed columns, with every ID from a supplied source. Show a missing link as a gap; never paint it green.
 - **Org chart.** Who owns what. Do not draw every box alike: the front door, the specialists and the escalation path should read differently. Draw an owner that is not wired up as dashed.
 - **Tree, nested, pyramid, venn.** Split a tree of five levels or more. Use two node widths at most, no diagonal connectors and no skipped levels. Nested rings stop at six levels with even padding. A pyramid has fewer than seven layers, with widths that follow the real drops. A Venn diagram labels every region and sizes circles by their sets.
-- **Charts drawn as figures (bar, line, scatter).** Bars start at zero and stop at about eight without grouping. Lines share a baseline, use a polyline and not a spline, and carry five series at most. A scatter labels only the focal point and one or two outliers, and adds no trend line the data does not support; past about 30 points they merge, so group or bin them. One accent on one mark.
+- **Charts drawn as figures (bar, line, scatter).** Bars start at zero and stop at about eight without grouping. Lines share a baseline, use a polyline and not a spline, and carry five series at most. A scatter labels only the focal point and one or two outliers, and adds no trend line the data does not support. One accent on one mark.
 
 ### Four more, for design records and plans
 

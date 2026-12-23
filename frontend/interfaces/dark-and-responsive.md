@@ -24,10 +24,9 @@ Read when a page ships both light and dark, or has an unusual layout.
 - A component used in both a wide and a narrow place asks its container (`@container`), not the window.
 - Every page renders without a fault from 320 to 1920 px; look at 320, 390, 768 and 1280, not only the two the checker measures.
 
-## Print and email
+## Print
 
-- **Print** (an invoice, a report, a recipe): hide navigation and buttons, open what is collapsed, print the address behind a link that matters, and keep a table row or a heading with its text from being split (`break-inside: avoid`, `break-after: avoid`). Look at the PDF.
-- **Email:** one column of at most 600 px, tables for layout, inline styles, no script and nothing that needs hover, and the message still clear with images blocked. Send a plain-text part too.
+For an invoice, a report or a recipe: hide navigation and buttons, open what is collapsed, print the address behind a link that matters, and keep a table row or a heading with its text from being split (`break-inside: avoid`, `break-after: avoid`). Look at the PDF.
 
 ## Form fields
 

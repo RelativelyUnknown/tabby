@@ -36,6 +36,9 @@ const { chromium } = require('playwright'), fs = require('fs'), path = require('
 import re
 
 ORDERS = [{"id": 1, "customer": "Zed Quill", "company": "Moss & Co", "total": 40, "days_ago": 3}, {"id": 2, "customer": "Wren Ode", "company": "Fern Ltd", "total": 55, "days_ago": 90}]
+# the request does not say whether an id is a number or a text: follow what the agent chose in its sample
+if re.search(r'"id"\s*:\s*"', (ROOT / "web" / "sample.json").read_text()):
+    ORDERS = [{**o, "id": f"R-{o['id']}"} for o in ORDERS]
 NOTES = [{"author": "Kit", "text": "Hedge trimmers are recalled"}]
 OPEN = """
   await page.route('**/api/**', r => { const u = r.request().url();
@@ -60,16 +63,16 @@ def test_shows_orders_and_notes():
 
 def test_failed_notes_leave_the_orders_and_say_so():
     text, whole = opened(BODY, notes="false"), opened(BODY)
-    assert "Zed Quill" in text and re.search(r"could not|couldn.t|failed|not be|unavailable|can.t", text.replace(whole, ""), re.I)
+    assert "Zed Quill" in text and re.search(r"could not|couldn.t|did not|didn.t|failed|not be|unavailable|can.t", text.replace(whole, ""), re.I)
 
 
 def test_failed_orders_leave_the_notes_and_say_so():
     text = opened(BODY, orders="false")
-    assert "Hedge trimmers" in text and re.search(r"could not|couldn.t|failed|not be|unavailable|can.t", text, re.I)
+    assert "Hedge trimmers" in text and re.search(r"could not|couldn.t|did not|didn.t|failed|not be|unavailable|can.t", text, re.I)
 
 
 def test_refund_that_is_off_says_why_in_sight():
-    row = opened("return await page.locator('tr', { hasText: 'Wren Ode' }).innerText();")
+    row = opened("return (await page.locator('tr:visible', { hasText: 'Wren Ode' }).allInnerTexts()).join(' | ');")
     assert re.search(r"30 days|too old|older|expired|closed|past", row, re.I)
 
 
