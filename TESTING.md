@@ -151,6 +151,30 @@ The service went from one `app.py` with most of the code to a file per subject i
 
 `python3 tools/eval/size.py DIR --tree` prints tokens, price without the judge, lines and the files with their sizes. `run.py --keep-temp` stores them with each run and `summarise.py` prints the means, because the score cannot see a run that gets longer.
 
+## Where the extra thinking comes from
+
+23 December, Haiku 5.5. Parts of Tabby were left out one at a time on six cases with hidden tests (`rename-cached-product`, `bug-fix-starts-red`, `quote-rules-from-docs`, `dry-run-flag-stays-small`, `add-dish-to-menu`, `order-board-updates-itself`), 3 runs each, so 18 runs per row. No judge; $3.14 in total.
+
+| Version | Thinking tokens | Hidden tests | Source lines | Price |
+| --- | --- | --- | --- | --- |
+| Tabby as it is | 3,812 | 99.9% | 24 | $0.0118 |
+| Nothing ("Do the task.") | 1,587 | 86.8% | 28 | $0.0073 |
+| Core rules only | 2,641 | 82.3% | 20 | $0.0095 |
+| "Easy to miss" only | 3,439 | 98.5% | 30 | $0.0096 |
+| Without "Easy to miss" | 4,025 | 85.4% | 19 | $0.0121 |
+| Without the core rules | 4,171 | 99.6% | 36 | $0.0116 |
+| Without "Size the work first" | 5,358 | 100% | 30 | $0.0138 |
+| Without the table of pages | 4,885 | 99.6% | 25 | $0.0126 |
+| Without "Project memory" | 4,774 | 99.8% | 23 | $0.0128 |
+| Without core rules 1 to 3; 4 and 5; 6 and 11; 8 and 9; 13 | 3,632 to 4,300 | 97.9 to 100% | 23 to 32 | $0.0111 to $0.0155 |
+
+- **No part can be cut to save thinking.** Leaving one out changed it by at most 6% downwards, which is within the noise (about 7% either way for the full version). Leaving out the size section, the table or the memory section made it go up.
+- **"Easy to miss" is what the thinking buys.** On its own it brings most of the extra tokens and nearly all of the gain in hidden tests; without it the score falls to that of no Tabby. These lines were written after failures in cases like these, so the gain on unseen work is probably smaller.
+- **The core rules save code** (24 lines against 36) and do not raise the hidden-test score here. What they are for (a test that fails first, staged removal, honest reports) is not visible to hidden tests; see the next section.
+- **Limits.** Six small tasks: they do not show what the table does for large ones. Fifteen versions were compared, so a difference of about 20% in one row may be chance. The $0.0155 is one run without rule 13 that wrote 142,000 tokens; the others in that row cost the usual amount.
+
+Nothing in the rules was changed after this test. Per case: [`2026-12-23-haiku-thinking-ablation.csv`](tools/eval/results/2026-12-23-haiku-thinking-ablation.csv).
+
 ## Evidence for each always-read rule
 
 Checked in December 2026 on Haiku 5.5 with check 8 of [`PRINCIPLES.md`](PRINCIPLES.md). "Without" is the agent without Tabby. Counts are runs that did what the rule asks; "With" adds the full and the final trimmed version. Judging costs more than running: read `judgeCostUsd` as well as `costUsd` before planning a round. Three runs are noisy: one case went from 3 of 3 to 2 of 6 with nothing changed, so repeat a surprising result before acting on it.

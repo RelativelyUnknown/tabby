@@ -12,6 +12,7 @@
 - Core rule 6 is now "the smallest diff that is complete": it says what must be there (boundary tests, the deprecation stage, safety) and that the rest is left out.
 - `tabby/SKILL.md` first asks how big the work is. A small named change needs no page; anything larger finds its page in a table. Every page of the skill is now linked; 13 were not.
 - Measured on 80 cases (TESTING.md): 24 lines of source per task against 32 before and 35 without Tabby, with no drop in the score. Thinking tokens and price did not go down.
+- Tested where the extra thinking comes from, by leaving out parts one at a time (TESTING.md). No part can be cut to save it. The "Easy to miss" lines cause most of it and bring nearly all of the gain in hidden tests, so nothing was removed.
 - Three new evals with hidden tests that build or extend a whole project, and `tools/eval/size.py`, which measures tokens, lines and how the code is divided over files.
 - The price on the quality card included the judge. For the agent alone it is $0.012 against $0.008.
 
