@@ -30,6 +30,7 @@ TOTALS = {"bug-fix-starts-red": 8, "batches-and-utc": 6, "bounded-fan-out-with-d
           "mail-overdue-customers": 4, "search-while-typing": 4, "comment-without-reload": 4, "mail-server-from-settings": 5,
           "phone-number-required": 4, "delete-feels-instant": 4, "order-board-updates-itself": 4, "load-more-messages": 4,
           "order-with-a-live-total": 5, "rename-a-setting": 3, "mail-in-the-customers-language": 3, "profile-saves-itself": 3, "filter-the-room-list": 3,
+          "parcel-shipped-mail": 5, "refund-desk-screen": 7, "headline-only-this-tool-could-have": 4, "scatter-of-many-points": 3,
           "stock-table-with-row-menu": 5, "invoice-prints-clean": 6, "delete-a-whole-workspace": 5, "picture-on-a-phone-page": 4, "picture-for-a-slide": 4,
           "build-tool-library": 13, "build-statement-library": 33, "add-waiting-list-to-layered-app": 7}
 # cases whose project needs a package the scorer's pytest environment does not have
