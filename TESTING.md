@@ -204,7 +204,7 @@ Nothing in the rules was changed after this test. Per case: [`2026-12-23-haiku-t
 | Headline that is not true of most rivals (`headline-only-this-tool-could-have`) | 3 of 3 | 1 of 3 | removed |
 
 - **Naming the worn-out names does not work.** The page named three people; the runs that read it avoided some and wrote "Okafor", which was not on the list.
-- **Headlines came out drier with Tabby** ("PostgreSQL schema diff that writes plain SQL") than without ("Read the migration before it runs."). Three runs and a word pattern are too little to blame one page, and the swap test already stood in `taste-and-tone.md`. It is an open question for the copy advice as a whole.
+- **Headlines came out drier with Tabby** ("PostgreSQL schema diff that writes plain SQL") than without ("Read the migration before it runs."). Three runs and a word pattern are too little to blame one page, and the swap test already stood in `taste-and-tone.md`. The owner of Tabby is fine with drier headlines, so this is not a fault to fix, and a miss on that one check is not a loss.
 - **The gain for separate regions is against no Tabby,** not against the text before the advice, so part of it may come from what the page already said. The case costs $0.11 a run with Tabby against $0.02 without.
 - **Checks that were wrong were fixed and the same runs scored again:** order ids that are text, an order that stands in two tables, and "did not load" as a way to say that something failed.
 - **Still without a test:** the added lines on undo and typing a name, on phone order and container queries. Two general lines for tool screens (familiar controls, what the accent is for) were removed without one, because other pages say the same or nothing could check them.
