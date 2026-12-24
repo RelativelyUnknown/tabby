@@ -6,18 +6,22 @@
 
 - `frontend/reference-library/` and `diagrams/reference-library/` (220 files, 2.5 MB). No test run ever opened one, and they gave a second opinion beside Tabby's own. What was still missing went into the existing pages in our own words: mainly print, and screens whose parts load and fail on their own. The credits stay in `THIRD_PARTY_NOTICES.md`.
 
+### Changed (where results are written)
+
+- `TESTING.md` says how to test and lists the cases. The reports per round moved to `tools/eval/results/README.md`, next to their data.
+
 ### Changed (what appears must not move the page)
 
 - `frontend/SKILL.md`: an error, result or loading line gets its room from the start, so the form does not jump. 0 of 3 forms stayed still with the advice in a page nobody opened, 3 of 3 with it here.
-- Nine evals with browser checks for the frontend and diagram advice (TESTING.md). Advice that made no difference is removed again: CSS that breaks, pictures for a phone or a slide, mail, crowded scatter plots, sample names, headlines and most of the tool-screen lines.
+- Nine evals with browser checks for the frontend and diagram advice (`tools/eval/results/README.md`). Advice that made no difference is removed again: CSS that breaks, pictures for a phone or a slide, mail, crowded scatter plots, sample names, headlines and most of the tool-screen lines.
 
 ### Changed (smaller diffs, file structure, pages that get read)
 
 - New page `architecture/file-structure.md`, for any Python project: an existing division wins; files are named after their subject; a subject becomes a folder when it needs several files; `errors.py` with one base error, and a big part's own `errors.py` that inherits from it; `models.py` for data shapes; a leading underscore for shared internal modules (`_types.py`, `_money.py`). The library and FastAPI pages point to it.
 - Core rule 6 is now "the smallest diff that is complete": it says what must be there (boundary tests, the deprecation stage, safety) and that the rest is left out.
 - `tabby/SKILL.md` first asks how big the work is. A small named change needs no page; anything larger finds its page in a table. Every page of the skill is now linked; 13 were not.
-- Measured on 80 cases (TESTING.md): 24 lines of source per task against 32 before and 35 without Tabby, with no drop in the score. Thinking tokens and price did not go down.
-- Tested where the extra thinking comes from, by leaving out parts one at a time (TESTING.md). No part can be cut to save it. The "Easy to miss" lines cause most of it and bring nearly all of the gain in hidden tests, so nothing was removed.
+- Measured on 80 cases (`tools/eval/results/README.md`): 24 lines of source per task against 32 before and 35 without Tabby, with no drop in the score. Thinking tokens and price did not go down.
+- Tested where the extra thinking comes from, by leaving out parts one at a time (`tools/eval/results/README.md`). No part can be cut to save it. The "Easy to miss" lines cause most of it and bring nearly all of the gain in hidden tests, so nothing was removed.
 - Three new evals with hidden tests that build or extend a whole project, and `tools/eval/size.py`, which measures tokens, lines and how the code is divided over files.
 - The price on the quality card included the judge. For the agent alone it is $0.012 against $0.008.
 
@@ -32,7 +36,7 @@
 - README: both score cards are redrawn with larger text and stronger contrast, from a full run on 22 December (101 cases, 3 runs each, Haiku 5.5): 0.844 without Tabby, 0.947 with. The quality card now shows source lines and test lines apart. Earlier runs (0.763 and 0.898 the same day, 0.741 and 0.840 on 10 December) used checks that only Tabby could pass or that failed correct work, so they do not compare.
 - Core rules: a refused write covers one tool and one path; look for the module before writing an algorithm; a dependency for one feature is an optional extra; a vague request gets a proposal however small the code is; reports name what must stay and what to cut, and give a warning once. Measured in TESTING.md.
 - Core rules: when a change gives the code a new outside dependency (network, clock, random), existing tests get a stand-in for it and keep their input and assertions. Before, a security fix left an existing test failing without a network in 3 of 3 runs; now the suite passes in 5 of 5, and a test that contradicts the spec is still left alone in 5 of 5. `bug-fix-starts-red` no longer fails a run that saves the fix with Write or the shell.
-- `tabby/SKILL.md`: when a page's script talks to a server, failures are said on the page, nothing is sent twice and only the newest answer shows. In 17 new evals with an unmentioned consequence (tag `unstated`) this was what both agents missed; on a case written after the rule it went from 0 of 5 to 5 of 5. TESTING.md has the table, including the ten where the plain agent does as well.
+- `tabby/SKILL.md`: when a page's script talks to a server, failures are said on the page, nothing is sent twice and only the newest answer shows. In 17 new evals with an unmentioned consequence (tag `unstated`) this was what both agents missed; on a case written after the rule it went from 0 of 5 to 5 of 5. `tools/eval/results/README.md` has the table, including the ten where the plain agent does as well.
 - Choosing a dependency: one request to PyPI's JSON API shows a package's open advisories and last release. Prompted by the unpatched vulnerabilities in orjson, a popular package that was released in October 2026.
 - Three lessons from published incidents, not measured in an eval: test a feature flag's off path (Linear, 24 March 2026) and send a job once through the real queue (PostHog, 27 April 2026), both in `testing/test-plan.md`; check a filtered list before a bulk send (Buttondown, incident 21), in `application/service-smells.md`.
 - `tools/install.py` also copies `core/`. Each skill reads the core rules first from `../core/`, and an installed copy (OpenCode, Copilot, `.claude/skills`) did not have them.
@@ -61,7 +65,7 @@
 
 ### Changed (the always-read rules, checked against the model)
 
-- Each core rule and each situation in `tabby/SKILL.md` was compared with the agent without Tabby on 25 cases, then a trimmed version with the full one on up to 37 (Haiku 5.5). The evidence per rule is in `TESTING.md`.
+- Each core rule and each situation in `tabby/SKILL.md` was compared with the agent without Tabby on 25 cases, then a trimmed version with the full one on up to 37 (Haiku 5.5). The evidence per rule is in `tools/eval/results/README.md`.
 - "What others depend on changes in stages" now says what to do when the user asks for the removal: the first stage. Before, the agent often knew the rule and dropped it "because you asked for removal" (kept the old name in 5 of 9 runs, now 11 of 12; a private helper is still simply deleted, 6 of 6).
 - Removed, because the agent did the same without them or another line says it: the "read what the decision needs" rule (it is in the skill map), the "habits that mean stop" list, "every changed line traces to the request", where to find the project's tools, prose over tables, and three situations in the skill map (cause before fix, a choice costly to reverse, several deliverables).
 - "Prefer the maintained library" and "ask before adding a dependency" contradicted each other, and the agent wrote its own HTTP client in 3 of 3 runs. It now adds a well-known library when the job clearly needs one and says so in the reply; it still asks when the library is little-known, has had no release in about a year or conflicts with a version the project needs, and when the project says to ask or to stay on the standard library.

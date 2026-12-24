@@ -158,7 +158,7 @@ Tabby does the task first and never interviews you before it. Project memory liv
 
 ## Measured effect
 
-Same agent, with and without Tabby, on Claude Haiku 5.5 (`claude plugin eval`, regex and model-judged graders, 3 runs per case, 22 December 2026). 101 of the 103 cases count. The rules changed on 23 December (smaller diffs, pages named per task, file structure); 80 cases were checked on the way but there was no new full run, see [TESTING.md](TESTING.md#smaller-diffs-file-structure-and-pages-that-get-read).
+Same agent, with and without Tabby, on Claude Haiku 5.5 (`claude plugin eval`, regex and model-judged graders, 3 runs per case, 22 December 2026). 101 of the 103 cases count. The rules changed on 23 December (smaller diffs, pages named per task, file structure); 80 cases were checked on the way but there was no new full run, see [the results](tools/eval/results/README.md#smaller-diffs-file-structure-and-pages-that-get-read).
 
 <p align="center">
   <picture>
@@ -167,7 +167,7 @@ Same agent, with and without Tabby, on Claude Haiku 5.5 (`claude plugin eval`, r
   </picture>
 </p>
 
-33 cases improved by 0.10 or more, 3 got worse and 65 stayed within 0.10; on the 52 cases that scored under 0.95 without Tabby the mean gain was 0.207. This run replaces one from earlier the same day (0.763 and 0.898): checks that only Tabby could pass no longer count, checks that failed correct work are fixed, and the sandbox no longer blocks the shell. The scores of the two runs cannot be compared, because the checks differ. Two cases are left out because the sandbox blocked a reasonable choice of the agent without Tabby; with them the gain is 0.112 instead of 0.103. The judge first sees a shortened trace, so its checks were judged again with the full evidence; before that the gain was 0.088 ([TESTING.md](TESTING.md#the-22-december-run)).
+33 cases improved by 0.10 or more, 3 got worse and 65 stayed within 0.10; on the 52 cases that scored under 0.95 without Tabby the mean gain was 0.207. This run replaces one from earlier the same day (0.763 and 0.898): checks that only Tabby could pass no longer count, checks that failed correct work are fixed, and the sandbox no longer blocks the shell. The scores of the two runs cannot be compared, because the checks differ. Two cases are left out because the sandbox blocked a reasonable choice of the agent without Tabby; with them the gain is 0.112 instead of 0.103. The judge first sees a shortened trace, so its checks were judged again with the full evidence; before that the gain was 0.088 ([the results](tools/eval/results/README.md#the-22-december-run)).
 
 The score does not capture everything. What the code itself looked like, on the 24 cases with hidden tests:
 
@@ -182,7 +182,7 @@ The code itself is about as long, with slightly more tests. The comments we samp
 
 This is one model, one suite and 3 runs per case, so differences under about 0.05 are noise.
 
-Does it think of things you did not mention? In 17 small requests with one unmentioned consequence, checked by hidden tests, the plain agent handled 10 as well as Tabby, mostly backend work. Tabby did better in 7: an old setting name that servers still use, and pages that keep quiet when a request fails. [TESTING.md](TESTING.md#does-tabby-think-of-what-nobody-said) has the table and its limits.
+Does it think of things you did not mention? In 17 small requests with one unmentioned consequence, checked by hidden tests, the plain agent handled 10 as well as Tabby, mostly backend work. Tabby did better in 7: an old setting name that servers still use, and pages that keep quiet when a request fails. [the results](tools/eval/results/README.md#does-tabby-think-of-what-nobody-said) has the table and its limits.
 
 [`experiments/simulated-sessions/`](experiments/simulated-sessions/) has whole sessions with a simulated user on two small projects: 46 of 48 outcome checks with Tabby, 40 of 48 without. The plain agent broke a phone app and a public function that others still used; the Tabby agent did not, but its replies were much longer and a session cost about three times as much.
 
