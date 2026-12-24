@@ -22,7 +22,7 @@ Checked in December 2026 on Haiku 5.5 with check 8 of [`PRINCIPLES.md`](../../..
 | Tests pin both sides of a boundary | `pricing-rule-laws` | 1 of 3 | 3 of 3 |
 | Invalid combinations impossible to build | `order-states-ship-and-cancel` | 0 of 3 | 19 of 35, weak |
 | A page's script: failures shown, sent once, newest answer wins | `filter-the-room-list`, unseen when the rule was written | 0 of 5 | 0 of 5 before the rule, 5 of 5 with it |
-| Look up, then write; effects after the commit | see the [changelog](../../../CHANGELOG.md) | 3 of 18; 2 of 12 | 12 of 12; 12 of 12 |
+| Look up, then write; effects after the commit | four cases, see [the smaller tests](#smaller-tests-before-22-december) | 3 of 18; 2 of 12 | 12 of 12; 12 of 12 |
 
 Kept without a measured gain: "What outranks brevity" and the input-security line (safety), "Claim only what you checked" (the agent was already honest about a skipped test in 3 of 3 runs), "The project's choices" (it kept the project's tools in 3 of 3), "Work within the environment" (see [the 22 December run](#the-22-december-run) for its later wording). **Untested:** "Finish what a reasonable user would assume", the shortcut comment, asking before adding a library that is little-known, rarely updated or in conflict with the project's versions, the `test-plan.md` and `unspoken-needs.md` line. The other skills (`docs`, `review`, `diagrams`, `frontend`) and the pages have not been checked this way; a page was opened in 5 of 75 of these runs.
 
@@ -194,3 +194,21 @@ What was changed in the rules, each tried with 5 new runs per version:
 | Reports: what must stay and what to cut | 5 cases, mean score and words | 0.82, 284 words | 0.82, 245 words |
 
 A first version of the report rule asked for about 100 words. It was dropped: learners lost their explanation (3 of 3 runs to 1 of 3) and assumptions went unmentioned (3 of 3 to 1 of 3).
+
+## Smaller tests before 22 December
+
+All on Haiku 5.5. Most have 3 runs per version and were scored on the cases the rules were written for, so they show that a rule works there, not how large the effect is elsewhere.
+
+| What was tested | Without Tabby | Before the change | After |
+| --- | --- | --- | --- |
+| Look up, then write, under a race (2 cases, hidden tests) | 3 of 18 | 3 of 18 | 12 of 12 |
+| Effects after the commit (2 cases, hidden tests) | 2 of 12 | 8 of 12 | 12 of 12 |
+| Seven cases for test quality, layers, states, renames (mean score) | 0.72 | 0.80 | 0.92 |
+| `quote-rules-from-docs` (42 hidden checks) | 41, 40, 36 | | 42, 42, 42 |
+| `pricing-rule-laws` (hidden checks) | 1.0, 1.0, 0.95 | | 1.0, 0.95, 1.0 |
+
+- **Broke the function on purpose to see a test fail:** 3 of 3 and 2 of 3 runs with Tabby in the two pricing cases, 0 of 3 without in both. Those runs cost 2.4 to 2.7 times as much.
+- **Fourteen traps from the pages were probed without Tabby** and only effects after the commit earned a line in the skill map. The agent already handled or named the others: exact amounts, repeated JSON keys, large ids in a browser, hidden API docs, soft delete, default managers across joins, loops that never yield or spin, clock changes, guessed timestamp units, lost updates, duplicates from a join, functions on indexed columns and globals in spawned workers.
+- **Nine cases came from the blog archives.** Without Tabby the agent already passed all but the two on a duplicate that slips past a form, so the other seven only guard against regressions.
+- **Vague page and docs requests, one run each:** 1.0 against 0.4 and 0.6 against 0.2, after the entry points were tuned on those same cases. This shows that the flow runs, nothing more.
+- **Most of the reference pages have no eval case.** What they add is not measured, and a run seldom opens one that `SKILL.md` does not name.

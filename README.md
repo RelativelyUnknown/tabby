@@ -158,7 +158,7 @@ Tabby does the task first and never interviews you before it. Project memory liv
 
 ## Measured effect
 
-Same agent, with and without Tabby, on Claude Haiku 5.5 (`claude plugin eval`, regex and model-judged graders, 3 runs per case, 22 December 2026). 101 of the 103 cases count. The rules changed on 23 December (smaller diffs, pages named per task, file structure); 80 cases were checked on the way but there was no new full run, see [the results](tools/eval/results/README.md#smaller-diffs-file-structure-and-pages-that-get-read).
+The same agent (Claude Haiku 5.5) with and without Tabby, on 101 small tasks, 3 runs each.
 
 <p align="center">
   <picture>
@@ -167,9 +167,7 @@ Same agent, with and without Tabby, on Claude Haiku 5.5 (`claude plugin eval`, r
   </picture>
 </p>
 
-33 cases improved by 0.10 or more, 3 got worse and 65 stayed within 0.10; on the 52 cases that scored under 0.95 without Tabby the mean gain was 0.207. This run replaces one from earlier the same day (0.763 and 0.898): checks that only Tabby could pass no longer count, checks that failed correct work are fixed, and the sandbox no longer blocks the shell. The scores of the two runs cannot be compared, because the checks differ. Two cases are left out because the sandbox blocked a reasonable choice of the agent without Tabby; with them the gain is 0.112 instead of 0.103. The judge first sees a shortened trace, so its checks were judged again with the full evidence; before that the gain was 0.088 ([the results](tools/eval/results/README.md#the-22-december-run)).
-
-The score does not capture everything. What the code itself looked like, on the 24 cases with hidden tests:
+What the code looked like, on the 24 tasks with hidden tests:
 
 <p align="center">
   <picture>
@@ -178,20 +176,16 @@ The score does not capture everything. What the code itself looked like, on the 
   </picture>
 </p>
 
-The code itself is about as long, with slightly more tests. The comments we sampled mostly give a reason or the sum behind an expected value, but whether every extra test earns its place was not measured.
+- **Where it helps:** unasked consequences such as an old setting name that servers still use, or a page that keeps quiet when a request fails. On plain backend tasks the agent alone is often just as good.
+- **What it costs:** about half as much again per task, and more turns.
+- **How sure this is:** one model and one set of tasks, written by the makers of Tabby. Differences under 0.05 are noise.
 
-This is one model, one suite and 3 runs per case, so differences under about 0.05 are noise.
-
-Does it think of things you did not mention? In 17 small requests with one unmentioned consequence, checked by hidden tests, the plain agent handled 10 as well as Tabby, mostly backend work. Tabby did better in 7: an old setting name that servers still use, and pages that keep quiet when a request fails. The [results page](tools/eval/results/README.md#does-tabby-think-of-what-nobody-said) has the table and its limits.
-
-[`experiments/simulated-sessions/`](experiments/simulated-sessions/) has whole sessions with a simulated user on two small projects: 46 of 48 outcome checks with Tabby, 40 of 48 without. The plain agent broke a phone app and a public function that others still used; the Tabby agent did not, but its replies were much longer and a session cost about three times as much.
-
-Another hands-on check is in [`experiments/io-uring-comparison/`](experiments/io-uring-comparison/): the same vague request to an agent with and without Tabby, building a Rust and io_uring library for Python. One run each, so it shows what the difference looks like in practice, not how large it is: the Tabby run came with more tests, a fallback and up-to-date docs and took more steps to get there, while the plain run happened to land on a faster design for 1 MB files. The folder has the prompts, the benchmark script and the notes on how I, Claude, may have skewed it, so you can rerun it.
+The [results page](tools/eval/results/README.md) has every round, with the cases where Tabby did worse. Two hands-on comparisons are in [`experiments/`](experiments/): [whole sessions with a simulated user](experiments/simulated-sessions/) and [one Rust and io_uring library built twice](experiments/io-uring-comparison/).
 
 <details>
 <summary><strong>Re-run it yourself</strong></summary>
 
-How to re-run the evals, read the summary and run the ablation arms is in [TESTING.md](TESTING.md). Check the eval environment first: the sandbox needs pytest and the fixtures' packages installed, or every score measures that handicap. All cases, grouped by what they check, are in the [case catalogue](TESTING.md#case-catalogue).
+How to re-run the evals, read the summary and run the ablation arms is in [TESTING.md](TESTING.md). All cases, grouped by what they check, are in the [case catalogue](TESTING.md#case-catalogue).
 
 </details>
 
