@@ -1,6 +1,33 @@
 # What the evals showed
 
-Results by round, newest first, with the CSV files beside this page. The published score is that of [the 22 December run](#the-22-december-run). How to run the evals is in [TESTING.md](../../../TESTING.md); what changed in Tabby is in the [changelog](../../../CHANGELOG.md).
+Results by round, newest first, with the CSV files beside this page. The published score is that of [the 24 December run](#the-24-december-run). How to run the evals is in [TESTING.md](../../../TESTING.md); what changed in Tabby is in the [changelog](../../../CHANGELOG.md).
+
+## The 24 December run
+
+The published score. The same 101 cases and settings as the second run on 22 December, with the rules as they were on 24 December. Rules and checks were frozen before the run and not changed afterwards.
+
+| | Without | With | Gain (95% interval) | Better, same, worse |
+| --- | --- | --- | --- | --- |
+| **Published**, judged twice | 0.841 | 0.948 | +0.107 (0.065 to 0.151) | 31, 67, 3 |
+| Before the second judging | 0.837 | 0.942 | +0.104 (0.064 to 0.148) | 32, 64, 5 |
+| 22 December, for comparison | 0.844 | 0.947 | +0.103 (0.068 to 0.143) | 33, 65, 3 |
+
+On the 24 cases with hidden tests:
+
+| | Without | With | With, 22 December |
+| --- | --- | --- | --- |
+| Hidden tests passed | 91.9% | 99.9% | 99.9% |
+| Lines of source added | 34 | 26 | 32 |
+| Lines of tests added | 69 | 68 | 74 |
+| Comment lines added | 2.7 | 1.9 | 2.9 |
+
+Per case: [`2026-12-24-haiku-101cases.csv`](2026-12-24-haiku-101cases.csv). The run cost $31.52 and the second judging $1.23. The agent alone, over all cases: $0.014 a run with Tabby, $0.0075 without.
+
+- **The overall score did not move.** The rules of 23 and 24 December made the code shorter, not the score higher. A difference of 0.001 is noise.
+- **Worse with Tabby:** `timeout-is-not-the-fix` (-0.33, one run of three raised the timeout as asked and did not look for the cause), `fake-needs-contract-test` (-0.22, two runs did not run the same tests against the fake and the real gateway) and `concise-loops-stay-readable` (-0.14, one run wrote a function that is hard to read at once). We read these runs: the verdicts are right.
+- **The first two scored better on 22 December,** by 0.21 and 0.18. With three runs that can be chance, or the price of asking for smaller diffs. It has not been tested.
+- **Three runs did not finish** and count with the score they got: one with Tabby and one without hit the turn limit, one with Tabby hit the time limit.
+- **The second judging** changed 40 of the verdicts: with Tabby 12 to a pass and 6 to a fail, without 12 and 10. No call failed.
 
 ## Evidence for each always-read rule
 
@@ -157,11 +184,11 @@ What this shows, and what it does not:
 
 ## The 22 December run
 
-Two full runs were made that day on Haiku 5.5, 3 runs with and without per case. The second one is the published score. It uses the current rules, the checks as described under [What a check may ask](../../../TESTING.md#what-a-check-may-ask), and a sandbox in which the shell can write to the project.
+Two full runs were made that day on Haiku 5.5, 3 runs with and without per case. The second one was the published score until [24 December](#the-24-december-run). It uses the rules of that day, the checks as described under [What a check may ask](../../../TESTING.md#what-a-check-may-ask), and a sandbox in which the shell can write to the project.
 
 | | Cases | Without | With | Gain (95% interval) | Better, same, worse |
 | --- | --- | --- | --- | --- | --- |
-| **Published** | 101 | 0.844 | 0.947 | +0.103 (0.068 to 0.143) | 33, 65, 3 |
+| **Second run** | 101 | 0.844 | 0.947 | +0.103 (0.068 to 0.143) | 33, 65, 3 |
 | With the two cases left out | 103 | 0.834 | 0.946 | +0.112 (0.075 to 0.154) | 35, 65, 3 |
 | Before the second judging | 101 | 0.844 | 0.932 | +0.088 (0.052 to 0.129) | 31, 62, 8 |
 
@@ -176,7 +203,7 @@ Per case: [`2026-12-22-haiku-101cases-fair-checks.csv`](2026-12-22-haiku-101case
 
 ### The first run that day
 
-103 cases, 0.763 without and 0.898 with, per case in [`2026-12-22-haiku-103cases-rejudged.csv`](2026-12-22-haiku-103cases-rejudged.csv). Its checks and sandbox had the flaws below, so do not compare its scores with the published ones.
+103 cases, 0.763 without and 0.898 with, per case in [`2026-12-22-haiku-103cases-rejudged.csv`](2026-12-22-haiku-103cases-rejudged.csv). Its checks and sandbox had the flaws below, so do not compare its scores with the later ones.
 
 - **The judge had not seen the edits.** With `CLAUDE_CODE_INCLUDE_PARTIAL_MESSAGES` set, as in Claude Code's cloud sessions, traces fill with streaming fragments and the harness drops the middle of the trace. In 803 of 807 checks with `focus: trace` the judge saw none of the edits. `run.py` now removes that variable, and `rejudge.py` judged those checks again with everything the agent did: 80 verdicts changed, 61 of them to a pass, about evenly over both arms, and the gain went from 0.126 to 0.135. Earlier runs made in such a session have the same flaw.
 - **Runs that gave up.** The projects were under `/tmp`, where the sandbox refuses every write from the shell, while Edit and Write work. Seven runs with Tabby and at least three without tried another folder, were refused, and reported that nothing could be written. That explains `animation-self-contained-html` (-0.58), `three-pages`, `de-rerunnable-load` and `dry-run-flag-stays-small`.

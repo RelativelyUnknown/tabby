@@ -15,10 +15,10 @@
 const QUALITY = {
   cases: 24, runs: 72,
   rows: [ // label, with, without, format, verdict ("better" or "" for a plain count)
-    ["Hidden tests passed", 99.9, 94.8, (v) => v.toFixed(1) + "%", "better"],
-    ["Lines of source code added", 31.8, 34.9, (v) => v.toFixed(0), "about the same"],
-    ["Lines of tests added", 74.0, 68.6, (v) => v.toFixed(0), "more tests"],
-    ["Comment lines added", 2.9, 3.1, (v) => v.toFixed(1), "about the same"],
+    ["Hidden tests passed", 99.9, 91.9, (v) => v.toFixed(1) + "%", "better"],
+    ["Lines of source code added", 25.5, 33.9, (v) => v.toFixed(0), "fewer lines"],
+    ["Lines of tests added", 67.5, 68.5, (v) => v.toFixed(0), "about the same"],
+    ["Comment lines added", 1.9, 2.7, (v) => v.toFixed(1), "fewer comments"],
   ],
   cost: ["$0.012", "$0.008"], turns: ["11", "8"],
 };

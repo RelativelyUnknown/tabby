@@ -158,12 +158,12 @@ Tabby does the task first and never interviews you before it. Project memory liv
 
 ## Measured effect
 
-The same agent (Claude Haiku 5.5) with and without Tabby, on 101 small tasks, 3 runs each.
+The same agent (Claude Haiku 5.5) with and without Tabby, on 101 small tasks, 3 runs each, 24 December 2026.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/tabby-effect-dark.webp">
-    <img src="assets/tabby-effect-light.webp" width="760" alt="Mean score over 101 cases: 0.844 without Tabby, 0.947 with Tabby. 33 cases better, 65 about the same, 3 worse.">
+    <img src="assets/tabby-effect-light.webp" width="760" alt="Mean score over 101 cases: 0.841 without Tabby, 0.948 with Tabby. 31 cases better, 67 about the same, 3 worse.">
   </picture>
 </p>
 
@@ -172,12 +172,12 @@ What the code looked like, on the 24 tasks with hidden tests:
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/tabby-quality-dark.webp">
-    <img src="assets/tabby-quality-light.webp" width="760" alt="Code quality on 24 cases, 72 runs each way, average per run. With Tabby against without: hidden tests passed 99.9% against 94.8%; lines of source code added 32 against 35; lines of tests added 74 against 69; comment lines added 2.9 against 3.1. Price per run for the agent alone $0.012 against $0.008, 11 against 8 turns.">
+    <img src="assets/tabby-quality-light.webp" width="760" alt="Code quality on 24 cases, 72 runs each way, average per run. With Tabby against without: hidden tests passed 99.9% against 91.9%; lines of source code added 26 against 34; lines of tests added 68 against 69; comment lines added 1.9 against 2.7. Price per run for the agent alone $0.012 against $0.008, 11 against 8 turns.">
   </picture>
 </p>
 
 - **Where it helps:** unasked consequences such as an old setting name that servers still use, or a page that keeps quiet when a request fails. On plain backend tasks the agent alone is often just as good.
-- **What it costs:** about half as much again per task, and more turns.
+- **What it costs:** nearly twice as much per task ($0.014 against $0.008) and 12 turns against 8.
 - **How sure this is:** one model and one set of tasks, written by the makers of Tabby. Differences under 0.05 are noise.
 
 The [results page](tools/eval/results/README.md) has every round, with the cases where Tabby did worse. Two hands-on comparisons are in [`experiments/`](experiments/): [whole sessions with a simulated user](experiments/simulated-sessions/) and [one Rust and io_uring library built twice](experiments/io-uring-comparison/).
