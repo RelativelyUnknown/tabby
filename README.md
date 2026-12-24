@@ -182,7 +182,7 @@ The code itself is about as long, with slightly more tests. The comments we samp
 
 This is one model, one suite and 3 runs per case, so differences under about 0.05 are noise.
 
-Does it think of things you did not mention? In 17 small requests with one unmentioned consequence, checked by hidden tests, the plain agent handled 10 as well as Tabby, mostly backend work. Tabby did better in 7: an old setting name that servers still use, and pages that keep quiet when a request fails. [the results](tools/eval/results/README.md#does-tabby-think-of-what-nobody-said) has the table and its limits.
+Does it think of things you did not mention? In 17 small requests with one unmentioned consequence, checked by hidden tests, the plain agent handled 10 as well as Tabby, mostly backend work. Tabby did better in 7: an old setting name that servers still use, and pages that keep quiet when a request fails. The [results page](tools/eval/results/README.md#does-tabby-think-of-what-nobody-said) has the table and its limits.
 
 [`experiments/simulated-sessions/`](experiments/simulated-sessions/) has whole sessions with a simulated user on two small projects: 46 of 48 outcome checks with Tabby, 40 of 48 without. The plain agent broke a phone app and a public function that others still used; the Tabby agent did not, but its replies were much longer and a session cost about three times as much.
 
