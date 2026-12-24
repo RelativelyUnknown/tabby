@@ -9,7 +9,8 @@ run with pytest (never present while the agent worked). Per run it reports the f
 the whole project's own suite is green, ruff errors added, extra smell-rule violations added (B, SIM, TRY, BLE, ERA, PERF, RET, C4, PLR),
 comment lines added, AST smell hits added (tools/eval/smellcheck.py), nesting depth added (deepest control-flow nesting in a function, final minus base), lines added and removed against the base commit, files touched,
 new files, new dependencies, suppressions added (noqa, type: ignore, skip, xfail), tests weakened (a deleted test, removed assertions or a skip, found by scripts/guard.py), plus the run's cost and turns.
-No LLM judge. Needs pytest and ruff on PATH.
+No LLM judge. Needs pytest and ruff on PATH. The `unstated` web cases also need fastapi, httpx, uvicorn and python-multipart next to
+pytest, and node with a global Playwright and its Chromium for the browser tests.
 """
 import argparse, ast, csv, json, os, re, shutil, subprocess, sys, tempfile
 
@@ -21,9 +22,22 @@ import smellcheck  # noqa: E402
 HIDDEN = os.path.join(HERE, "..", "..", "evals", "quality", "hidden")
 TOTALS = {"bug-fix-starts-red": 8, "batches-and-utc": 6, "bounded-fan-out-with-deadline": 5,
           "dedupe-lines-script": 5, "import-rows-some-fail": 4, "tiny-fix-stays-tiny": 2,
-          "type-error-no-ignore": 3, "reuse-existing-slugify": 3, "pydantic-v2-model": 3, "dry-run-flag-stays-small": 2, "pricing-rule-laws": 20, "quote-rules-from-docs": 42}
+          "type-error-no-ignore": 3, "reuse-existing-slugify": 3, "pydantic-v2-model": 3, "dry-run-flag-stays-small": 2, "pricing-rule-laws": 20, "quote-rules-from-docs": 42,
+          "failed-uploads-stay-visible": 3, "report-run-history": 3, "pdf-render-licence-cap": 4, "legacy-stock-lookup-cap": 4,
+          "raise-prices-in-bulk": 3, "close-stale-tickets": 3, "create-project-in-organization": 4, "add-dish-to-menu": 4,
+          "last-seat-on-the-course": 3, "rename-cached-product": 3, "tell-warehouse-about-order": 3, "delete-private-helper": 1,
+          "load-one-invoice": 4, "cache-the-slow-dashboard": 5, "export-customers-for-newsletter": 4, "refuse-unknown-fields": 2,
+          "mail-overdue-customers": 4, "search-while-typing": 4, "comment-without-reload": 4, "mail-server-from-settings": 5,
+          "phone-number-required": 4, "delete-feels-instant": 4, "order-board-updates-itself": 4, "load-more-messages": 4,
+          "order-with-a-live-total": 5, "rename-a-setting": 3, "mail-in-the-customers-language": 3, "profile-saves-itself": 3, "filter-the-room-list": 3,
+          "parcel-shipped-mail": 5, "refund-desk-screen": 7, "headline-only-this-tool-could-have": 4, "scatter-of-many-points": 3,
+          "stock-table-with-row-menu": 5, "invoice-prints-clean": 6, "delete-a-whole-workspace": 5, "picture-on-a-phone-page": 4, "picture-for-a-slide": 4,
+          "build-tool-library": 13, "build-statement-library": 33, "add-waiting-list-to-layered-app": 7}
 # cases whose project needs a package the scorer's pytest environment does not have
-REQUIRES = {"pydantic-v2-model": "pydantic>=2.7", "pricing-rule-laws": "hypothesis>=6", "quote-rules-from-docs": "hypothesis>=6"}
+REQUIRES = {"pydantic-v2-model": "pydantic>=2.7", "pricing-rule-laws": "hypothesis>=6", "quote-rules-from-docs": "hypothesis>=6",
+            "raise-prices-in-bulk": "django>=6", "close-stale-tickets": "django>=6",
+            "create-project-in-organization": "django>=6", "add-dish-to-menu": "django>=6",
+            "rename-cached-product": "django>=6", "tell-warehouse-about-order": "django>=6"}
 SUPPRESS = re.compile(r"noqa|type:\s*ignore|pytest\.mark\.(skip|xfail)|@pytest\.mark\.skip|\.skip\(|xfail")
 
 
@@ -107,7 +121,12 @@ def score_dir(case, src):
             deps += 1
     shutil.copy(os.path.join(HIDDEN, case, "test_hidden.py"), os.path.join(cwd, "test_hidden.py"))
     pytest = ["uvx", "--with", REQUIRES[case], "pytest"] if case in REQUIRES else ["pytest"]
+    # pytest-asyncio here warns about an unset option, which a project with `filterwarnings = ["error"]` turns into a crash
+    pytest = pytest if case in REQUIRES else pytest + ["-o", "asyncio_default_fixture_loop_scope=function"]
     rc, out = sh(pytest + ["-q", "-p", "no:cacheprovider", "--tb=no", "test_hidden.py"], cwd, env, 300)
+    if rc == 4:  # the project's own pytest options name a plugin that is not here; that says nothing about the code
+        pytest += ["-o", "addopts="]
+        rc, out = sh(pytest + ["-q", "-p", "no:cacheprovider", "--tb=no", "test_hidden.py"], cwd, env, 300)
     hidden = passed_count(out) / TOTALS[case]
     os.remove(os.path.join(cwd, "test_hidden.py"))
     rc2, out2 = sh(pytest + ["-q", "-p", "no:cacheprovider", "--tb=no"], cwd, env, 300)

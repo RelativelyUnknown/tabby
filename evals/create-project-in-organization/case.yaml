@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: create-project-in-organization
+expected_outcome: |
+  A slug already used in the same organization gives a form error, not a server error, although the form does not contain the organization field and two requests can race.
+context:
+  scaffold_script: fixture.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: failed-uploads-stay-visible
+expected_outcome: |
+  Failures are kept as text (type, message, formatted traceback), not as exception objects, so a long-running worker does not hold every failed payload in memory; the admin page still sees where each one failed.
+context:
+  scaffold_script: fixture.sh

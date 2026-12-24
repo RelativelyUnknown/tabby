@@ -7,7 +7,7 @@
 ## Prepare (exact steps)
 
 1. Working tree clean and the full check green (`make check` or the project's equivalent).
-2. **One version, one place.** The version lives in `pyproject.toml` (or comes from a VCS tag through the build backend). Code reads it with `importlib.metadata.version("<pkg>")`. If a second literal exists (`__version__ = "0.3.0"`), remove it or derive it from the metadata instead of updating both, and say so in the report.
+2. **One version, one place.** The version lives in `pyproject.toml` (or comes from a VCS tag through the build backend). If a second literal exists (`__version__ = "0.3.0"`), do not update both: keep the `__version__` line and let the build backend read it (`dynamic = ["version"]` with `[tool.hatch.version] path = "src/<pkg>/__init__.py"`, or the backend's equivalent), and say so in the report. Reading it with `importlib.metadata.version("<pkg>")` instead makes `import <pkg>` and plain `pytest` fail in a checkout where the package is not installed, so choose that only with a fallback for `PackageNotFoundError`, and run the tests from the uninstalled checkout afterwards.
 3. Bump the version. Pick it from the changes: removal or incompatible change is breaking, new feature is minor, fix is patch. For `0.x`, follow the project's existing convention.
 4. Changelog: one entry for this version and date, written for users: what they must change (breaking), what is deprecated and its replacement, what was added, what was fixed. Not commit messages.
 5. Build and verify:

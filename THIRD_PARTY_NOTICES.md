@@ -6,7 +6,7 @@ The material comes in four kinds, ordered by how much each one binds us:
 
 1. **Files shipped with the package.** Two fonts and an icon set. Their licences travel with them, in the folders named below.
 2. **Text adapted from another project.** One source, wshobson/agents. Its copyright line is repeated here, and the MIT licence requires that notice to stay with any copy of the adapted pages.
-3. **Bundled data and verbatim copies.** Tables and text files taken from other projects, each with its licence beside it (sections 6 and 7).
+3. **Bundled data.** Tables taken from other projects, each with its licence beside it (section 6).
 4. **Ideas only.** Everything else. Each idea was restated in Tabby's own words for Python (and Rust, C, C++ and Zig behind it); no text, example, image or code was copied. The sources are listed as credit, not because a licence asks for it.
 
 Section 5 is not a kind of material: it lists the tools used to build and check the package. None of them is a dependency of Tabby or ships in it.
@@ -20,8 +20,7 @@ Section 5 is not a kind of material: it lists the tools used to build and check 
 | Shipped | Tabler Icons (outline set) | MIT | `diagrams/assets/icons/` |
 | Adapted text | wshobson/agents, python-development plugin | MIT | thirteen pages under `tabby/development/` |
 | Data | ui-ux-pro-max tables; Hallmark theme headers; MetBrewer and lisa palettes; Wada combinations | MIT, MIT, CC0 and MIT, MIT | `frontend/assets/` (section 6) |
-| Verbatim copies | taste-skill, Hallmark, impeccable, diagram-design | MIT, MIT, Apache-2.0, MIT | `frontend/reference-library/`, `diagrams/reference-library/` (section 7) |
-| Ideas | many repositories, guides and talks | various | the pages named in sections 3, 4 and 8 |
+| Ideas | many repositories, guides and talks | various | the pages named in sections 3, 4 and 7 |
 
 ## 1. Shipped with the package
 
@@ -109,7 +108,7 @@ Each entry says what idea was taken and where it went. Licences are as the repos
 - **blader/humanizer** and **hardikpandya/stop-slop** (MIT), and Wikipedia's "Signs of AI writing" (CC BY-SA): the idea of a short pattern list used as an audit, with facts checked after the rewrite, in `docs/voice-and-style.md` and `docs/scripts/prose_check.py` (own code and list). **Vale** (MIT): the model for a prose linter; not a dependency. **PEP 257**: the docstring rule.
 - **GitHub spec-kit `clarify`** and **obra/superpowers brainstorming** (both believed MIT, licences not re-read), **mattpocock/skills** (MIT) and **Google Stitch**: the propose-first interview (at most three questions, a recommended answer each, restate and get a yes, variants of one axis) in `tabby/references/ask.md`, `frontend/interfaces/concept.md` and `docs/brief.md`. **Google's technical-writing course** (CC BY 4.0): the audience, outcome and scope-and-non-scope checklist behind the five document questions. **GitLab docs** (CC BY-SA 4.0), **MDN** (CC BY-SA): the rules on "there is/are", directional link text, heading levels and the list of generated-docs failures, paraphrased with no text copied. **MADR** and **Keep a Changelog** (MIT): page shapes, own wording.
 - The directions in `frontend/interfaces/concept.md`: numbers marked (s) are facts read from IBM Carbon, GitHub Primer, Tufte CSS (MIT) and the GOV.UK Design System (values only, not identity or its font); the rest are this package's own starting points, with no source catalogue. Font licences (OFL-1.1) were read from Fontsource pages; ET Book is MIT. **Impeccable** (Apache-2.0) `shape` and `init`, and **mattpocock/skills** `grilling` (rounds over the decisions whose prerequisites are settled, a recommended answer each): the shape of the interview in `tabby/references/ask.md`. **Orwell**, "Politics and the English Language": the consensus rules in `docs/voice-and-style.md`, paraphrased.
-- **Ponytail** (MIT, DietrichGebert/ponytail): the closing "skipped or unchecked" line in core rule 14, and the reuse ladder and never-cut list in rules 5 and 11.
+- **Ponytail** (MIT, DietrichGebert/ponytail): the closing "skipped or unchecked" line in the core rule on reports, and the never-cut list in "What outranks brevity"; the reuse ladder in `tabby/development/code/minimalism-reuse-names.md`.
 
 ### Process ideas used for this package's own pages
 
@@ -166,18 +165,7 @@ Versions are the ones the quoted output came from. The GitHub Actions behaviour,
 
 Not bundled: MoMAColors, the other ui-ux-pro-max tables (styles, icons, motion presets, other stacks), icon sets, photo libraries and the sources' JavaScript tools.
 
-## 7. Verbatim copies
-
-Text files with a one-line source-material banner added, and with pages that only run the source's own tooling removed (see each folder's README), read on demand and never loaded by a task. Each folder holds its source's licence. Entry files are renamed `ORIGINAL-SKILL.md` so no tool mistakes them for skills of this plugin. Images, scripts and asset kits are not copied.
-
-| Source | Licence | Where | Files |
-| --- | --- | --- | --- |
-| Leonxlnx/taste-skill | MIT | `frontend/reference-library/taste-skill/` | the `references/` pages |
-| Nutlope/hallmark | MIT | `frontend/reference-library/hallmark/` | the `references/` pages, 50 themes and 21 page shapes, and the theme index |
-| pbakaus/impeccable | Apache-2.0, with its `NOTICE.md` | `frontend/reference-library/impeccable/` | the `reference/` pages |
-| cathrynlavery/diagram-design | MIT | `diagrams/reference-library/diagram-design/` | the type, primitive, style and pattern guides |
-
-## 8. Ideas from design, writing and diagram sources
+## 7. Ideas from design, writing and diagram sources
 
 Restated in Tabby's words; no text, example or code copied unless a row says so.
 
@@ -199,11 +187,15 @@ Restated in Tabby's words; no text, example or code copied unless a row says so.
 | Simon Brown (C4), Okabe and Ito (colour universal design), Claus Wilke *Fundamentals of Data Visualization*, Tufte, Storytelling with Data, Rougier and others *Ten Simple Rules for Better Figures* (CC0), Fowler (UML as sketch), Financial Times Visual Vocabulary, IBM Carbon palettes | various | diagram notation, colour-blind-safe palette, chart-form and clarity rules | `diagrams/diagrams/canon.md`, `tabby/references/color-and-character.md` |
 | Orwell, Strunk (1918), Google developer style guide (CC BY 4.0), Microsoft Writing Style Guide, Diátaxis (CC BY-SA 4.0) | various | plain-writing rules and the page-type test | `docs/voice-and-style.md`, `docs/page-types.md` |
 | Cosmic Python (CC BY-NC-ND), *Software Engineering at Google* (CC BY-NC-ND 4.0), Google eng-practices, Sandi Metz *The Wrong Abstraction*, Fowler's refactoring catalog, the Pragmatic Programmer, the Grug Brained Developer | various | review standard, small changes, abstraction and smell vocabulary | `review/changes/self-review.md`, `tabby/development/code/code-smells.md`, `testing/test-smells.md` |
+| Octri engineering blog and guides (octri.dev/blog, octri.dev/learn), read December 2026 | copyright the site | what stored exceptions keep alive, ready awaits that starve the event loop, work that outlives its timeout, CPU quota against visible CPUs, JSON integers and repeated keys across languages, shadowed names, FastAPI schema URLs and operation ids; restated, and rerun on Python 3.13 (the effect of throttling on job times was not) | `tabby/development/code/`, `tabby/development/application/`, `review/bug-hunt.md` |
+| Articles found through Python Weekly issues 764 to 775 (pythonweekly.com): Timofei Ivankov (blocking calls in asyncio), Tim Schilling (Django unique constraints), Johnny Metz (Django bulk operations, caching), Code With Stein (soft delete), Robert Alexander (UUIDv7), Astral (supply-chain attacks), SafeDep (a `.pth` compromise), py-code.org (removed modules), Vladimir Korobkov (autospec cost), Richard Yen (a client-bound benchmark) | copyright the authors | one or two mechanisms each, restated and rerun, except the client-bound benchmark and the cache-on-commit rule, which are taken from the articles | `tabby/development/`, `review/` |
+| Blog archives read in December 2026: Tim Schilling (limits and concurrent edits), Johnny Metz (managers, date lookups, duplicates), Haki Benita (row locks with joins, get or create, foreign keys, concurrency), Arie Bovenberg (datetime pitfalls, Pydantic timestamps), Seth Larson (deprecation warnings), Itamar Turner-Trauring (multiprocessing, memory in calls, Pydantic and JSON), Octri (streaming failures) | copyright the authors | one or two mechanisms each, restated; the database ones rerun with concurrent sessions on PostgreSQL 16, the rest on Python 3.13 and 3.14; the streaming advice and the `CONCURRENTLY` advice were not rerun | `tabby/development/` |
+| Memory write-ups: Mistral AI (a leak outside the heap), BetterUp (RSS growth with a flat Python heap), Sheikh Ahnaf Hasan (a Redis outage and a loop with no backoff) | copyright the authors | which tool sees which memory, reproducing the right kind of outage, backing off in consumer loops; only the `tracemalloc` limit was rerun | `tabby/development/workflow/debugging.md`, `retries-timeouts-circuit-breakers.md` |
 | Sanzo Wada, *Haishoku Soukan* (1933 to 1934), Seigensha reissue | in copyright | Wada's preface and essay on composition, quality, material and quantity, restated | `tabby/references/color-and-character.md` |
 
 Second-hand material is marked on its page (the CodeAesthetic and ArjanCodes items come from third-party summaries and an example repository, so details may differ from the videos). Where a source claim was wrong or could not be confirmed by running it, it was left out; where a source and a run disagreed, the run won. Claims that were run are marked "checked" on their pages.
 
-## 9. Sources considered and not used
+## 8. Sources considered and not used
 
 - softaworks/agent-toolkit `writing-clearly-and-concisely` (MIT) and wshobson `python-anti-patterns`: already covered by existing pages.
 - vercel-labs/agent-skills (no licence file): one-rule-per-file layout not adopted.

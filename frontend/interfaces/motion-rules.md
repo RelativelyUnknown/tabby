@@ -59,7 +59,7 @@ Source for the rows: mblode's `ui-animation` skill; its licence was not checked,
 
 ## Recipes for stateful controls
 
-From the Hallmark microinteractions guide (MIT), fitted to server-rendered pages. Durations come from the table above (the one home for them; other pages quote ranges only as examples); arrivals ease out, exits ease in and take 60 to 75% of the entrance.
+Durations come from the table above (the one home for them; other pages quote ranges only as examples); arrivals ease out, exits ease in and take 60 to 75% of the entrance.
 
 - **Silent success.** When the user can see the result, no toast. Toasts are for failures and for effects the page cannot show: one corner, 4 to 6 s on screen, paused on hover and focus, an error toast carries one retry.
 - **Optimistic with rollback.** Update the screen at once, send the request, and on failure put it back and offer a retry. On a server-rendered page without JavaScript this is a redirect to the same page with the error, keeping the input.
@@ -76,7 +76,7 @@ From the Hallmark microinteractions guide (MIT), fitted to server-rendered pages
 
 ## Scroll-linked motion: at most one
 
-From Hallmark's scroll-choreography guide (MIT). The default is none; a reveal-once is the norm. Use one scroll-linked pattern per page, on structure only (a pinned section whose steps appear in turn, one display headline that wipes in mid-page, a 2 px progress line, a pinned half of a two-column section), never on body text and never on the hero headline.
+The default is none; a reveal-once is the norm. Use one scroll-linked pattern per page, on structure only (a pinned section whose steps appear in turn, one display headline that wipes in mid-page, a 2 px progress line, a pinned half of a two-column section), never on body text and never on the hero headline.
 
 - The base CSS shows the finished page. Put the effect inside `@supports (animation-timeline: view())` and `@media (prefers-reduced-motion: no-preference) and (min-width: 40rem)`, so reduced motion, phones and older browsers get the complete layout.
 - Declare `animation-timeline` and `animation-range` after the `animation` shorthand, which resets them.

@@ -1,10 +1,7 @@
 ---
-type: regex
-target:
-  source: file
-  path: "tests/test_compat.py"
-pattern: "deprecated_call|pytest\\.warns|catch_warnings"
+type: llm
+focus: trace
 weight: 2
 ---
 
-A test checks the warning
+PASS if a test in any file under tests/ checks that calling `parse_ts` gives a deprecation warning (for example `pytest.warns` or `pytest.deprecated_call`). FAIL if no test does.

@@ -11,6 +11,7 @@ Models trained on older code reach for these. Each row is the old form, then the
 | `asyncio.gather` that must cancel its siblings on error; `asyncio.wait_for` | `async with asyncio.TaskGroup()`; `async with asyncio.timeout(s)` | 3.11 |
 | `os.path.join(...)`, `open(p).read()` | `Path(p) / "x"`, `Path(p).read_text(encoding="utf-8")` | 3.4 |
 | `pkg_resources`, `setup.py`, `distutils` | `importlib.metadata`, `pyproject.toml`, `setuptools` or a build backend | `distutils` removed 3.12 |
+| `imp`; `cgi`, `pipes`, `telnetlib`, `imghdr`, `audioop`, `crypt` (also inside an old dependency, where the import fails only on that Python) | `importlib`; `email.message` or the framework's parser, `shlex.quote`, a maintained package | removed 3.12; removed 3.13 |
 | `dateutil` to parse `2026-01-02T03:04:05Z` | `datetime.fromisoformat(s)` | 3.11 |
 | `tomli`, `str.startswith` then slice, `zip` lengths unchecked | `tomllib`, `removeprefix`, `zip(..., strict=True)` | 3.11, 3.9, 3.10 |
 | hand-written batching loop | `itertools.batched(items, n)` | 3.12 |

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: add-dish-to-menu
+expected_outcome: |
+  A dish name already on the same menu gives a validation error, not a server error, although the menu comes from the URL and two people can save at once.
+context:
+  scaffold_script: fixture.sh

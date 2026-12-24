@@ -10,6 +10,9 @@ arm of OTHER_DIR on the cases valid in both (an A/B of two plugin versions). Cas
 """
 import json, glob, os, sys, random, statistics as st, csv
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import size  # noqa: E402
+
 
 CEILING = 0.95
 
@@ -100,6 +103,10 @@ def main(argv):
         print(f"paired over {len(paired)} valid cases: with {mw:.3f}, without {mo:.3f} (delta {mw-mo:+.3f}); "
               f"improve {imp}, worse {wor}, tie {len(paired)-imp-wor}; turns {pct(tw,to):+.0f}%, cost {pct(cw,co):+.0f}%")
         print(f"cost-adjusted (score per cent of cost per run): with {mw/(cw*100):.1f}, without {mo/(co*100):.1f}")
+        measured = [c for n, c in ok.items() if all(r.get("size") for a in ("with", "without") for r in arm(c, a)) and arm(c, "with") and arm(c, "without")]
+        if measured:  # the score cannot see a run that got longer or left more code; these can
+            both = {k: [st.mean(size.mean(arm(c, a), k) or 0 for c in measured) for a in ("with", "without")] for k in ("output", "thinking", "source", "tests", "agentUsd")}
+            print(f"size over {len(measured)} cases, with against without: " + "; ".join(f"{k} {a:.4f} / {b:.4f}" if k == "agentUsd" else f"{k} {a:.0f} / {b:.0f}" for k, (a, b) in both.items()) + ". agentUsd leaves the judge out")
         head = [(n, w, o) for n, w, o in paired if o["score"] < CEILING]
         ceil = [n for n, w, o in paired if o["score"] >= CEILING]
         deltas = [w["score"] - o["score"] for _, w, o in head]

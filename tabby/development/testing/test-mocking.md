@@ -46,6 +46,7 @@ A boundary is code you do not own or cannot run in a test: network, clock, rando
 
 - Patch the name where it is looked up, not where it is defined: `monkeypatch.setattr("pkg.client.httpx.get", fake)`.
 - Keep mocks honest with `create_autospec(real_function)` or `mock.patch(..., autospec=True)`. A bare `Mock()` accepts any call, so the test passes when the signature changes.
+- `create_autospec` on a large class walks all of it (137 ms for `redis.Redis` here, against 3 ms to reset it). If a profile of the suite shows it, build it once in a module-scoped fixture and clear it per test with `reset_mock(return_value=True, side_effect=True)`; plain `reset_mock()` keeps configured return values, and attributes assigned directly survive both, so one test leaks into the next.
 - Assert on the result the unit produces. `fake.assert_called_once_with(...)` alone checks the implementation, not the behavior; use it only when the call is the behavior (for example, a notification that must be sent).
 - Prefer a design that needs no patching: pass the dependency in (`def fetch(url, *, client)`), then pass a stub in the test.
 

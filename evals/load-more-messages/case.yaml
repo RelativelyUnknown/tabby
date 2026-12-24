@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: load-more-messages
+expected_outcome: |
+  A message that arrives between two clicks does not make another one show twice, two quick clicks do not either, and a failed load says so and can be tried again.
+context:
+  scaffold_script: fixture.sh

@@ -53,7 +53,7 @@ Callers come to depend on everything they can observe, promised or not: the orde
 Every change to a public name still needs the ask-first approval the core skill requires, whether additive or breaking; "safe" below is about what a caller's existing code survives, not about permission.
 
 - New options: keyword-only with defaults (compatible with a minor release, since no existing call breaks). Never change a return type in a minor release (`list` to `Iterator`, `T` to `T | None`).
-- Rename or remove: keep the old name for at least one minor release as a deprecated alias with `warnings.warn(..., DeprecationWarning, stacklevel=2)` naming the replacement. Update every caller, test, doc, the README and the changelog; the changelog says what users must change.
+- Rename or remove: keep the old name for at least one minor release as a deprecated alias with `warnings.warn(..., DeprecationWarning, stacklevel=2)` naming the replacement. Python hides `DeprecationWarning` when the caller is another library, so its end users never see it; before a removal that will hurt, switch to `FutureWarning` for a release or tell the main dependents. Update every caller, test, doc, the README and the changelog; the changelog says what users must change.
 - Removal is breaking: get approval; versions and changelog rules are in [release-process.md](release-process.md).
 
 ## The surface is a budget

@@ -13,16 +13,16 @@
 <body><canvas id="c"></canvas>
 <script>
 // Results of the last full paired run (see TESTING.md).
-const RESULTS = { without: 0.741, with: 0.840, gainHeadroom: 0.130, headroomCases: 71, better: 28, same: 55, worse: 8, cases: 91 };
+const RESULTS = { without: 0.841, with: 0.948, gainHeadroom: 0.231, headroomCases: 51, better: 31, same: 67, worse: 3, cases: 101 };
 
 const Q = new URLSearchParams(location.search);
 const DARK = Q.get("theme") === "dark";
 const SCALE = Number(Q.get("scale") || 1.5);
-const W = 760, H = 384;
+const W = 760, H = 560;
 const C = DARK
-  ? { panel: "#1a1524", line: "#2e2640", ink: "#efe8fb", muted: "#a99fbd", track: "#2b2339", off: "#5e5378" }
-  : { panel: "#f4effb", line: "#e3d9f3", ink: "#1d1530", muted: "#6f6485", track: "#e6ddf4", off: "#bfb3d6" };
-const VIOLET = "#7c5cd6", PINK = DARK ? "#f0a3c6" : "#e07fab", PINK_INK = DARK ? "#f0a3c6" : "#b9497e", RED = "#d6564a";
+  ? { panel: "#1a1524", line: "#2e2640", ink: "#f6f1ff", muted: "#cfc6e2", track: "#2b2339", off: "#8b7dad" }
+  : { panel: "#f4effb", line: "#e3d9f3", ink: "#1d1530", muted: "#4f4466", track: "#e6ddf4", off: "#a496c2" };
+const VIOLET = DARK ? "#bda4ff" : "#6240c4", PINK = DARK ? "#f0a3c6" : "#e07fab", PINK_INK = DARK ? "#f0a3c6" : "#b9497e", RED = DARK ? "#ff9184" : "#b5301f";
 window.DUR = 3.4;
 
 const cv = document.getElementById("c");
@@ -35,19 +35,19 @@ const back = (x, s = 1.6) => { x = clamp(x) - 1; return 1 + x * x * ((s + 1) * x
 const F = (w, s) => `${w} ${s}px Fredoka`;
 
 function bar(y, label, value, colour, t0, t) {
-  const x = 150, full = 470, p = out(seg(t, t0, t0 + .9));
-  g.fillStyle = C.muted; g.font = F(500, 18); g.fillText(label, 36, y + 19);
-  g.fillStyle = C.track; g.beginPath(); g.roundRect(x, y, full, 26, 13); g.fill();
-  if (p > 0) { g.fillStyle = colour; g.beginPath(); g.roundRect(x, y, Math.max(26, full * value * p), 26, 13); g.fill(); }
-  g.fillStyle = C.ink; g.font = F(700, 20); g.fillText((value * p).toFixed(3), x + full + 16, y + 20);
+  const x = 210, full = 400, p = out(seg(t, t0, t0 + .9));
+  g.fillStyle = C.ink; g.font = F(500, 27); g.fillText(label, 36, y + 28);
+  g.fillStyle = C.track; g.beginPath(); g.roundRect(x, y, full, 36, 18); g.fill();
+  if (p > 0) { g.fillStyle = colour; g.beginPath(); g.roundRect(x, y, Math.max(36, full * value * p), 36, 18); g.fill(); }
+  g.fillStyle = C.ink; g.font = F(700, 32); g.fillText((value * p).toFixed(3), x + full + 20, y + 29);
 }
 
 function pop(x, y, text, caption, colour, t0, t) {
   const p = seg(t, t0, t0 + .45);
   if (p <= 0) return;
   g.save(); g.globalAlpha = clamp(p * 3); g.translate(x, y); const s = .6 + .4 * back(p); g.scale(s, s);
-  g.fillStyle = colour; g.font = F(700, 48); g.fillText(text, 0, 0); g.restore();
-  g.save(); g.globalAlpha = clamp((t - t0 - .2) * 3); g.fillStyle = C.muted; g.font = F(500, 15); g.fillText(caption, x, y + 26); g.restore();
+  g.fillStyle = colour; g.font = F(700, 64); g.fillText(text, 0, 0); g.restore();
+  g.save(); g.globalAlpha = clamp((t - t0 - .2) * 3); g.fillStyle = C.muted; g.font = F(500, 24); caption.forEach((c, i) => g.fillText(c, x, y + 36 + i * 29)); g.restore();
 }
 
 window.render = (t) => {
@@ -57,32 +57,32 @@ window.render = (t) => {
   g.fillStyle = C.panel; g.strokeStyle = C.line; g.lineWidth = 2;
   g.beginPath(); g.roundRect(1, 1, W - 2, H - 2, 22); g.fill(); g.stroke();
 
-  g.fillStyle = C.ink; g.font = F(700, 28); g.fillText("Measured effect", 36, 54);
-  g.fillStyle = C.muted; g.font = F(500, 16);
-  g.fillText(`${r.cases} cases, 3 runs each, Claude Haiku 5.5, with and without Tabby (10 Dec run)`, 36, 80);
+  g.fillStyle = C.ink; g.font = F(700, 40); g.fillText("Measured effect", 36, 62);
+  g.fillStyle = C.muted; g.font = F(500, 24);
+  g.fillText(`Score from 0 to 1 over ${r.cases} cases, 3 runs each`, 36, 100);
 
-  bar(104, "Without", r.without, C.off, .15, t);
-  bar(146, "With Tabby", r.with, PINK, .45, t);
+  bar(126, "Without", r.without, C.off, .15, t);
+  bar(178, "With Tabby", r.with, PINK, .45, t);
 
   const gain = r.with - r.without;
-  pop(36, 232, "+" + (gain * out(seg(t, 1.35, 1.9))).toFixed(3), "mean score, all cases", VIOLET, 1.3, t);
-  pop(262, 232, "+" + (r.gainHeadroom * out(seg(t, 1.6, 2.15))).toFixed(3), `on the ${r.headroomCases} cases that score under 0.95 without`, PINK_INK, 1.55, t);
+  pop(36, 298, "+" + (gain * out(seg(t, 1.35, 1.9))).toFixed(3), ["on all cases"], VIOLET, 1.3, t);
+  pop(330, 298, "+" + (r.gainHeadroom * out(seg(t, 1.6, 2.15))).toFixed(3), [`on the ${r.headroomCases} cases with room`, "to improve"], PINK_INK, 1.55, t);
 
   // per-case change: better grows from the left, worse from the right, about the same fills between
-  const x = 36, y = 318, full = 688, tot = r.better + r.same + r.worse;
+  const x = 36, y = 444, full = 688, tot = r.better + r.same + r.worse;
   const p = out(seg(t, 2.05, 2.75)), wb = full * r.better / tot, ww = Math.max(16, full * r.worse / tot);
-  g.fillStyle = C.muted; g.font = F(500, 15); g.globalAlpha = clamp((t - 1.95) * 4);
-  g.fillText("Change per case of 0.10 or more", x, y - 10); g.globalAlpha = 1;
-  g.fillStyle = C.track; g.beginPath(); g.roundRect(x, y, full, 16, 8); g.fill();
+  g.fillStyle = C.ink; g.font = F(500, 25); g.globalAlpha = clamp((t - 1.95) * 4);
+  g.fillText("Cases that changed by 0.10 or more", x, y - 16); g.globalAlpha = 1;
+  g.fillStyle = C.track; g.beginPath(); g.roundRect(x, y, full, 26, 13); g.fill();
   if (p > 0) {
-    g.fillStyle = VIOLET; g.beginPath(); g.roundRect(x, y, Math.max(16, wb * p), 16, 8); g.fill();
-    g.fillStyle = RED; g.beginPath(); g.roundRect(x + full - ww * p, y, Math.max(8, ww * p), 16, 8); g.fill();
+    g.fillStyle = VIOLET; g.beginPath(); g.roundRect(x, y, Math.max(26, wb * p), 26, 13); g.fill();
+    g.fillStyle = RED; g.beginPath(); g.roundRect(x + full - ww * p, y, Math.max(13, ww * p), 26, 13); g.fill();
   }
   const lp = clamp((t - 2.6) * 4);
   if (lp > 0) {
-    g.globalAlpha = lp; let lx = x; g.font = F(700, 15);
+    g.globalAlpha = lp; let lx = x;
     for (const [text, colour, bold] of [[`${r.better} better`, VIOLET, 1], ["  ·  ", C.muted], [`${r.same} about the same`, C.muted], ["  ·  ", C.muted], [`${r.worse} worse`, RED, 1]]) {
-      g.font = F(bold ? 700 : 500, 15); g.fillStyle = colour; g.fillText(text, lx, y + 40); lx += g.measureText(text).width;
+      g.font = F(bold ? 700 : 500, 27); g.fillStyle = colour; g.fillText(text, lx, y + 64); lx += g.measureText(text).width;
     }
     g.globalAlpha = 1;
   }

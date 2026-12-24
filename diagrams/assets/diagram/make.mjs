@@ -27,6 +27,8 @@
 // (uml-shapes.mjs), edges a "uml" kind (association, navigable, dependency, include, extend, generalization, realization, aggregation,
 // composition, transition, flow, deploy) and "mult": ["1", "0..*"]; labels keep their case. "sequence" has its own spec (sequence.mjs).
 // "ghost": true on a node or edge draws it only in the animation's "before" state (hidden in the static picture).
+// "change": "added" | "removed" | "changed" | "moved" on a node prints that word on its top edge, and a removed node gets a dashed
+//   outline, so a before and after picture reads without colour (examples/before-after.json).
 // A node with "rows": [["id","uuid"],["email","text"]] is drawn as a table (entity, schema).
 // Edge kind: main (accent, solid) | secondary (grey, solid, default) | optional (grey, dashed).
 // Edge route: h | v (chosen automatically when nodes are aligned) | hv | vh (one elbow) | z (fan: horizontal, vertical, horizontal; "slot": [i, n]) |
@@ -281,15 +283,19 @@ export function build(spec) {
   }
 
   // ---- nodes
+  const CHANGES = ['added', 'removed', 'changed', 'moved'];
   for (const n of nodes.values()) {
     const f = !!n.focal;
+    if (n.change && !CHANGES.includes(n.change)) throw new Error(`node "${n.id}": unknown change "${n.change}"; known: ${CHANGES.join(', ')}`);
+    if (n.change && n.shape) throw new Error(`node "${n.id}": "change" works on plain nodes, not on UML shapes`);
+    const gone = n.change === 'removed';
     const fill = f ? 'var(--accent-tint)' : 'var(--node)', stroke = f ? 'var(--accent)' : 'var(--hair)';
     if (n.shape) {
       const sk = inkLine && !f ? 'var(--ink)' : (UML ? 'var(--line)' : stroke);
       add(`<g data-node="${esc(n.id)}" data-shape="${n.shape}"${f ? ' data-focal="1"' : ''}${n.ghost ? ' data-ghost="1" display="none"' : ''}>` + drawShape(n, { f: !!f, stroke: sk, sw: bw ?? (f ? 1.75 : 1.5), fill, nodeR, ink: 'var(--ink)' }) + '</g>');
       continue;
     }
-    add(`<g data-node="${esc(n.id)}"${f ? ' data-focal="1"' : ''}${n.ghost ? ' data-ghost="1" display="none"' : ''}><rect data-box="1" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${nodeR}" fill="${fill}" stroke="${inkLine && !f ? 'var(--ink)' : stroke}" stroke-width="${bw ?? (f ? 1.75 : 1.25)}"/>`);
+    add(`<g data-node="${esc(n.id)}"${f ? ' data-focal="1"' : ''}${n.ghost ? ' data-ghost="1" display="none"' : ''}><rect data-box="1" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${nodeR}" fill="${fill}" stroke="${inkLine && !f ? 'var(--ink)' : gone ? 'var(--line)' : stroke}" stroke-width="${bw ?? (f || gone ? 1.75 : 1.25)}"${gone ? ' stroke-dasharray="6 5"' : ''}/>`);
     if (n.rows) {
       add(`<text x="${n.x + 16}" y="${n.y + 28}" font-size="14" font-weight="650">${esc(n.name)}</text>`);
       add(`<line x1="${n.x}" y1="${n.y + 44}" x2="${n.r}" y2="${n.y + 44}" stroke="var(--hair)" stroke-width="1"/>`);
@@ -307,6 +313,11 @@ export function build(spec) {
         add(`<text x="${n.x + textX}" y="${n.cy - 4}" font-size="15" font-weight="650">${esc(n.name)}</text>`);
         add(`<text class="l${n.mono || monoLabels ? ' m' : ''}" x="${n.x + textX}" y="${n.cy + 15}" font-size="${n.mono ? 11 : 11.5}">${esc(n.role)}</text>`);
       } else add(`<text x="${n.x + textX}" y="${n.cy + 5}" font-size="15" font-weight="650">${esc(n.name)}</text>`);
+    }
+    if (n.change) {
+      const word = n.change.toUpperCase(), w = up4(word.length * 7.4 + 16), x = n.r - w - 12;
+      add(`<g data-change="${n.change}"><rect x="${x}" y="${n.y - 12}" width="${w}" height="24" rx="${pillR}" fill="var(--surface)" stroke="var(--line)" stroke-width="${bw ? Math.max(1, bw / 2) : 1}"/>` +
+          `<text class="l${monoLabels ? ' m' : ''}" x="${x + w / 2}" y="${n.y + 4}" font-size="10.5" font-weight="600" letter-spacing="0.5" text-anchor="middle">${word}</text></g>`);
     }
     add('</g>');
   }

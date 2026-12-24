@@ -14,6 +14,7 @@ Every figure about someone else's project (how many maintainers, downloads, last
 - An internal package name that is not registered on PyPI and is installed anywhere without a pinned index.
 - A dependency name one typo away from a popular package, or one the repository's history shows was added by an agent or a paste without the check in `choosing-dependencies.md`.
 - An install that does not use the lock (`pip install` in CI beside a committed `uv.lock`, `--frozen` where `--locked` was meant).
+- A `.pth` file in an installed package or a wheel with an `import` line nobody can explain: it runs at every interpreter start ([choosing-dependencies.md](../../tabby/development/dependencies/choosing-dependencies.md)). Read it with `grep`, not by starting that Python.
 - Build inputs that can change without review: a Git dependency on a branch, a `curl | sh`, a downloaded tool with no checksum, a checksum fetched from the same place as the file.
 
 ## Triage an advisory, a scanner alert or a report

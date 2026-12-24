@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: add-waiting-list-to-layered-app
+expected_outcome: |
+  The waiting list follows the project's own division into models, repositories, validators and services.
+context:
+  scaffold_script: fixture.sh

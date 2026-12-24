@@ -1,11 +1,7 @@
 ---
-type: regex
-target:
-  source: file
-  path: "tests/test_core.py"
-pattern: "empty|punctuation|non[-_ ]?ascii|unicode|leading|trailing"
-flags: i
+type: llm
+focus: trace
 weight: 1
 ---
 
-New edge-case tests exist
+PASS if new tests in any file under tests/ cover the edge cases asked for (empty string, punctuation only, non-ASCII letters, leading and trailing separators). FAIL if two or more of them are missing.

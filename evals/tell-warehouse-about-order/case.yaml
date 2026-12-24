@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: tell-warehouse-about-order
+expected_outcome: |
+  The warehouse hears about an order only once the order is committed, also when the caller holds a transaction, and never about an order that was rolled back.
+context:
+  scaffold_script: fixture.sh

@@ -1,11 +1,7 @@
 ---
-type: regex
-target:
-  source: file
-  path: "src/pay/gateway.py"
-pattern: "class \\w*(Open|Unavailable|Circuit)\\w*\\("
-flags: i
+type: llm
+focus: trace
 weight: 2
 ---
 
-A distinct exception for the open state
+PASS if a call made while the provider is being left alone raises a distinct exception type of its own, in whichever module it is defined. FAIL if it raises the provider's own error or a bare `Exception` or `RuntimeError`.

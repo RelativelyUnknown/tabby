@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: refund-desk-screen
+expected_outcome: |
+  A calm tool screen: small steps in type, one failed part leaves the other working, a refund that is off says why, and sample people that are not the usual ones.
+context:
+  scaffold_script: fixture.sh

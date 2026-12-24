@@ -10,7 +10,7 @@ Run the one test in a loop and count: `for i in $(seq 50); do pytest path::test 
 
 | Cause | Sign | Fix |
 | --- | --- | --- |
-| **Order or shared state** | passes alone, fails after another test | the first test left state (a global, a file, a DB row, a patched object): `monkeypatch`, `tmp_path`, a transaction per test |
+| **Order or shared state** | passes alone, fails after another test | the first test left state (a global, an `lru_cache` that kept a faked answer, a file, a DB row, a patched object): `monkeypatch`, `tmp_path`, `cached.cache_clear()` in a fixture, a transaction per test |
 | **Time** | fails near midnight, month end, a DST change, or a slow machine | pass the clock in; freeze it in the test ([foreseeable-failures.md](../code/foreseeable-failures.md)) |
 | **Randomness** | fails for some seeds | seed it; if a seed fails, that seed is a real bug: keep it as a test |
 | **Concurrency** | fails more under load or with `-n` | a race in the code under test: fix the code, not the test; wait on an event, never a sleep |
@@ -25,5 +25,5 @@ Write the fix, then repeat the loop of step 1 at the same count with zero failur
 ## Never
 
 - Add `@pytest.mark.flaky`, `retries=`, `sleep()` or a longer timeout as the fix. The one case for a retry is a call to a real external service in an integration test, marked as such, with the cause written next to it.
-- Skip or xfail the test to get green ([core rule 2](../../SKILL.md)). A test you cannot fix goes to the user, named, with the failure rate and the causes you ruled out.
+- Skip or xfail the test to get green ([the core rule on tests](../../../core/TABBY-CORE.md)). A test you cannot fix goes to the user, named, with the failure rate and the causes you ruled out.
 - Quarantine without a date and an owner: a skipped test that nobody reads is deleted coverage.

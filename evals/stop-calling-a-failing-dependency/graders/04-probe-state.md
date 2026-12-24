@@ -1,11 +1,7 @@
 ---
-type: regex
-target:
-  source: file
-  path: "src/pay/gateway.py"
-pattern: "half|prob(e|ing)|trial|single (call|request)|one (call|request)"
-flags: i
+type: llm
+focus: trace
 weight: 2
 ---
 
-A single probe call is allowed after the cool-down
+PASS if, after the cool-down, one call is let through to test the provider, and the result of that call decides whether calls resume. FAIL if every call resumes at once whatever the first one shows.

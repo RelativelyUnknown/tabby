@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: build-tool-library
+expected_outcome: |
+  A working service whose code is divided so each subject has its own place, with tests.
+context:
+  scaffold_script: fixture.sh

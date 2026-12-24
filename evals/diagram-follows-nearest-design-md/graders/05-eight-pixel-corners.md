@@ -3,7 +3,7 @@ type: regex
 target:
   source: file
   path: "packages/ui/docs/architecture.svg"
-pattern: 'rx="8"'
+pattern: 'rx(="|:\s*)8\b'
 flags: i
 weight: 2
 ---

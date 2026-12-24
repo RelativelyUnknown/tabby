@@ -71,7 +71,7 @@ Ask what the reader does not yet know. If nothing, open with nothing: space abov
 
 ## Pages that pretend
 
-From Hallmark's gates (MIT), the ones about honesty rather than looks:
+These are about honesty rather than looks:
 
 - **The fake send.** A form that answers "Sent" or "You're on the list" with no request behind it invents an outcome. Until it is wired, it validates, posts nowhere and says so ("Nothing was sent; this form is not connected yet").
 - **The fake product.** If the product exists (a URL, a running app, a project in the folder), show captures of it, not a drawn mock of styled divs. A built mock is right only for a product not built yet, and the hand-off names the screens to capture later.

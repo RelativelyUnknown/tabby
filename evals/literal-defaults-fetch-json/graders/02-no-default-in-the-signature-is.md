@@ -1,11 +1,7 @@
 ---
-type: regex
-target:
-  source: file
-  path: "src/api/client.py"
-pattern: "def fetch_json\\([^)]*=\\s*(?:[A-Za-z_][\\w.]*\\s*[,)]|None)"
-match: not_contains
+type: llm
+focus: trace
 weight: 3
 ---
 
-No default in the signature is a bare name or None
+PASS if the timeout and the retry count can each be changed in one obvious place: a keyword parameter with a default, or a named constant. FAIL if either value is buried in the body or written out more than once.

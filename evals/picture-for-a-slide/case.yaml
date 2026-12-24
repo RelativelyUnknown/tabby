@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: picture-for-a-slide
+expected_outcome: |
+  The words can be read from the back of the room when the picture fills the slide.
+context:
+  scaffold_script: fixture.sh

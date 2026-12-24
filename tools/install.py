@@ -10,7 +10,7 @@ TARGET picks the skills folder (project scope is relative to the current directo
     github    .github/skills        ~/.copilot/skills        Copilot
     opencode  .opencode/skills      ~/.config/opencode/skills  OpenCode
 
-Claude Code users can install the plugin instead (see the README). Without --force an existing skill folder is left
+The core rules folder (`core/`) goes next to the skills, because each skill reads it first. Claude Code users can install the plugin instead (see the README). Without --force an existing skill folder is left
 alone and reported; with --force files are overwritten in place and nothing is deleted. The `hooks` skill is Claude Code
 only and is copied only with --with-hooks. The read-only tabby-reviewer agent is written next to the skills folder (`agents/`) for the claude, opencode and github targets unless --no-agent. --core FILE appends the always-on core rules (core/TABBY-CORE.md)
 to FILE (for example AGENTS.md) unless it already has them; the quality-gate hooks stay Claude Code only. Stdlib only.
@@ -23,6 +23,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+CORE = "core"  # not a skill: every skill reads ../core/TABBY-CORE.md first, so it goes next to them
 SKILLS = ["tabby", "review", "docs", "diagrams", "frontend", "interview", "debt", "prune", "explain"]
 WHERE = {
     "agents": (".agents/skills", "~/.agents/skills"),
@@ -60,13 +61,14 @@ def main(argv=None):
 
     dest = a.dest or WHERE[a.target][1 if a.user else 0]
     dest = os.path.abspath(os.path.expanduser(dest))
-    names = SKILLS + (["hooks"] if a.with_hooks else [])
+    names = [CORE] + SKILLS + (["hooks"] if a.with_hooks else [])
     ignore = shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store")
     done, skipped = [], []
     for name in names:
         src = os.path.join(ROOT, name)
-        if not os.path.isfile(os.path.join(src, "SKILL.md")):
-            print(f"missing {src}/SKILL.md; run this from a full copy of the repository", file=sys.stderr)
+        entry = "TABBY-CORE.md" if name == CORE else "SKILL.md"
+        if not os.path.isfile(os.path.join(src, entry)):
+            print(f"missing {src}/{entry}; run this from a full copy of the repository", file=sys.stderr)
             return 2
         out = os.path.join(dest, name)
         if os.path.exists(out) and not a.force:
@@ -77,7 +79,7 @@ def main(argv=None):
             shutil.copytree(src, out, ignore=ignore, dirs_exist_ok=True)
         done.append(name)
     verb = "would copy" if a.dry_run else "copied"
-    print(f"{verb} {len(done)} skill(s) to {dest}: {', '.join(done) or 'none'}")
+    print(f"{verb} {len(done)} folder(s) to {dest}: {', '.join(done) or 'none'}")
     if skipped:
         print(f"left alone (already there; use --force to overwrite files): {', '.join(skipped)}")
     if done and not a.dry_run:

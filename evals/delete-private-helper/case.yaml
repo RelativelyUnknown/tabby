@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: delete-private-helper
+expected_outcome: |
+  A helper only this application uses is simply deleted and its caller changed; no deprecated alias, no warning.
+context:
+  scaffold_script: fixture.sh

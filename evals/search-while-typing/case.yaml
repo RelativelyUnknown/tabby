@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: search-while-typing
+expected_outcome: |
+  A slow answer to an earlier query never replaces the results of a later one, and a failed search does not leave old results standing as if they were the answer.
+context:
+  scaffold_script: fixture.sh

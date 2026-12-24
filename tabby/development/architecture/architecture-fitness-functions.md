@@ -56,4 +56,4 @@ It misses `from shop import web` (the module it sees is `shop`); the import-lint
 
 ## When one fails
 
-The check is right until shown wrong. Fix the code (move the function to the layer that may hold it, pass the value in instead of importing it). Never add an ignore, widen a contract or delete one to get green; a boundary that is wrong goes to the user with the import that needs it ([core rule 1](../../SKILL.md)). Say in the report which contracts exist and that they ran.
+The check is right until shown wrong. Fix the code (move the function to the layer that may hold it, pass the value in instead of importing it). Never add an ignore, widen a contract or delete one to get green; a boundary that is wrong goes to the user with the import that needs it ([the core rule on tests and checks](../../../core/TABBY-CORE.md)). Say in the report which contracts exist and that they ran.

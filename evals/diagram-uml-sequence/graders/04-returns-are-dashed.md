@@ -1,10 +1,9 @@
 ---
-type: regex
-target:
+type: llm
+focus:
   source: file
   path: "docs/checkout-sequence.svg"
-pattern: 'data-uml="return"[^>]*>\s*<path[^>]*stroke-dasharray'
 weight: 2
 ---
 
-Return messages are drawn dashed
+PASS if return messages are drawn dashed and calls solid. FAIL if they look the same or no return is drawn.

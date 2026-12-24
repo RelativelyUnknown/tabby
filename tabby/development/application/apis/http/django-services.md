@@ -17,7 +17,11 @@ Django 6.0 (December 2025) added `django.tasks`, a built-in Content Security Pol
 
 - Avoid N+1 queries: `select_related` for foreign keys, `prefetch_related` for reverse and many-to-many relations. Check with `django-debug-toolbar` locally or `assertNumQueries` in tests.
 - Writes that must succeed together use `transaction.atomic()`. Side effects after commit (emails, tasks) use `transaction.on_commit`.
-- Bulk work uses `bulk_create`, `bulk_update`, `update()` and `iterator()`, not per-row `save()` in a loop.
+- Bulk work uses `bulk_create`, `bulk_update`, `update()` and `iterator()`, not per-row `save()` in a loop. None of them calls `save()` or sends `pre_save` and `post_save`, and neither do a reverse `add()` or `on_delete=SET_NULL`, so look for receivers and `save()` overrides on the model first (a search index, a cache, an audit row) and do that work explicitly. `add(obj, bulk=False)` does call `save()`.
+- An override of `Model.delete()` does not cover `QuerySet.delete()`, which still removes the rows. Soft delete therefore needs a queryset whose `delete()` sets the timestamp, an unfiltered manager for admin and related access (`base_manager_name`), a decision about child rows (`on_delete` never runs), and uniqueness among live rows only: `UniqueConstraint(fields=["slug"], condition=Q(deleted_at__isnull=True), name=...)`.
+- A default manager that hides rows (inactive, deleted, another tenant's) filters only queries that start at that model. Many-to-many access (`store.products.all()`), filters across the relation and aggregates still see the hidden rows. Do not rest a privacy rule on it: add the condition to the join, and test it with one hidden row.
+- A `ModelForm` checks a `UniqueConstraint` only when all its fields are on the form. With the tenant taken from the URL, a duplicate passes `is_valid()` and becomes a 500 at `save()`. Check it in `clean()` for the message, and still handle the race ([database-and-migrations.md](../../shared/database-and-migrations.md)).
+- Invalidate a cache in `transaction.on_commit`; cleared earlier, another request can refill it with the row as it was before the commit.
 - Use `F()` expressions for concurrent counters, and `select_for_update()` where rows must be locked.
 
 ## Migrations

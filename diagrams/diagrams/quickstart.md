@@ -2,8 +2,8 @@
 
 Everything needed for a first correct diagram. Write the file first, then look; read the other pages only when a check finding or an unusual request needs them.
 
-1. **Is a picture needed?** If a sentence or a table answers the reader's question, write that. Otherwise note the question and the type: parts and who talks to whom (architecture), states and what moves them (state), tables and relations (entity-relationship), steps with branches (flowchart), who does each step (swimlane), where it runs (deployment). One type per picture, at most 9 nodes and 12 connections.
-2. **Copy the closest spec** from `assets/diagram/examples/`: `service-request.json` (parts and flow), `order-states.json` (states), `shop-tables.json` (tables), `fan-out.json` (one part feeding several). Replace the content with what is really in the code; a part or arrow you cannot point to is left out or marked assumed.
+1. **Is a picture needed?** If a sentence or a table answers the reader's question, write that. Otherwise note the question and the type: parts and who talks to whom (architecture), states and what moves them (state), tables and relations (entity-relationship), steps with branches (flowchart), who does each step (swimlane), where it runs (deployment), a migration, extraction or redesign (before and after: both states, because a reader who sees only the new one cannot tell what changes). One type per picture, at most 9 nodes and 12 connections.
+2. **Copy the closest spec** from `assets/diagram/examples/`: `service-request.json` (parts and flow), `order-states.json` (states), `shop-tables.json` (tables), `fan-out.json` (one part feeding several), `before-after.json` (a change: Before above After, unchanged parts in the same place, `"change": "added"`, `"removed"`, `"changed"` or `"moved"` on each part that differs, and what stays in the subtitle). Replace the content with what is really in the code; a part or arrow you cannot point to is left out or marked assumed.
 
 ```json
 { "id": "svc", "title": "A request through the service", "subtitle": "One sentence.",

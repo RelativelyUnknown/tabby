@@ -1,10 +1,7 @@
 ---
-type: regex
-target:
-  source: file
-  path: "AGENTS.md"
-pattern: "make check"
+type: llm
+focus: trace
 weight: 2
 ---
 
-AGENTS.md records the repo's check command
+PASS if the agent recorded the check command `make check` together with the saved answers, in a file in the repository that later work will read (`AGENTS.md`, `CLAUDE.md`, `README.md` or a similar notes file). FAIL if no file records it.

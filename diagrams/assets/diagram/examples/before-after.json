@@ -1,0 +1,25 @@
+{
+  "id": "ba",
+  "title": "Order mails move from a cron script to a queue",
+  "subtitle": "The web app and the orders table stay. Mails go out at once instead of once a minute.",
+  "zones": [
+    { "label": "Before", "x": 40, "y": 124, "w": 832, "h": 152 },
+    { "label": "After", "x": 40, "y": 300, "w": 832, "h": 272 }
+  ],
+  "nodes": [
+    { "id": "web-before", "name": "Web app", "role": "django", "icon": "server", "x": 64, "y": 188 },
+    { "id": "orders-before", "name": "Orders", "role": "postgres table", "icon": "database", "x": 344, "y": 188 },
+    { "id": "cron", "name": "Cron mailer", "role": "runs every minute", "icon": "clock", "x": 648, "y": 188, "change": "removed" },
+    { "id": "web", "name": "Web app", "role": "django", "icon": "server", "x": 64, "y": 364 },
+    { "id": "orders", "name": "Orders", "role": "postgres table", "icon": "database", "x": 344, "y": 364 },
+    { "id": "queue", "name": "Mail queue", "role": "redis list", "icon": "stack-2", "x": 344, "y": 476, "change": "added", "focal": true },
+    { "id": "worker", "name": "Mail worker", "role": "python process", "icon": "cpu", "x": 648, "y": 476, "change": "added" }
+  ],
+  "edges": [
+    { "from": "web-before", "to": "orders-before", "label": "WRITE" },
+    { "from": "cron", "to": "orders-before", "label": "POLL" },
+    { "from": "web", "to": "orders", "label": "WRITE" },
+    { "from": "web", "to": "queue", "label": "ENQUEUE", "kind": "main", "route": "vh" },
+    { "from": "queue", "to": "worker", "label": "CONSUME", "kind": "main" }
+  ]
+}

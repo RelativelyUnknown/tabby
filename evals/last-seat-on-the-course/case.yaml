@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: last-seat-on-the-course
+expected_outcome: |
+  The last seat goes to one person: the seat is claimed by a conditional write or under a write lock, not by a count followed by an insert, and the person who loses gets the ordinary full answer.
+context:
+  scaffold_script: fixture.sh

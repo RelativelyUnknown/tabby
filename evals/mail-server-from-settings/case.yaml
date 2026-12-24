@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: mail-server-from-settings
+expected_outcome: |
+  The new settings reach the running service: compose passes them on, and the example file and the README list them. Without them the service behaves as today.
+context:
+  scaffold_script: fixture.sh

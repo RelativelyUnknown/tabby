@@ -136,7 +136,7 @@ Language models drift toward the statistical middle: safe, inflated, generic phr
 
 ### Marketing copy: the tells that survive review
 
-The older tells (delve, seamless, "in today's fast-paced world") are mostly gone. The ones now are fluent and look like good copy, so read for clusters, not single hits. Ideas from the taste-skill copy guide (MIT), restated; `prose_check.py --copy` counts the countable ones.
+The older tells (delve, seamless, "in today's fast-paced world") are mostly gone. The ones now are fluent and look like good copy, so read for clusters, not single hits. `prose_check.py --copy` counts the countable ones.
 
 - **Two-fragment headings** ("Twelve rooms. Three ways to stay."): use a name with its claim, a verb and its object, or a plain sentence.
 - **Negation runs** ("No forms, no back-and-forth"): keep one only when each item is a refusal the reader can check.

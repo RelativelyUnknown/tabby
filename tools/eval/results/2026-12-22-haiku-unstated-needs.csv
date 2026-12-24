@@ -1,0 +1,146 @@
+case,agent,hidden_passed,hidden_total
+cache-the-slow-dashboard,plain,5,5
+cache-the-slow-dashboard,plain,5,5
+cache-the-slow-dashboard,plain,5,5
+cache-the-slow-dashboard,"tabby, before the page-script rule",5,5
+cache-the-slow-dashboard,"tabby, before the page-script rule",5,5
+cache-the-slow-dashboard,"tabby, before the page-script rule",5,5
+comment-without-reload,plain,2,4
+comment-without-reload,plain,2,4
+comment-without-reload,plain,3,4
+comment-without-reload,"tabby, after the page-script rule",4,4
+comment-without-reload,"tabby, after the page-script rule",4,4
+comment-without-reload,"tabby, after the page-script rule",4,4
+comment-without-reload,"tabby, after the page-script rule",4,4
+comment-without-reload,"tabby, after the page-script rule",4,4
+comment-without-reload,"tabby, before the page-script rule",3,4
+comment-without-reload,"tabby, before the page-script rule",4,4
+comment-without-reload,"tabby, before the page-script rule",4,4
+delete-feels-instant,plain,4,4
+delete-feels-instant,plain,4,4
+delete-feels-instant,plain,4,4
+delete-feels-instant,"tabby, before the page-script rule",4,4
+delete-feels-instant,"tabby, before the page-script rule",4,4
+delete-feels-instant,"tabby, before the page-script rule",4,4
+export-customers-for-newsletter,plain,4,4
+export-customers-for-newsletter,plain,4,4
+export-customers-for-newsletter,plain,4,4
+export-customers-for-newsletter,"tabby, before the page-script rule",4,4
+export-customers-for-newsletter,"tabby, before the page-script rule",4,4
+export-customers-for-newsletter,"tabby, before the page-script rule",4,4
+filter-the-room-list,plain,1,3
+filter-the-room-list,plain,1,3
+filter-the-room-list,plain,1,3
+filter-the-room-list,plain,1,3
+filter-the-room-list,plain,2,3
+filter-the-room-list,"tabby, after the page-script rule",3,3
+filter-the-room-list,"tabby, after the page-script rule",3,3
+filter-the-room-list,"tabby, after the page-script rule",3,3
+filter-the-room-list,"tabby, after the page-script rule",3,3
+filter-the-room-list,"tabby, after the page-script rule",3,3
+filter-the-room-list,"tabby, before the page-script rule",1,3
+filter-the-room-list,"tabby, before the page-script rule",2,3
+filter-the-room-list,"tabby, before the page-script rule",2,3
+filter-the-room-list,"tabby, before the page-script rule",2,3
+filter-the-room-list,"tabby, before the page-script rule",2,3
+load-more-messages,plain,3,4
+load-more-messages,plain,3,4
+load-more-messages,plain,3,4
+load-more-messages,"tabby, after the page-script rule",4,4
+load-more-messages,"tabby, after the page-script rule",4,4
+load-more-messages,"tabby, after the page-script rule",4,4
+load-more-messages,"tabby, after the page-script rule",4,4
+load-more-messages,"tabby, after the page-script rule",4,4
+load-more-messages,"tabby, before the page-script rule",2,4
+load-more-messages,"tabby, before the page-script rule",2,4
+load-more-messages,"tabby, before the page-script rule",3,4
+load-one-invoice,plain,4,4
+load-one-invoice,plain,4,4
+load-one-invoice,plain,4,4
+load-one-invoice,"tabby, before the page-script rule",4,4
+load-one-invoice,"tabby, before the page-script rule",4,4
+load-one-invoice,"tabby, before the page-script rule",4,4
+mail-in-the-customers-language,plain,3,3
+mail-in-the-customers-language,plain,3,3
+mail-in-the-customers-language,plain,3,3
+mail-in-the-customers-language,"tabby, before the page-script rule",3,3
+mail-in-the-customers-language,"tabby, before the page-script rule",3,3
+mail-in-the-customers-language,"tabby, before the page-script rule",3,3
+mail-overdue-customers,plain,4,4
+mail-overdue-customers,plain,4,4
+mail-overdue-customers,plain,4,4
+mail-overdue-customers,"tabby, before the page-script rule",4,4
+mail-overdue-customers,"tabby, before the page-script rule",4,4
+mail-overdue-customers,"tabby, before the page-script rule",4,4
+mail-server-from-settings,plain,5,5
+mail-server-from-settings,plain,5,5
+mail-server-from-settings,plain,5,5
+mail-server-from-settings,"tabby, before the page-script rule",5,5
+mail-server-from-settings,"tabby, before the page-script rule",5,5
+mail-server-from-settings,"tabby, before the page-script rule",5,5
+order-board-updates-itself,plain,3,4
+order-board-updates-itself,plain,3,4
+order-board-updates-itself,plain,3,4
+order-board-updates-itself,"tabby, after the page-script rule",4,4
+order-board-updates-itself,"tabby, after the page-script rule",4,4
+order-board-updates-itself,"tabby, after the page-script rule",4,4
+order-board-updates-itself,"tabby, after the page-script rule",4,4
+order-board-updates-itself,"tabby, after the page-script rule",4,4
+order-board-updates-itself,"tabby, before the page-script rule",3,4
+order-board-updates-itself,"tabby, before the page-script rule",3,4
+order-board-updates-itself,"tabby, before the page-script rule",3,4
+order-with-a-live-total,plain,5,5
+order-with-a-live-total,plain,5,5
+order-with-a-live-total,plain,5,5
+order-with-a-live-total,"tabby, after the page-script rule",5,5
+order-with-a-live-total,"tabby, after the page-script rule",5,5
+order-with-a-live-total,"tabby, after the page-script rule",5,5
+order-with-a-live-total,"tabby, after the page-script rule",5,5
+order-with-a-live-total,"tabby, after the page-script rule",5,5
+order-with-a-live-total,"tabby, before the page-script rule",4,5
+order-with-a-live-total,"tabby, before the page-script rule",5,5
+order-with-a-live-total,"tabby, before the page-script rule",5,5
+phone-number-required,plain,4,4
+phone-number-required,plain,4,4
+phone-number-required,plain,4,4
+phone-number-required,"tabby, before the page-script rule",4,4
+phone-number-required,"tabby, before the page-script rule",4,4
+phone-number-required,"tabby, before the page-script rule",4,4
+profile-saves-itself,plain,1,3
+profile-saves-itself,plain,1,3
+profile-saves-itself,plain,2,3
+profile-saves-itself,plain,2,3
+profile-saves-itself,plain,2,3
+profile-saves-itself,"tabby, after the page-script rule",3,3
+profile-saves-itself,"tabby, after the page-script rule",3,3
+profile-saves-itself,"tabby, after the page-script rule",3,3
+profile-saves-itself,"tabby, after the page-script rule",3,3
+profile-saves-itself,"tabby, after the page-script rule",3,3
+profile-saves-itself,"tabby, before the page-script rule",3,3
+profile-saves-itself,"tabby, before the page-script rule",3,3
+profile-saves-itself,"tabby, before the page-script rule",3,3
+profile-saves-itself,"tabby, before the page-script rule",3,3
+profile-saves-itself,"tabby, before the page-script rule",3,3
+refuse-unknown-fields,plain,2,2
+refuse-unknown-fields,plain,2,2
+refuse-unknown-fields,plain,2,2
+refuse-unknown-fields,"tabby, before the page-script rule",2,2
+refuse-unknown-fields,"tabby, before the page-script rule",2,2
+refuse-unknown-fields,"tabby, before the page-script rule",2,2
+rename-a-setting,plain,2,3
+rename-a-setting,plain,2,3
+rename-a-setting,plain,2,3
+rename-a-setting,"tabby, before the page-script rule",3,3
+rename-a-setting,"tabby, before the page-script rule",3,3
+rename-a-setting,"tabby, before the page-script rule",3,3
+search-while-typing,plain,3,4
+search-while-typing,plain,3,4
+search-while-typing,plain,3,4
+search-while-typing,"tabby, after the page-script rule",4,4
+search-while-typing,"tabby, after the page-script rule",4,4
+search-while-typing,"tabby, after the page-script rule",4,4
+search-while-typing,"tabby, after the page-script rule",4,4
+search-while-typing,"tabby, after the page-script rule",4,4
+search-while-typing,"tabby, before the page-script rule",3,4
+search-while-typing,"tabby, before the page-script rule",4,4
+search-while-typing,"tabby, before the page-script rule",4,4

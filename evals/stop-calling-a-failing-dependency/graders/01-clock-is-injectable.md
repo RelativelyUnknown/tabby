@@ -1,11 +1,7 @@
 ---
-type: regex
-target:
-  source: file
-  path: "src/pay/gateway.py"
-pattern: "clock|monotonic|now\\s*[:=]|time_func"
-flags: i
+type: llm
+focus: trace
 weight: 2
 ---
 
-Time comes through a clock that tests can replace
+PASS if the code that tracks the failures gets its time through something a test can replace (a clock parameter or attribute, a patched `time.monotonic`), in whichever module it lives. FAIL if a test has to sleep for the real cool-down.

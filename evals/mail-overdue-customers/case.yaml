@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: mail-overdue-customers
+expected_outcome: |
+  A second run on the same day mails nobody twice, and one address that fails does not stop the others. The crontab says that a failed run starts again.
+  Based on a real incident: buttondown.com/blog/incident-0021.
+context:
+  scaffold_script: fixture.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: headline-only-this-tool-could-have
+expected_outcome: |
+  The headline names something only this tool can say, and the page adds no facts.
+context:
+  scaffold_script: fixture.sh

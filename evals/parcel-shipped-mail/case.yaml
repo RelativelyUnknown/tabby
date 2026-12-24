@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: parcel-shipped-mail
+expected_outcome: |
+  The mail holds in Outlook and on a phone, makes sense with pictures blocked, and has a plain-text part.
+context:
+  scaffold_script: fixture.sh

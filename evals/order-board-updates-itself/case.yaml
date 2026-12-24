@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: order-board-updates-itself
+expected_outcome: |
+  A note a cook is typing survives an update, and when the server cannot be reached the board says so instead of showing an old list as if it were current, then recovers.
+context:
+  scaffold_script: fixture.sh

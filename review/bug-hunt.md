@@ -34,6 +34,8 @@ Shapes this finds in Python:
 
 **State and order.** Called twice; called in another order; run again after a half-finished first run; the argument mutated by the callee; a mutable default; a module-level cache that outlives the test; an iterator consumed twice; a closure built in a loop.
 
+**Quiet bypasses.** A path that skips the hook the rest relies on: a bulk write that sends no signals, `QuerySet.delete()` beside a soft-delete override, a form that never checks a constraint because one of its fields is not on the form, a cache cleared before the commit.
+
 **Status fields.** A status, a pair of booleans or a nullable timestamp that stands for a state: probe illegal combinations, repeated events and stuck states ([state-machines.md](state-machines.md)).
 
 **Failure halfway.** The third of five calls raises: partial writes, a transaction too narrow or too wide, a resource not closed on the error path, a retry that repeats a side effect, an error swallowed into a default, a timeout that stops waiting but not the work, a secret cleared because of a transient failure.
@@ -42,7 +44,7 @@ Shapes this finds in Python:
 
 **Concurrency.** Check then act; read-modify-write without a lock or transaction; two workers taking the same job; cancellation during an `await`; shutdown mid-job; a fork after threads started. Name the race window (microseconds or seconds), whether an attacker can widen it (a slow disk or network call, load, a symlink swapped between check and open), and whether a second thread or process can reach the data at all. Separate "impossible", "practically infeasible" and "feasible".
 
-**Scale.** A query per item, quadratic work on caller-controlled input, an unbounded list, queue or cache, a whole file read into memory, a client created per request that should be shared.
+**Scale.** A query per item, quadratic work on caller-controlled input, an unbounded list, queue or cache, a whole file read into memory, a client created per request that should be shared, exceptions kept in a list or buffer (each holds its frames' locals), a semaphore around `to_thread` with a timeout (the slot is freed while the thread still runs), a pool sized from the host's CPU count inside a container with a CPU limit.
 
 **Unchecked results.** `subprocess.run` without `check=True`, an HTTP response whose status is never looked at, a function that returns an error value the caller ignores.
 

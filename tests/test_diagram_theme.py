@@ -6,8 +6,8 @@ SPEC = {"id": "t", "title": "T", "nodes": [{"id": "a", "name": "A", "role": "r",
         "edges": [{"from": "a", "to": "b", "label": "go", "kind": "main"}]}
 
 
-def build(theme):
-    spec = dict(SPEC, theme=theme)
+def build(theme, **first_node):
+    spec = dict(SPEC, theme=theme, nodes=[dict(SPEC["nodes"][0], **first_node), SPEC["nodes"][1]])
     with tempfile.TemporaryDirectory() as d:
         s = pathlib.Path(d) / "s.json"
         s.write_text(json.dumps(spec))
@@ -39,6 +39,18 @@ class DiagramTheme(unittest.TestCase):
         svg = build({"radius": 0, "icons": False, "accent": "#B7791F", "surface": "#F3EDE0", "ink": "#1E2B24"}).stdout
         node = svg.split('data-node="a"')[1].split("</g>")[0]
         self.assertGreaterEqual(node.count("<rect"), 2)
+
+    def test_change_is_readable_without_colour(self):
+        for change in ("added", "removed", "changed", "moved"):
+            svg = build(None, change=change).stdout
+            node = svg.split('data-node="a"')[1].split('data-node="b"')[0]
+            self.assertIn(f">{change.upper()}</text>", node)
+            self.assertEqual("stroke-dasharray" in node, change == "removed")
+
+    def test_unknown_change_is_refused(self):
+        r = build(None, change="deleted")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn('unknown change "deleted"', r.stderr)
 
 
 if __name__ == "__main__":
